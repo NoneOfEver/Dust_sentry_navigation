@@ -2781,3 +2781,324 @@ events:
         
       exitCode: 0
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:21 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-CteWcV"
+      binary: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-CteWcV"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-CteWcV'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_91731/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_91731.dir/build.make CMakeFiles/cmTC_91731.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-CteWcV”
+        Building C object CMakeFiles/cmTC_91731.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -fPIE -o CMakeFiles/cmTC_91731.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-CteWcV/test_mpi.c
+        Linking C executable cmTC_91731
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_91731.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_91731.dir/test_mpi.c.o -o cmTC_91731  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-CteWcV”
+        
+      exitCode: 0
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:21 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-UUEP64"
+      binary: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-UUEP64"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-UUEP64'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c04c7/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c04c7.dir/build.make CMakeFiles/cmTC_c04c7.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-UUEP64”
+        Building C object CMakeFiles/cmTC_c04c7.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -fPIE -o CMakeFiles/cmTC_c04c7.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-UUEP64/test_mpi.c
+        Linking C executable cmTC_c04c7
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c04c7.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_c04c7.dir/test_mpi.c.o -o cmTC_c04c7  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-UUEP64”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:21 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-nuHour"
+      binary: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-nuHour"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-nuHour'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_dd68a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_dd68a.dir/build.make CMakeFiles/cmTC_dd68a.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-nuHour”
+        Building C object CMakeFiles/cmTC_dd68a.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -fPIE -o CMakeFiles/cmTC_dd68a.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-nuHour/test_mpi.c
+        Linking C executable cmTC_dd68a
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_dd68a.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_dd68a.dir/test_mpi.c.o -o cmTC_dd68a  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-nuHour”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:21 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-IOw5p8"
+      binary: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-IOw5p8"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-IOw5p8'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e569d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e569d.dir/build.make CMakeFiles/cmTC_e569d.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-IOw5p8”
+        Building C object CMakeFiles/cmTC_e569d.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -fPIE -o CMakeFiles/cmTC_e569d.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-IOw5p8/test_mpi.c
+        Linking C executable cmTC_e569d
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e569d.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_e569d.dir/test_mpi.c.o -o cmTC_e569d  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-IOw5p8”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:21 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-20lcbU"
+      binary: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-20lcbU"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-20lcbU'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_52524/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_52524.dir/build.make CMakeFiles/cmTC_52524.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-20lcbU”
+        Building C object CMakeFiles/cmTC_52524.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -fPIE -o CMakeFiles/cmTC_52524.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-20lcbU/test_mpi.c
+        Linking C executable cmTC_52524
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_52524.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_52524.dir/test_mpi.c.o -o cmTC_52524  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-20lcbU”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:21 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-3mOyRN"
+      binary: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-3mOyRN"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-3mOyRN'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7c737/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7c737.dir/build.make CMakeFiles/cmTC_7c737.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-3mOyRN”
+        Building C object CMakeFiles/cmTC_7c737.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -fPIE -o CMakeFiles/cmTC_7c737.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-3mOyRN/test_mpi.c
+        Linking C executable cmTC_7c737
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7c737.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_7c737.dir/test_mpi.c.o -o cmTC_7c737  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-3mOyRN”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:21 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-D1YAqx"
+      binary: "/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-D1YAqx"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-D1YAqx'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_00d37/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_00d37.dir/build.make CMakeFiles/cmTC_00d37.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-D1YAqx”
+        Building C object CMakeFiles/cmTC_00d37.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -fPIE -o CMakeFiles/cmTC_00d37.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-D1YAqx/test_mpi.c
+        Linking C executable cmTC_00d37
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_00d37.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_00d37.dir/test_mpi.c.o -o cmTC_00d37  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/small_gicp_relocalization/CMakeFiles/CMakeScratch/TryCompile-D1YAqx”
+        
+      exitCode: 0
+...

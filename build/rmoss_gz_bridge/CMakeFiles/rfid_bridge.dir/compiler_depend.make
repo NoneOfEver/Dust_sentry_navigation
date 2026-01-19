@@ -974,6 +974,7 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_main.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -990,8 +991,14 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_main.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/ss_flags.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/sysmacros.h \
@@ -1035,10 +1042,12 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_main.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -2404,6 +2413,7 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -2420,8 +2430,14 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/ss_flags.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/sysmacros.h \
@@ -2465,10 +2481,12 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -2827,8 +2845,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/altimeter__struct.hpp:
 
-/opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/altimeter__builder.hpp:
-
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/video_record__type_support.hpp:
 
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/dataframe.hpp:
@@ -2915,6 +2931,18 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__traits.hpp:
 
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__struct.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__builder.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__type_support.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__builder.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__type_support.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance__type_support.hpp:
+
 /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/joint_state__struct.hpp:
 
 /usr/include/c++/11/initializer_list:
@@ -2950,8 +2978,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/cwchar:
 
 /usr/include/c++/11/cstring:
-
-/usr/include/c++/11/cstdint:
 
 /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/bool__struct.hpp:
 
@@ -3091,6 +3117,8 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
 /usr/include/c++/11/bits/fstream.tcc:
 
 /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/fluid_pressure.hpp:
@@ -3171,6 +3199,14 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/ignition/transport11/gz/transport/Uuid.hh:
 
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__traits.hpp:
+
+/usr/include/c++/11/bits/locale_classes.tcc:
+
+/usr/include/c++/11/bits/cxxabi_init_exception.h:
+
+/opt/ros/humble/include/rosidl_runtime_cpp/rosidl_runtime_cpp/traits.hpp:
+
 /opt/ros/humble/include/rcutils/rcutils/macros.h:
 
 /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/u_int32__struct.hpp:
@@ -3192,8 +3228,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/sequence_bound.h:
 
 /usr/include/ignition/msgs8/ignition/msgs/odometry.pb.h:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance__type_support.hpp:
 
 /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/message_initialization.h:
 
@@ -3322,6 +3356,10 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/rcutils/rcutils/error_handling.h:
 
 /usr/include/ignition/msgs8/ignition/msgs/road.pb.h:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__builder.hpp:
+
+/opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp:
 
 /usr/include/ignition/msgs8/ignition/msgs/gps.pb.h:
 
@@ -3453,6 +3491,8 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/parameter_type.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/list_parameters.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/node_options.hpp:
@@ -3583,8 +3623,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/rcl/rcl/node.h:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__type_support.hpp:
-
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/parameter_value.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/qos.hpp:
@@ -3610,6 +3648,10 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/bits/this_thread_sleep.h:
 
 /usr/include/c++/11/bits/locale_facets.tcc:
+
+/opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/altimeter__builder.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/stdalign.h:
 
@@ -3673,8 +3715,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/constants.hpp:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__builder.hpp:
-
 /usr/include/c++/11/ctime:
 
 /opt/ros/humble/include/rclcpp/rclcpp/waitable.hpp:
@@ -3724,8 +3764,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/set_parameters.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/service.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__struct.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/parameter_map.hpp:
 
@@ -3851,8 +3889,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/rclcpp/rclcpp/intra_process_setting.hpp:
 
-/usr/include/ignition/msgs8/ignition/msgs/world_reset.pb.h:
-
 /opt/ros/humble/include/rclcpp/rclcpp/network_flow_endpoint.hpp:
 
 /usr/include/c++/11/bits/vector.tcc:
@@ -3899,8 +3935,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/ignition/msgs8/ignition/msgs/rest_logout.pb.h:
 
-/opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__type_support.hpp:
-
 /usr/include/x86_64-linux-gnu/bits/signum-arch.h:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3__struct.hpp:
@@ -3940,12 +3974,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/bits/stl_heap.h:
 
 /opt/ros/humble/include/rcutils/rcutils/types/rcutils_ret.h:
-
-/opt/ros/humble/include/rosgraph_msgs/rosgraph_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
-
-/opt/ros/humble/include/rcl/rcl/network_flow_endpoints.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters__type_support.hpp:
 
@@ -4227,6 +4255,10 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/rclcpp/rclcpp/guard_condition.hpp:
 
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__struct.hpp:
+
+/opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/get_node_parameters_interface.hpp:
+
 /usr/include/c++/11/array:
 
 /usr/include/c++/11/tr1/poly_laguerre.tcc:
@@ -4326,10 +4358,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__traits.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__builder.hpp:
 
 /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/color_rgba__traits.hpp:
 
@@ -4939,6 +4967,8 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+
 /usr/include/ignition/msgs8/ignition/msgs/sonar.pb.h:
 
 /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/magnetic_field__struct.hpp:
@@ -5137,6 +5167,8 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
@@ -5157,6 +5189,14 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
+/opt/ros/humble/include/rosgraph_msgs/rosgraph_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
+
+/opt/ros/humble/include/rcl/rcl/network_flow_endpoints.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
+
 /usr/include/google/protobuf/stubs/port.h:
 
 /usr/include/x86_64-linux-gnu/bits/siginfo-consts-arch.h:
@@ -5173,6 +5213,14 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
 
+/usr/include/c++/11/cstdint:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
+/usr/include/ignition/msgs8/ignition/msgs/world_reset.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
+
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/sensor_noise__traits.hpp:
 
 /usr/include/ignition/transport11/gz/transport/Export.hh:
@@ -5188,14 +5236,6 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/x86_64-linux-gnu/bits/time.h:
 
 /usr/include/x86_64-linux-gnu/bits/time64.h:
-
-/usr/include/c++/11/bits/locale_classes.tcc:
-
-/usr/include/c++/11/bits/cxxabi_init_exception.h:
-
-/opt/ros/humble/include/rosidl_runtime_cpp/rosidl_runtime_cpp/traits.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__traits.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_array__struct.hpp:
 
@@ -5260,6 +5300,10 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
+
+/opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__type_support.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
 
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
@@ -5358,11 +5402,3 @@ CMakeFiles/rfid_bridge.dir/src/rfid_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/cctype:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance__traits.hpp:
-
-/opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/get_node_parameters_interface.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__struct.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__type_support.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__builder.hpp:

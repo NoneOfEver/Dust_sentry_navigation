@@ -6,5 +6,5 @@ C_DEFINES = -DBUILDING_ROS2 -DDISABLE_PCAP -DRCUTILS_ENABLE_FAULT_INJECTION -DRO
 
 C_INCLUDES = -I/home/rmsentry/ros_ws/build/livox_ros_driver2/rosidl_generator_c -isystem /opt/ros/humble/include/builtin_interfaces -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/std_msgs
 
-C_FLAGS = -std=gnu11 -fPIC -Wall
+C_FLAGS = -O3 -DNDEBUG -std=gnu11 -fPIC -Wall
 

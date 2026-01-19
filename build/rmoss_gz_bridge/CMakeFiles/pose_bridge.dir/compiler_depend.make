@@ -962,6 +962,7 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_main.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -978,8 +979,14 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_main.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/ss_flags.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/sysmacros.h \
@@ -1023,10 +1030,12 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_main.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -2381,6 +2390,7 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -2397,8 +2407,14 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/ss_flags.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/sysmacros.h \
@@ -2442,10 +2458,12 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -2806,8 +2824,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/altimeter__struct.hpp:
 
-/opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/altimeter__builder.hpp:
-
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/video_record__type_support.hpp:
 
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/dataframe.hpp:
@@ -2880,6 +2896,14 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/wrench__traits.hpp:
 
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__type_support.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__traits.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__builder.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__traits.hpp:
+
 /usr/include/c++/11/mutex:
 
 /opt/ros/humble/include/gps_msgs/gps_msgs/msg/detail/gps_status__traits.hpp:
@@ -2927,8 +2951,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/cwchar:
 
 /usr/include/c++/11/cstring:
-
-/usr/include/c++/11/cstdint:
 
 /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/bool__struct.hpp:
 
@@ -3008,8 +3030,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/c++/11/bits/sstream.tcc:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__traits.hpp:
-
 /usr/include/c++/11/bits/stl_construct.h:
 
 /opt/ros/humble/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/received_message_period.hpp:
@@ -3073,6 +3093,8 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/bits/functexcept.h:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
 
 /usr/include/c++/11/bits/fstream.tcc:
 
@@ -3422,6 +3444,8 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/parameter_type.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/list_parameters.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/node_options.hpp:
@@ -3459,12 +3483,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/rcutils/rcutils/types/hash_map.h:
 
 /usr/include/c++/11/tr1/exp_integral.tcc:
-
-/opt/ros/humble/include/rosgraph_msgs/rosgraph_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
-
-/opt/ros/humble/include/rcl/rcl/network_flow_endpoints.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:
 
 /usr/include/ignition/msgs8/gz/msgs/fluid_pressure.pb.h:
 
@@ -3592,8 +3610,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/ignition/msgs8/ignition/msgs/contactsensor.pb.h:
 
-/opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__type_support.hpp:
-
 /usr/include/x86_64-linux-gnu/bits/signum-arch.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/get_node_timers_interface.hpp:
@@ -3663,8 +3679,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/detail/time__builder.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/intra_process_setting.hpp:
-
-/usr/include/ignition/msgs8/ignition/msgs/world_reset.pb.h:
 
 /opt/ros/humble/include/libstatistics_collector/libstatistics_collector/collector/metric_details_interface.hpp:
 
@@ -3916,6 +3930,10 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/c++/11/bits/locale_facets.tcc:
 
+/opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/altimeter__builder.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
 /usr/lib/gcc/x86_64-linux-gnu/11/include/stdalign.h:
 
 /usr/include/c++/11/bits/stl_numeric.h:
@@ -4150,6 +4168,10 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/rclcpp/rclcpp/expand_topic_or_service_name.hpp:
 
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__type_support.hpp:
+
+/opt/ros/humble/include/rclcpp/rclcpp/rate.hpp:
+
 /opt/ros/humble/include/rclcpp/rclcpp/experimental/buffers/buffer_implementation_base.hpp:
 
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/string_vec.hpp:
@@ -4185,6 +4207,12 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/rclcpp/rclcpp/clock.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/function_traits.hpp:
+
+/opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/joint_state.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/wrench__builder.hpp:
+
+/usr/include/ignition/msgs8/ignition/msgs/diagnostics.pb.h:
 
 /usr/include/ignition/msgs8/gz/msgs/light.pb.h:
 
@@ -4229,10 +4257,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/exception:
 
 /opt/ros/humble/include/rclcpp/rclcpp/init_options.hpp:
-
-/opt/ros/humble/include/rclcpp/rclcpp/rate.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__type_support.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/node_clock_interface.hpp:
 
@@ -4293,6 +4317,12 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/rclcpp/rclcpp/subscription_traits.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/timer.hpp:
+
+/opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/string_vec__struct.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__struct.hpp:
+
+/usr/include/c++/11/bits/ptr_traits.h:
 
 /usr/include/c++/11/bits/erase_if.h:
 
@@ -4477,12 +4507,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/google/protobuf/message_lite.h:
 
 /usr/include/google/protobuf/metadata_lite.h:
-
-/opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/string_vec__struct.hpp:
-
-/usr/include/c++/11/bits/ptr_traits.h:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__struct.hpp:
 
 /usr/include/google/protobuf/reflection_ops.h:
 
@@ -4677,12 +4701,6 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/x86_64-linux-gnu/bits/locale.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
-
-/opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/joint_state.hpp:
-
-/usr/include/ignition/msgs8/ignition/msgs/diagnostics.pb.h:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/wrench__builder.hpp:
 
 /usr/include/ignition/msgs8/ignition/msgs/ellipsoidgeom.pb.h:
 
@@ -4879,6 +4897,8 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/ignition/msgs8/ignition/msgs/sky.pb.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
 /usr/include/ignition/msgs8/ignition/msgs/sonar.pb.h:
 
@@ -5078,6 +5098,8 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
@@ -5098,6 +5120,14 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
+/opt/ros/humble/include/rosgraph_msgs/rosgraph_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
+
+/opt/ros/humble/include/rcl/rcl/network_flow_endpoints.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
+
 /usr/include/google/protobuf/stubs/port.h:
 
 /usr/include/x86_64-linux-gnu/bits/siginfo-consts-arch.h:
@@ -5113,6 +5143,14 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/c++/11/tr1/legendre_function.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
+
+/usr/include/c++/11/cstdint:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
+/usr/include/ignition/msgs8/ignition/msgs/world_reset.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /opt/ros/humble/include/ros_gz_interfaces/ros_gz_interfaces/msg/detail/sensor_noise__traits.hpp:
 
@@ -5202,6 +5240,10 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
 
+/opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__type_support.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__type_support.hpp:
@@ -5223,6 +5265,10 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /usr/include/x86_64-linux-gnu/bits/timesize.h:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/gthr-default.h:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/wrench__struct.hpp:
+
+/usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h:
 
 /usr/include/ignition/math6/gz/math/Export.hh:
 
@@ -5288,6 +5334,10 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_array__traits.hpp:
 
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__struct.hpp:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__builder.hpp:
+
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__struct.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__type_support.hpp:
@@ -5307,17 +5357,3 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_node.cpp.o: /home/rmsentry/ros_ws/src
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__type_support.hpp:
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__builder.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__traits.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__builder.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__builder.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__struct.hpp:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance_stamped__type_support.hpp:
-
-/usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h:
-
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/wrench__struct.hpp:

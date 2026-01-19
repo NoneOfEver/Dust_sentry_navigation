@@ -1046,6 +1046,7 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -1062,8 +1063,14 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
   /usr/include/x86_64-linux-gnu/bits/ss_flags.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/sysmacros.h \
@@ -1107,10 +1114,12 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -1199,6 +1208,18 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /usr/include/x86_64-linux-gnu/bits/wchar.h:
 
+/usr/include/x86_64-linux-gnu/bits/waitflags.h:
+
+/usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
+
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
+/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
+
+/usr/include/x86_64-linux-gnu/bits/typesizes.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
+
 /usr/include/c++/11/bits/stl_deque.h:
 
 /usr/include/google/protobuf/stubs/hash.h:
@@ -1250,6 +1271,8 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /usr/include/c++/11/bits/functexcept.h:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
 
 /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/odometry_publisher.hpp:
 
@@ -1501,6 +1524,8 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /usr/include/c++/11/bits/locale_facets.tcc:
 
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
 /usr/include/c++/11/bits/regex_constants.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/subscription_factory.hpp:
@@ -1630,6 +1655,8 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /usr/include/google/protobuf/port_undef.inc:
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
 /usr/include/c++/11/bits/stl_map.h:
 
@@ -1791,6 +1818,8 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /usr/include/ignition/msgs8/ignition/msgs/contactsensor.pb.h:
 
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__type_support.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/signum-arch.h:
@@ -1939,8 +1968,6 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /opt/ros/humble/include/rclcpp/rclcpp/intra_process_setting.hpp:
 
-/usr/include/ignition/msgs8/ignition/msgs/world_reset.pb.h:
-
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__struct.hpp:
 
 /usr/include/ignition/transport11/gz/transport/TransportTypes.hh:
@@ -2063,6 +2090,10 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /opt/ros/humble/include/rclcpp/rclcpp/create_subscription.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
+
 /usr/include/c++/11/bits/quoted_string.h:
 
 /usr/include/math.h:
@@ -2074,10 +2105,6 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /usr/include/ignition/math6/gz/math/Material.hh:
 
 /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_gimbal_actuator.hpp:
-
-/opt/ros/humble/include/rcl/rcl/network_flow_endpoints.h:
-
-/opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:
 
 /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__builder.hpp:
 
@@ -2251,6 +2278,10 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /usr/include/x86_64-linux-gnu/bits/types/time_t.h:
 
+/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
+
+/opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__traits.hpp:
+
 /usr/include/c++/11/functional:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__builder.hpp:
@@ -2258,8 +2289,6 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /opt/ros/humble/include/rclcpp/rclcpp/waitable.hpp:
 
 /usr/include/signal.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
 
 /usr/include/c++/11/bits/char_traits.h:
 
@@ -2292,8 +2321,6 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__traits.hpp:
 
 /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/shooter_controller.hpp:
-
-/usr/include/c++/11/cstdint:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__type_support.hpp:
 
@@ -2430,10 +2457,6 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /opt/ros/humble/include/rclcpp/rclcpp/experimental/create_intra_process_buffer.hpp:
 
 /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/node_timers_interface.hpp:
-
-/opt/ros/humble/include/rclcpp/rclcpp/any_subscription_callback.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
 /opt/ros/humble/include/rclcpp/rclcpp/experimental/subscription_intra_process.hpp:
 
@@ -2636,10 +2659,6 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /usr/include/c++/11/iosfwd:
 
 /usr/include/c++/11/iostream:
-
-/opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__traits.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
 
 /usr/include/ignition/msgs8/ignition/msgs/undo_redo.pb.h:
 
@@ -3183,6 +3202,8 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /usr/include/x86_64-linux-gnu/bits/ss_flags.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+
 /usr/include/ignition/msgs8/ignition/msgs/sonar.pb.h:
 
 /usr/include/ignition/msgs8/ignition/msgs/spherical_coordinates.pb.h:
@@ -3363,6 +3384,12 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
+/opt/ros/humble/include/rcl/rcl/network_flow_endpoints.h:
+
+/opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
+
 /usr/include/google/protobuf/stubs/port.h:
 
 /usr/include/x86_64-linux-gnu/bits/siginfo-consts-arch.h:
@@ -3378,6 +3405,14 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /usr/include/c++/11/tr1/legendre_function.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
+
+/usr/include/c++/11/cstdint:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
+/usr/include/ignition/msgs8/ignition/msgs/world_reset.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /usr/include/ignition/transport11/gz/transport/Export.hh:
 
@@ -3432,11 +3467,3 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: /home/rmsentr
 /opt/ros/humble/include/rmw/rmw/event.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/include/x86_64-linux-gnu/bits/typesizes.h:
-
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
-
-/usr/include/x86_64-linux-gnu/bits/waitflags.h:

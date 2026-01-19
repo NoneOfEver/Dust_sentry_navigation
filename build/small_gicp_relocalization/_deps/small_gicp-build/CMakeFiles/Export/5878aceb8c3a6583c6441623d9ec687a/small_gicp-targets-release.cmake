@@ -1,11 +1,11 @@
 #----------------------------------------------------------------
-# Generated CMake target import file for configuration "Release".
+# Generated CMake target import file for configuration "release".
 #----------------------------------------------------------------
 
 # Commands may need to know the format version.
 set(CMAKE_IMPORT_FILE_VERSION 1)
 
-# Import target "small_gicp::small_gicp" for configuration "Release"
+# Import target "small_gicp::small_gicp" for configuration "release"
 set_property(TARGET small_gicp::small_gicp APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(small_gicp::small_gicp PROPERTIES
   IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/lib/libsmall_gicp.so"

@@ -167,11 +167,16 @@ CMakeFiles/rmoss_projectile_motion.dir/src/gaf_projectile_solver.cpp.o: /home/rm
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -209,6 +214,7 @@ CMakeFiles/rmoss_projectile_motion.dir/src/gaf_projectile_solver.cpp.o: /home/rm
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/11/bits/atomic_word.h \
   /usr/include/x86_64-linux-gnu/c++/11/bits/c++allocator.h \
@@ -625,11 +631,18 @@ CMakeFiles/rmoss_projectile_motion.dir/src/gimbal_transform_tool.cpp.o: /home/rm
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -668,6 +681,7 @@ CMakeFiles/rmoss_projectile_motion.dir/src/gimbal_transform_tool.cpp.o: /home/rm
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -866,11 +880,16 @@ CMakeFiles/rmoss_projectile_motion.dir/src/gravity_projectile_solver.cpp.o: /hom
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -908,6 +927,7 @@ CMakeFiles/rmoss_projectile_motion.dir/src/gravity_projectile_solver.cpp.o: /hom
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/11/bits/atomic_word.h \
   /usr/include/x86_64-linux-gnu/c++/11/bits/c++allocator.h \
@@ -1072,11 +1092,16 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -1114,6 +1139,7 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/11/bits/atomic_word.h \
   /usr/include/x86_64-linux-gnu/c++/11/bits/c++allocator.h \
@@ -1155,6 +1181,8 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 /usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
 
@@ -1428,6 +1456,20 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/c++/11/bits/ostream.tcc:
 
+/usr/include/eigen3/Eigen/src/Core/ArrayWrapper.h:
+
+/usr/include/c++/11/bits/locale_facets_nonio.tcc:
+
+/usr/include/c++/11/bits/locale_facets_nonio.h:
+
+/usr/include/eigen3/Eigen/src/Core/Matrix.h:
+
+/usr/include/eigen3/Eigen/src/plugins/ReshapedMethods.h:
+
+/usr/include/c++/11/bits/locale_conv.h:
+
+/usr/include/c++/11/bits/locale_classes.tcc:
+
 /usr/include/errno.h:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/error_constants.h:
@@ -1522,6 +1564,10 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/c++/11/bits/stringfwd.h:
 
+/usr/include/c++/11/bits/locale_facets.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
+
 /usr/include/c++/11/bits/string_view.tcc:
 
 /usr/include/c++/11/cstddef:
@@ -1592,8 +1638,6 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/c++/11/tr1/ell_integral.tcc:
 
-/usr/include/c++/11/cwchar:
-
 /usr/include/c++/11/bits/stl_algobase.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h:
@@ -1639,8 +1683,6 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 /usr/include/c++/11/tr1/beta_function.tcc:
 
 /usr/include/c++/11/array:
-
-/home/rmsentry/ros_ws/src/rmoss_core/rmoss_projectile_motion/include/rmoss_projectile_motion/iterative_projectile_tool.hpp:
 
 /usr/include/c++/11/typeinfo:
 
@@ -1718,10 +1760,6 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/x86_64-linux-gnu/bits/time.h:
 
-/usr/include/eigen3/Eigen/src/Core/ArrayWrapper.h:
-
-/usr/include/c++/11/bits/locale_facets_nonio.tcc:
-
 /usr/include/c++/11/bits/memoryfwd.h:
 
 /usr/include/c++/11/bits/stl_function.h:
@@ -1775,6 +1813,8 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 /usr/include/alloca.h:
 
 /usr/include/c++/11/bits/shared_ptr_atomic.h:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
 
 /usr/include/c++/11/memory:
 
@@ -1846,6 +1886,8 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/x86_64-linux-gnu/asm/errno.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 
 /usr/include/x86_64-linux-gnu/bits/cpu-set.h:
@@ -1874,7 +1916,7 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
-/usr/include/c++/11/bits/locale_classes.tcc:
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
@@ -1906,6 +1948,10 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
+/usr/include/c++/11/cwchar:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
+
 /usr/include/time.h:
 
 /usr/include/x86_64-linux-gnu/bits/setjmp.h:
@@ -1920,11 +1966,19 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
+/home/rmsentry/ros_ws/src/rmoss_core/rmoss_projectile_motion/include/rmoss_projectile_motion/iterative_projectile_tool.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+
 /usr/include/x86_64-linux-gnu/bits/timex.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/FILE.h:
+
+/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/point.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
@@ -1985,6 +2039,8 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 /opt/ros/humble/include/rosidl_runtime_cpp/rosidl_runtime_cpp/traits.hpp:
 
 /usr/include/c++/11/bits/stl_bvector.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
@@ -2056,8 +2112,6 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 
 /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/point__type_support.hpp:
 
-/opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/point.hpp:
-
 /usr/include/x86_64-linux-gnu/bits/endian.h:
 
 /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/message_initialization.h:
@@ -2075,15 +2129,3 @@ CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: /hom
 /usr/include/eigen3/Eigen/src/Core/Diagonal.h:
 
 /usr/include/c++/11/bits/istream.tcc:
-
-/usr/include/eigen3/Eigen/src/Core/Matrix.h:
-
-/usr/include/eigen3/Eigen/src/plugins/ReshapedMethods.h:
-
-/usr/include/c++/11/bits/locale_conv.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/include/c++/11/bits/locale_facets.tcc:
-
-/usr/include/c++/11/bits/locale_facets_nonio.h:

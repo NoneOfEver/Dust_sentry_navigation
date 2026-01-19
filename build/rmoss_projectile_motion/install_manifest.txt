@@ -1,3 +1,3 @@
 /home/rmsentry/ros_ws/install/rmoss_projectile_motion/lib/librmoss_projectile_motion.so
 /home/rmsentry/ros_ws/install/rmoss_projectile_motion/share/rmoss_projectile_motion/cmake/rmoss_projectile_motionExport.cmake
-/home/rmsentry/ros_ws/install/rmoss_projectile_motion/share/rmoss_projectile_motion/cmake/rmoss_projectile_motionExport-noconfig.cmake
+/home/rmsentry/ros_ws/install/rmoss_projectile_motion/share/rmoss_projectile_motion/cmake/rmoss_projectile_motionExport-release.cmake

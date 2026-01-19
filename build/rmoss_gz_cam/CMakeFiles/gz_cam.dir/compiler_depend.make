@@ -973,6 +973,7 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -989,8 +990,14 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
   /usr/include/x86_64-linux-gnu/bits/ss_flags.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/sysmacros.h \
@@ -1034,10 +1041,12 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -1112,6 +1121,8 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
 
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
 
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
@@ -1164,11 +1175,17 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/siginfo-consts-arch.h:
 
 /usr/include/x86_64-linux-gnu/bits/siginfo-arch.h:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
 
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
@@ -1181,6 +1198,8 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
@@ -1521,6 +1540,8 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
 /usr/include/ignition/msgs8/ignition/msgs/actuators.pb.h:
 
 /usr/include/ignition/msgs8/ignition/msgs/actor.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
 /usr/include/ignition/msgs8/ignition/msgs/PointCloudPackedUtils.hh:
 
@@ -2052,6 +2073,8 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
 
 /usr/lib/gcc/x86_64-linux-gnu/11/include/stdalign.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
 /usr/include/c++/11/bits/locale_facets.tcc:
 
 /usr/include/c++/11/bits/this_thread_sleep.h:
@@ -2531,6 +2554,8 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
 /usr/include/c++/11/bits/stl_multiset.h:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/srv/list_parameters.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
 
 /opt/ros/humble/include/rcl_interfaces/rcl_interfaces/msg/parameter_type.hpp:
 
@@ -3019,6 +3044,8 @@ CMakeFiles/gz_cam.dir/src/gz_cam_main.cpp.o: /home/rmsentry/ros_ws/src/rmoss_gaz
 /usr/include/c++/11/bits/cxxabi_init_exception.h:
 
 /usr/include/c++/11/bits/fstream.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
 

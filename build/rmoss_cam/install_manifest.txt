@@ -3,4 +3,4 @@
 /home/rmsentry/ros_ws/install/rmoss_cam/lib/libvirtual_cam_component.so
 /home/rmsentry/ros_ws/install/rmoss_cam/lib/libimage_task_demo_component.so
 /home/rmsentry/ros_ws/install/rmoss_cam/share/rmoss_cam/cmake/export_rmoss_camExport.cmake
-/home/rmsentry/ros_ws/install/rmoss_cam/share/rmoss_cam/cmake/export_rmoss_camExport-noconfig.cmake
+/home/rmsentry/ros_ws/install/rmoss_cam/share/rmoss_cam/cmake/export_rmoss_camExport-release.cmake

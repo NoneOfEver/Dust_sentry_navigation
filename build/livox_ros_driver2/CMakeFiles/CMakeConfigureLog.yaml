@@ -898,3 +898,277 @@ events:
         
       exitCode: 0
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:37 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-JisAfG"
+      binary: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-JisAfG"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/cmake/modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-JisAfG'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d69c1/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d69c1.dir/build.make CMakeFiles/cmTC_d69c1.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-JisAfG”
+        Building C object CMakeFiles/cmTC_d69c1.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_d69c1.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-JisAfG/test_mpi.c
+        Linking C executable cmTC_d69c1
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d69c1.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_d69c1.dir/test_mpi.c.o -o cmTC_d69c1  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-JisAfG”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:37 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-zwZo9j"
+      binary: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-zwZo9j"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/cmake/modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-zwZo9j'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2b562/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2b562.dir/build.make CMakeFiles/cmTC_2b562.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-zwZo9j”
+        Building C object CMakeFiles/cmTC_2b562.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_2b562.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-zwZo9j/test_mpi.c
+        Linking C executable cmTC_2b562
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2b562.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_2b562.dir/test_mpi.c.o -o cmTC_2b562  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-zwZo9j”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:37 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws"
+      binary: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/cmake/modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_dd6ab/fast
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws”
+        /usr/bin/gmake  -f CMakeFiles/cmTC_dd6ab.dir/build.make CMakeFiles/cmTC_dd6ab.dir/build
+        gmake[2]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws”
+        Building C object CMakeFiles/cmTC_dd6ab.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_dd6ab.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws/test_mpi.c
+        Linking C executable cmTC_dd6ab
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_dd6ab.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_dd6ab.dir/test_mpi.c.o -o cmTC_dd6ab  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[2]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws”
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m5Tgws”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:37 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX"
+      binary: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/cmake/modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_308e8/fast
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX”
+        /usr/bin/gmake  -f CMakeFiles/cmTC_308e8.dir/build.make CMakeFiles/cmTC_308e8.dir/build
+        gmake[2]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX”
+        Building C object CMakeFiles/cmTC_308e8.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_308e8.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX/test_mpi.c
+        Linking C executable cmTC_308e8
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_308e8.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_308e8.dir/test_mpi.c.o -o cmTC_308e8  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[2]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX”
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-oIyIMX”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:37 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m1fUzx"
+      binary: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m1fUzx"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/cmake/modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m1fUzx'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8f64f/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_8f64f.dir/build.make CMakeFiles/cmTC_8f64f.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m1fUzx”
+        Building C object CMakeFiles/cmTC_8f64f.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_8f64f.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m1fUzx/test_mpi.c
+        Linking C executable cmTC_8f64f
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8f64f.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_8f64f.dir/test_mpi.c.o -o cmTC_8f64f  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-m1fUzx”
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/local/share/cmake-3.29/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:270 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:319 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:540 (find_external_library)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/humble/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/humble/share/ament_cmake_auto/cmake/ament_auto_find_build_dependencies.cmake:67 (find_package)"
+      - "CMakeLists.txt:37 (ament_auto_find_build_dependencies)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-61hPKY"
+      binary: "/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-61hPKY"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/cmake/modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-61hPKY'
+        
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_a8a84/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_a8a84.dir/build.make CMakeFiles/cmTC_a8a84.dir/build
+        gmake[1]: 进入目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-61hPKY”
+        Building C object CMakeFiles/cmTC_a8a84.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_a8a84.dir/test_mpi.c.o -c /home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-61hPKY/test_mpi.c
+        Linking C executable cmTC_a8a84
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_a8a84.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_a8a84.dir/test_mpi.c.o -o cmTC_a8a84  /usr/lib/x86_64-linux-gnu/libmpi.so
+        gmake[1]: 离开目录“/home/rmsentry/ros_ws/build/livox_ros_driver2/CMakeFiles/CMakeScratch/TryCompile-61hPKY”
+        
+      exitCode: 0
+...

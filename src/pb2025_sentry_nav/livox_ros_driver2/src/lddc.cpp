@@ -317,8 +317,8 @@ void Lddc::PublishPointcloud2Data(
     publisher_ptr = std::dynamic_pointer_cast<Publisher<PointCloud2>>(GetCurrentPublisher(index));
   }
   if (kOutputToRos == output_type_) {
-    DRIVER_INFO(*cur_node_, "PointCloud2 shape - width: %d, height: %d, point_step: %d, row_step: %d, data size: %zu",
-      cloud.width, cloud.height, cloud.point_step, cloud.row_step, cloud.data.size());
+    // DRIVER_INFO(*cur_node_, "PointCloud2 shape - width: %d, height: %d, point_step: %d, row_step: %d, data size: %zu",
+    //   cloud.width, cloud.height, cloud.point_step, cloud.row_step, cloud.data.size());
     
     // Print each point: x, y, z, timestamp
     if (cloud.width > 0) {
@@ -339,7 +339,7 @@ void Lddc::PublishPointcloud2Data(
           //   i, x, y, z, timestamp);
         }
       }
-      DRIVER_INFO(*cur_node_, "Total points: %d", num_points);
+      //DRIVER_INFO(*cur_node_, "Total points: %d", num_points);
     }
     
     publisher_ptr->publish(cloud);

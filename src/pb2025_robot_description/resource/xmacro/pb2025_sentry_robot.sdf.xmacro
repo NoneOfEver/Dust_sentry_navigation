@@ -13,7 +13,7 @@
     <!-- 底盘距离水平地面的高度 -->
     <xmacro_define_value name="chassis_height" value="0.10" />
     <!-- gimbal_yaw 相对于底盘的 z 轴安装偏移 -->
-    <xmacro_define_value name="gimbal_yaw_height" value="0.26" />
+    <xmacro_define_value name="gimbal_yaw_height" value="0.10" />
     <!-- gimbal_pitch 相对于 gimbal_yaw 的高度差 -->
     <xmacro_define_value name="gimbal_pitch_height" value="0.20" />
 
@@ -27,7 +27,7 @@
 
         <!-- front livox (primary lidar) -->
         <!-- creates link/frame: front_mid360 -->
-        <xmacro_block name="livox" prefix="front_" parent="gimbal_yaw" pose="0 0.02 0.3 ${pi/6} ${pi/3} ${pi/36}" update_rate="20" samples="1875"/>
+        <xmacro_block name="livox" prefix="front_" parent="chassis" pose="0.10 -0.10 0.5 ${pi/2} 0 ${-pi/4}" update_rate="20" samples="1875"/>
 
         <!-- rear livox (second lidar)
         <xmacro_block name="livox" prefix="rear_" parent="gimbal_pitch" pose="-0.0496 -0.0936 0.1 ${pi/6} 0 0" update_rate="20" samples="1875"/> -->

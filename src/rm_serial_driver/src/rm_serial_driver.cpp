@@ -101,7 +101,7 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
       try{
         CmdVelPacket packet;
         packet.linear_x = msg->linear.x;
-        packet.linear_y = msg->linear.y;
+        packet.linear_y = -msg->linear.y;
         crc16::Append_CRC16_Check_Sum(reinterpret_cast<uint8_t *>(&packet), sizeof(packet));
 
         std::vector<uint8_t> data = cmd_toVector(packet);

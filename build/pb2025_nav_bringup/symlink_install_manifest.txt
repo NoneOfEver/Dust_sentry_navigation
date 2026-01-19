@@ -10,6 +10,8 @@
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/launch/rviz_launch.py
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/launch/slam_launch.py
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/reality/reserve
+/home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/reality/rmul_2026.pgm
+/home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/reality/rmul_2026.yaml
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/reality/test2.pgm
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/reality/test2.yaml
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmuc_2024.pgm
@@ -21,8 +23,10 @@
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.pgm
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.yaml
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/pcd/reality/reserve
+/home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/pcd/reality/rmul_2026.pcd
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/pcd/reality/test2.pcd
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/pcd/simulation/readme.md
+/home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/config/reality/livox_lidar_config.json
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/config/reality/mid360_user_config.json
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/config/reality/nav2_params.yaml
 /home/rmsentry/ros_ws/install/pb2025_nav_bringup/share/pb2025_nav_bringup/config/simulation/nav2_params.yaml

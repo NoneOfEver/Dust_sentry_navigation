@@ -6,5 +6,5 @@ C_DEFINES = -DRCUTILS_ENABLE_FAULT_INJECTION -DROS_PACKAGE_NAME=\"livox_interfac
 
 C_INCLUDES = -I/home/rmsentry/ros_ws/build/livox_interfaces/rosidl_generator_c -I/home/rmsentry/ros_ws/build/livox_interfaces/rosidl_generator_py -I/usr/include/python3.10 -I/home/rmsentry/ros_ws/build/livox_interfaces/rosidl_typesupport_introspection_c -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rosidl_typesupport_c -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/builtin_interfaces -isystem /opt/ros/humble/include/std_msgs -isystem /opt/ros/humble/include/rmw -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_c -isystem /opt/ros/humble/include/fastcdr -isystem /opt/ros/humble/include/rosidl_runtime_cpp -isystem /opt/ros/humble/include/rosidl_typesupport_fastrtps_cpp -isystem /opt/ros/humble/include/rosidl_typesupport_fastrtps_c -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_cpp
 
-C_FLAGS = -std=gnu99 -fPIC -Wall -Wextra
+C_FLAGS = -O3 -DNDEBUG -std=gnu99 -fPIC -Wall -Wextra
 
