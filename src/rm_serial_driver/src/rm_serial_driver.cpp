@@ -281,6 +281,12 @@ bool crc_ok = crc16::Verify_CRC16_Check_Sum(data.data(), data.size());
           // 读取当前血量（NavPacket 中为 uint16_t）
           uint16_t current_HP = nav_packet.current_HP;
           
+          // 验证血量数据有效性：只接受0-400范围内的数据
+          if (current_HP < 0 || current_HP > 400) {
+            // RCLCPP_WARN(get_logger(), "Invalid current_HP: %u (out of range 0-400), discarding data", current_HP);
+            continue;
+          }
+          
           // // 打印导航数据详细信息
           // RCLCPP_WARN(get_logger(), "===== Received Navigation (0xA6) Data =====");
           // RCLCPP_WARN(get_logger(), "Header: 0x%02X", nav_packet.header);
@@ -289,16 +295,16 @@ bool crc_ok = crc16::Verify_CRC16_Check_Sum(data.data(), data.size());
           //            nav_packet.checksum, crc_ok ? "YES" : "NO");
           // RCLCPP_WARN(get_logger(), "Packet Size: %zu bytes", sizeof(nav_packet));
           
-          // // 打印原始数据包（十六进制）
-          // std::string hex_data = "Raw Data: ";
-          // const uint8_t* raw_data = reinterpret_cast<const uint8_t*>(&nav_packet);
-          // for (size_t i = 0; i < sizeof(nav_packet); ++i) {
-          //   char hex_str[4];
-          //   snprintf(hex_str, sizeof(hex_str), "%02X ", raw_data[i]);
-          //   hex_data += hex_str;
-          // }
-          // RCLCPP_WARN(get_logger(), "%s", hex_data.c_str());
-          // RCLCPP_WARN(get_logger(), "==========================================");
+          //打印原始数据包（十六进制）
+          std::string hex_data = "Raw Data: ";
+          const uint8_t* raw_data = reinterpret_cast<const uint8_t*>(&nav_packet);
+          for (size_t i = 0; i < sizeof(nav_packet); ++i) {
+            char hex_str[4];
+            snprintf(hex_str, sizeof(hex_str), "%02X ", raw_data[i]);
+            hex_data += hex_str;
+          }
+          RCLCPP_WARN(get_logger(), "%s", hex_data.c_str());
+          RCLCPP_WARN(get_logger(), "==========================================");
           
           if (refree_pub_) {
             rm_decision_interfaces::msg::Refree ref_msg;

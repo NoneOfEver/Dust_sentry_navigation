@@ -15,9 +15,11 @@ class nav_to_pose:
     def yaml_read(self):
         with open(self.yaml_path, 'r', encoding='utf-8') as f:
             cfg = f.read()
-            self.goal_dict = yaml.safe_load(cfg)
+            data = yaml.safe_load(cfg)
+            # 分离路径配置和其他配置
+            self.goal_dict = {k: v for k, v in data.items() if k not in ['path', 'path2']}
             self.nav_goal_name = list(self.goal_dict.keys())
-            self.goal_path = self.goal_dict['path']
+            self.goal_path = data.get('path', [])  # 默认使用'path'
 
     def wait_for_message(node, topic_type, topic):
         class _vfm(object):
