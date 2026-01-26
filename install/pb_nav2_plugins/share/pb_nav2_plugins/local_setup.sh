@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/pb_nav2_plugins/ament_cmake_environment_hooks/local_setup.sh
+/home/sentry2070/DUST_Sentry_Navigation/build/pb_nav2_plugins/ament_cmake_environment_hooks/local_setup.sh

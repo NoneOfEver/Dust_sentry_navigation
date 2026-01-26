@@ -1,3 +1,3 @@
-/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg:msg/GimblePosition.idl
-/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg:msg/DetectedId.idl
-/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg:msg/SelectedId.idl
+/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg:msg/GimblePosition.idl
+/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg:msg/DetectedId.idl
+/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg:msg/SelectedId.idl

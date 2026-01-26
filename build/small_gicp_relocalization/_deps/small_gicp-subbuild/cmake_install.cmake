@@ -1,4 +1,4 @@
-# Install script for directory: /home/rmsentry/ros_ws/build/small_gicp_relocalization/_deps/small_gicp-subbuild
+# Install script for directory: /home/sentry2070/DUST_Sentry_Navigation/build/small_gicp_relocalization/_deps/small_gicp-subbuild
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -45,5 +45,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/rmsentry/ros_ws/build/small_gicp_relocalization/_deps/small_gicp-subbuild/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/sentry2070/DUST_Sentry_Navigation/build/small_gicp_relocalization/_deps/small_gicp-subbuild/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

@@ -114,7 +114,7 @@ cdr_deserialize(
     cdr, ros_message.gt_tf);
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 size_t
 ROSIDL_TYPESUPPORT_FASTRTPS_CPP_PUBLIC_rmoss_interfaces

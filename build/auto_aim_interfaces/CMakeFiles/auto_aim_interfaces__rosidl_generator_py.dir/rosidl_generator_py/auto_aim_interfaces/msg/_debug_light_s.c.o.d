@@ -1,5 +1,5 @@
 CMakeFiles/auto_aim_interfaces__rosidl_generator_py.dir/rosidl_generator_py/auto_aim_interfaces/msg/_debug_light_s.c.o: \
- /home/rmsentry/ros_ws/build/auto_aim_interfaces/rosidl_generator_py/auto_aim_interfaces/msg/_debug_light_s.c \
+ /home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_generator_py/auto_aim_interfaces/msg/_debug_light_s.c \
  /usr/include/stdc-predef.h /usr/include/python3.10/Python.h \
  /usr/include/python3.10/patchlevel.h /usr/include/python3.10/pyconfig.h \
  /usr/include/x86_64-linux-gnu/python3.10/pyconfig.h \
@@ -216,6 +216,6 @@ CMakeFiles/auto_aim_interfaces__rosidl_generator_py.dir/rosidl_generator_py/auto
  /usr/include/python3.10/numpy/_neighborhood_iterator_imp.h \
  /usr/include/python3.10/numpy/__multiarray_api.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/visibility_control.h \
- /home/rmsentry/ros_ws/build/auto_aim_interfaces/rosidl_generator_c/auto_aim_interfaces/msg/detail/debug_light__struct.h \
- /home/rmsentry/ros_ws/build/auto_aim_interfaces/rosidl_generator_c/auto_aim_interfaces/msg/detail/debug_light__functions.h \
- /home/rmsentry/ros_ws/build/auto_aim_interfaces/rosidl_generator_c/auto_aim_interfaces/msg/rosidl_generator_c__visibility_control.h
+ /home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_generator_c/auto_aim_interfaces/msg/detail/debug_light__struct.h \
+ /home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_generator_c/auto_aim_interfaces/msg/detail/debug_light__functions.h \
+ /home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_generator_c/auto_aim_interfaces/msg/rosidl_generator_c__visibility_control.h

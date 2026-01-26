@@ -1,9 +1,9 @@
 {
   "package_name": "rm_decision_interfaces",
-  "output_dir": "/home/rmsentry/ros_ws/build/rm_decision_interfaces/rosidl_typesupport_fastrtps_cpp/rm_decision_interfaces",
+  "output_dir": "/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision_interfaces/rosidl_typesupport_fastrtps_cpp/rm_decision_interfaces",
   "template_dir": "/opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource",
   "idl_tuples": [
-    "/home/rmsentry/ros_ws/build/rm_decision_interfaces/rosidl_adapter/rm_decision_interfaces:msg/Refree.idl"
+    "/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision_interfaces/rosidl_adapter/rm_decision_interfaces:msg/Refree.idl"
   ],
   "ros_interface_dependencies": [
     "geometry_msgs:/opt/ros/humble/share/geometry_msgs/msg/Accel.idl",
@@ -78,7 +78,7 @@
     "/opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/msg__type_support.cpp.em",
     "/opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/srv__rosidl_typesupport_fastrtps_cpp.hpp.em",
     "/opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/resource/srv__type_support.cpp.em",
-    "/home/rmsentry/ros_ws/build/rm_decision_interfaces/rosidl_adapter/rm_decision_interfaces/msg/Refree.idl",
+    "/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision_interfaces/rosidl_adapter/rm_decision_interfaces/msg/Refree.idl",
     "/opt/ros/humble/share/geometry_msgs/msg/Accel.idl",
     "/opt/ros/humble/share/geometry_msgs/msg/AccelStamped.idl",
     "/opt/ros/humble/share/geometry_msgs/msg/AccelWithCovariance.idl",

@@ -23,7 +23,7 @@ function(ament_cmake_symlink_install_directory cmake_current_source_dir)
 
   # make destination absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/livox_sdk_vendor/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/livox_sdk_vendor/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -123,7 +123,7 @@ function(ament_cmake_symlink_install_files cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/livox_sdk_vendor/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/livox_sdk_vendor/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -181,7 +181,7 @@ function(ament_cmake_symlink_install_programs cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/livox_sdk_vendor/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/livox_sdk_vendor/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -251,7 +251,7 @@ function(ament_cmake_symlink_install_targets)
 
     # make destination an absolute path and ensure that it exists
     if(NOT IS_ABSOLUTE "${destination}")
-      set(destination "/home/rmsentry/ros_ws/install/livox_sdk_vendor/${destination}")
+      set(destination "/home/sentry2070/DUST_Sentry_Navigation/install/livox_sdk_vendor/${destination}")
     endif()
     if(NOT EXISTS "${destination}")
       file(MAKE_DIRECTORY "${destination}")
@@ -292,7 +292,7 @@ function(_ament_cmake_symlink_install_create_symlink absolute_file symlink)
   endif()
 
   execute_process(
-    COMMAND "/usr/local/bin/cmake" "-E" "create_symlink"
+    COMMAND "/usr/bin/cmake" "-E" "create_symlink"
       "${absolute_file}"
       "${symlink}"
   )
@@ -311,49 +311,49 @@ message(STATUS "Execute custom install script")
 # begin of custom install code
 
 # install(DIRECTORY "cmake" "DESTINATION" "share/livox_sdk_vendor")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" DIRECTORY "cmake" "DESTINATION" "share/livox_sdk_vendor")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" DIRECTORY "cmake" "DESTINATION" "share/livox_sdk_vendor")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/livox_sdk_vendor/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/livox_sdk_vendor/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/livox_sdk_vendor/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/livox_sdk_vendor/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/livox_sdk_vendor/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/livox_sdk_vendor/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/livox_sdk_vendor/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/livox_sdk_vendor")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/livox_sdk_vendor")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/livox_sdk_vendor")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/livox_sdk_vendor")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/livox_sdk_vendor")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/livox_sdk_vendor")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/livox_sdk_vendor")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/livox_sdk_vendor")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/livox_sdk_vendor")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/livox_sdk_vendor")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/livox_sdk_vendor")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/livox_sdk_vendor")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/livox_sdk_vendor")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/livox_sdk_vendor")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/livox_sdk_vendor")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/livox_sdk_vendor")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/livox_sdk_vendor")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/livox_sdk_vendor")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/livox_sdk_vendor")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/livox_sdk_vendor")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/packages/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/packages")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/packages/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/packages")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/packages/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/packages")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_index/share/ament_index/resource_index/packages/livox_sdk_vendor" "DESTINATION" "share/ament_index/resource_index/packages")
 
 # install(FILES "livox_sdk_vendor-extras.cmake" "DESTINATION" "share/livox_sdk_vendor/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "livox_sdk_vendor-extras.cmake" "DESTINATION" "share/livox_sdk_vendor/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "livox_sdk_vendor-extras.cmake" "DESTINATION" "share/livox_sdk_vendor/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig.cmake" "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig-version.cmake" "DESTINATION" "share/livox_sdk_vendor/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig.cmake" "/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig-version.cmake" "DESTINATION" "share/livox_sdk_vendor/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig-version.cmake" "DESTINATION" "share/livox_sdk_vendor/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_core/livox_sdk_vendorConfig-version.cmake" "DESTINATION" "share/livox_sdk_vendor/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor/package.xml" "DESTINATION" "share/livox_sdk_vendor")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor/package.xml" "DESTINATION" "share/livox_sdk_vendor")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor/package.xml" "DESTINATION" "share/livox_sdk_vendor")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_sdk_vendor/package.xml" "DESTINATION" "share/livox_sdk_vendor")

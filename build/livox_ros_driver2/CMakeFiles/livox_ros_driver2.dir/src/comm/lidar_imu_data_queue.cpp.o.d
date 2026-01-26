@@ -1,7 +1,7 @@
 CMakeFiles/livox_ros_driver2.dir/src/comm/lidar_imu_data_queue.cpp.o: \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/src/comm/lidar_imu_data_queue.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros_driver2/src/comm/lidar_imu_data_queue.cpp \
  /usr/include/stdc-predef.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros_driver2/src/comm/lidar_imu_data_queue.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros_driver2/src/comm/lidar_imu_data_queue.h \
  /usr/include/c++/11/cstdint \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \

@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/sensor_scan_generation/ament_cmake_core/sensor_scan_generationConfig-version.cmake
+/home/sentry2070/DUST_Sentry_Navigation/build/sensor_scan_generation/ament_cmake_core/sensor_scan_generationConfig-version.cmake

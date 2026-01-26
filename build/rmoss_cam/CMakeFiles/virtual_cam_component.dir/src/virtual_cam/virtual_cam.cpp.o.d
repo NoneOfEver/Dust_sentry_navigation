@@ -1,7 +1,7 @@
 CMakeFiles/virtual_cam_component.dir/src/virtual_cam/virtual_cam.cpp.o: \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_cam/src/virtual_cam/virtual_cam.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/src/virtual_cam/virtual_cam.cpp \
  /usr/include/stdc-predef.h \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_cam/include/rmoss_cam/virtual_cam.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/include/rmoss_cam/virtual_cam.hpp \
  /usr/include/c++/11/string \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -360,4 +360,4 @@ CMakeFiles/virtual_cam_component.dir/src/virtual_cam/virtual_cam.cpp.o: \
  /usr/include/opencv4/opencv2/video.hpp \
  /usr/include/opencv4/opencv2/video/tracking.hpp \
  /usr/include/opencv4/opencv2/video/background_segm.hpp \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_cam/include/rmoss_cam/cam_interface.hpp
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/include/rmoss_cam/cam_interface.hpp

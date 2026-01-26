@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/rmu_gazebo_simulator/rmu_gazebo_simulator/scripts/referee_system/simple_competition_1v1.py
+/home/sentry2070/DUST_Sentry_Navigation/src/rmu_gazebo_simulator/rmu_gazebo_simulator/scripts/referee_system/simple_competition_1v1.py

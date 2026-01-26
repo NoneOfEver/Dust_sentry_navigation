@@ -23,7 +23,7 @@ function(ament_cmake_symlink_install_directory cmake_current_source_dir)
 
   # make destination absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/fake_vel_transform/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/fake_vel_transform/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -123,7 +123,7 @@ function(ament_cmake_symlink_install_files cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/fake_vel_transform/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/fake_vel_transform/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -181,7 +181,7 @@ function(ament_cmake_symlink_install_programs cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/fake_vel_transform/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/fake_vel_transform/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -251,7 +251,7 @@ function(ament_cmake_symlink_install_targets)
 
     # make destination an absolute path and ensure that it exists
     if(NOT IS_ABSOLUTE "${destination}")
-      set(destination "/home/rmsentry/ros_ws/install/fake_vel_transform/${destination}")
+      set(destination "/home/sentry2070/DUST_Sentry_Navigation/install/fake_vel_transform/${destination}")
     endif()
     if(NOT EXISTS "${destination}")
       file(MAKE_DIRECTORY "${destination}")
@@ -292,7 +292,7 @@ function(_ament_cmake_symlink_install_create_symlink absolute_file symlink)
   endif()
 
   execute_process(
-    COMMAND "/usr/local/bin/cmake" "-E" "create_symlink"
+    COMMAND "/usr/bin/cmake" "-E" "create_symlink"
       "${absolute_file}"
       "${symlink}"
   )
@@ -311,76 +311,76 @@ message(STATUS "Execute custom install script")
 # begin of custom install code
 
 # install("TARGETS" "fake_vel_transform_node" "DESTINATION" "lib/fake_vel_transform")
-include("/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_symlink_install_targets_0_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_symlink_install_targets_0_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
 # install(DIRECTORY "include/" "DESTINATION" "include/fake_vel_transform")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" DIRECTORY "include/" "DESTINATION" "include/fake_vel_transform")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" DIRECTORY "include/" "DESTINATION" "include/fake_vel_transform")
 
 # install(FILES "/opt/ros/humble/lib/python3.10/site-packages/ament_package/template/environment_hook/library_path.sh" "DESTINATION" "share/fake_vel_transform/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/opt/ros/humble/lib/python3.10/site-packages/ament_package/template/environment_hook/library_path.sh" "DESTINATION" "share/fake_vel_transform/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/opt/ros/humble/lib/python3.10/site-packages/ament_package/template/environment_hook/library_path.sh" "DESTINATION" "share/fake_vel_transform/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
 
 # install("TARGETS" "fake_vel_transform" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")
-include("/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_symlink_install_targets_1_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_symlink_install_targets_1_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
 # install("TARGETS" "DESTINATION" "lib/fake_vel_transform")
-include("/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_symlink_install_targets_2_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_symlink_install_targets_2_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
 # install(DIRECTORY "launch" "DESTINATION" "share/fake_vel_transform")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" DIRECTORY "launch" "DESTINATION" "share/fake_vel_transform")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" DIRECTORY "launch" "DESTINATION" "share/fake_vel_transform")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/fake_vel_transform/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/fake_vel_transform/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/fake_vel_transform/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/fake_vel_transform/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/fake_vel_transform/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/fake_vel_transform/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/fake_vel_transform/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/fake_vel_transform")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/fake_vel_transform")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/fake_vel_transform")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/fake_vel_transform")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/fake_vel_transform")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/fake_vel_transform")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/fake_vel_transform")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/fake_vel_transform")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/fake_vel_transform")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/fake_vel_transform")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/fake_vel_transform")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/fake_vel_transform")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/fake_vel_transform")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/fake_vel_transform")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/fake_vel_transform")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/fake_vel_transform")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/fake_vel_transform")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/fake_vel_transform")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/fake_vel_transform")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/fake_vel_transform")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/packages/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/packages")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/packages/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/packages")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/packages/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/packages")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/packages/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/packages")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/rclcpp_components/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/rclcpp_components")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/rclcpp_components/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/rclcpp_components")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/rclcpp_components/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/rclcpp_components")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_index/share/ament_index/resource_index/rclcpp_components/fake_vel_transform" "DESTINATION" "share/ament_index/resource_index/rclcpp_components")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig.cmake" "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig-version.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig.cmake" "/home/rmsentry/ros_ws/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig-version.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig-version.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/fake_vel_transform/ament_cmake_core/fake_vel_transformConfig-version.cmake" "DESTINATION" "share/fake_vel_transform/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform/package.xml" "DESTINATION" "share/fake_vel_transform")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform/package.xml" "DESTINATION" "share/fake_vel_transform")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform/package.xml" "DESTINATION" "share/fake_vel_transform")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform/package.xml" "DESTINATION" "share/fake_vel_transform")

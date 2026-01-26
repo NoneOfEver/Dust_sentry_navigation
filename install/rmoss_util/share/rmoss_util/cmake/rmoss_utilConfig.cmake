@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/rmoss_util/ament_cmake_core/rmoss_utilConfig.cmake
+/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_util/ament_cmake_core/rmoss_utilConfig.cmake

@@ -49,7 +49,7 @@ class AutoFSM(Node):
         self.refree_sub = self.create_subscription(Refree, "/refree_data", self.msg_callback.callback_refree, QoSProfile(depth=1))
 
         # Connect to Navigation
-        self.navigator = BasicNavigator()
+        self.navigator = BasicNavigator(namespace=self.get_namespace())
         self.navigator.get_logger().info('等待 navigator 服务器连接...')
         self.navigator.waitUntilNav2Active()
         self.navigator.get_logger().info('成功连接导航服务')

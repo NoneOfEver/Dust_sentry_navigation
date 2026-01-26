@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/auto_aim_interfaces/msg/Target.msg
+/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces/msg/Target.msg

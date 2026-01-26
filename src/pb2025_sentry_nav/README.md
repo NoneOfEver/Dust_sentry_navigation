@@ -146,7 +146,7 @@ colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 ```bash
 ros2 launch pb2025_nav_bringup rm_navigation_simulation_launch.py \
-world:=rmuc_2025 \
+world:=rmul_2026 \
 slam:=False
 ```
 
@@ -190,7 +190,7 @@ use_robot_state_pub:=True
 
 ```bash
 ros2 launch pb2025_nav_bringup rm_navigation_reality_launch.py \
-world:=<YOUR_WORLD_NAME> \
+world:=rmul_2026 \
 slam:=False \
 use_robot_state_pub:=True
 ```

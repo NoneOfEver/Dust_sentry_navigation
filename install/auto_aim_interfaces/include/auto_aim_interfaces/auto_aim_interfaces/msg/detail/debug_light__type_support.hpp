@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/auto_aim_interfaces/rosidl_generator_cpp/auto_aim_interfaces/msg/detail/debug_light__type_support.hpp
+/home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_generator_cpp/auto_aim_interfaces/msg/detail/debug_light__type_support.hpp

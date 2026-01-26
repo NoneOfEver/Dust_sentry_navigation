@@ -52,7 +52,7 @@ cdr_deserialize(
   cdr >> ros_message.stage_remain_time;
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 size_t
 ROSIDL_TYPESUPPORT_FASTRTPS_CPP_PUBLIC_pb_rm_interfaces

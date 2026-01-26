@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/scripts/test_shoot_cmd.py
+/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/scripts/test_shoot_cmd.py

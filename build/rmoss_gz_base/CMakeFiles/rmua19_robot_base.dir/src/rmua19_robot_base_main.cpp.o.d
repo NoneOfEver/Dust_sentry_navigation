@@ -1,5 +1,5 @@
 CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/src/rmua19_robot_base_main.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/src/rmua19_robot_base_main.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/11/memory \
  /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
@@ -355,6 +355,7 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info_array.h \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info.h \
  /opt/ros/humble/include/rclcpp/rclcpp/event.hpp \
+ /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/detail/node_interfaces_helpers.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/qos.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/duration.hpp \
  /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/duration.hpp \
@@ -627,8 +628,8 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/thread_safe_synchronization.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_template.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/rmua19_robot_base_node.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_chassis_actuator.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/rmua19_robot_base_node.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_chassis_actuator.hpp \
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/twist.hpp \
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist__struct.hpp \
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/vector3__struct.hpp \
@@ -986,23 +987,23 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: \
  /usr/include/ignition/transport11/gz/transport/TopicUtils.hh \
  /usr/include/ignition/transport11/gz/transport/detail/Node.hh \
  /usr/include/ignition/transport11/ignition/transport/config.hh \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/hardware_interface.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_gimbal_actuator.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/gimbal.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__struct.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__builder.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__traits.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__type_support.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_shoot_actuator.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/shoot_cmd.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__struct.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__builder.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__traits.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__type_support.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_gimbal_imu.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_gimbal_encoder.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_odometry.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/hardware_interface.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_gimbal_actuator.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/gimbal.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__struct.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__builder.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__traits.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal__type_support.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_shoot_actuator.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/shoot_cmd.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__struct.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__builder.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__traits.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/shoot_cmd__type_support.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_gimbal_imu.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_gimbal_encoder.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_odometry.hpp \
  /opt/ros/humble/include/nav_msgs/nav_msgs/msg/odometry.hpp \
  /opt/ros/humble/include/nav_msgs/nav_msgs/msg/detail/odometry__struct.hpp \
  /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/header__struct.hpp \
@@ -1021,39 +1022,39 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: \
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__traits.hpp \
  /opt/ros/humble/include/nav_msgs/nav_msgs/msg/detail/odometry__type_support.hpp \
  /opt/ros/humble/include/nav_msgs/nav_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_light_bar_cmd.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/chassis_controller.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/pid.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gz_light_bar_cmd.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/chassis_controller.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/pid.hpp \
  /usr/include/ignition/math6/ignition/math/PID.hh \
  /usr/include/ignition/math6/gz/math/PID.hh \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/chassis_cmd.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__struct.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/chassis_cmd.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__struct.hpp \
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/accel__struct.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__builder.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__traits.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__builder.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__traits.hpp \
  /opt/ros/humble/include/geometry_msgs/geometry_msgs/msg/detail/accel__traits.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__type_support.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gimbal_controller.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/gimbal_cmd.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__struct.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__builder.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__traits.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__type_support.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/chassis_cmd__type_support.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/gimbal_controller.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/gimbal_cmd.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__struct.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__builder.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__traits.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/gimbal_cmd__type_support.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/joint_state.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/joint_state__struct.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/joint_state__builder.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/joint_state__traits.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/joint_state__type_support.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/pid.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/shooter_controller.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/pid.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/shooter_controller.hpp \
  /opt/ros/humble/include/example_interfaces/example_interfaces/msg/u_int8.hpp \
  /opt/ros/humble/include/example_interfaces/example_interfaces/msg/detail/u_int8__struct.hpp \
  /opt/ros/humble/include/example_interfaces/example_interfaces/msg/detail/u_int8__builder.hpp \
  /opt/ros/humble/include/example_interfaces/example_interfaces/msg/detail/u_int8__traits.hpp \
  /opt/ros/humble/include/example_interfaces/example_interfaces/msg/detail/u_int8__type_support.hpp \
  /opt/ros/humble/include/example_interfaces/example_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/odometry_publisher.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/odometry_publisher.hpp \
  /opt/ros/humble/include/tf2_ros/tf2_ros/transform_broadcaster.h \
  /opt/ros/humble/include/tf2_ros/tf2_ros/transform_broadcaster.hpp \
  /opt/ros/humble/include/tf2_ros/tf2_ros/visibility_control.hpp \
@@ -1071,11 +1072,11 @@ CMakeFiles/rmua19_robot_base.dir/src/rmua19_robot_base_main.cpp.o: \
  /opt/ros/humble/include/tf2_msgs/tf2_msgs/msg/detail/tf_message__type_support.hpp \
  /opt/ros/humble/include/tf2_msgs/tf2_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
  /opt/ros/humble/include/tf2_ros/tf2_ros/qos.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/robot_status.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__struct.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__builder.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__traits.hpp \
- /home/rmsentry/ros_ws/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__type_support.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/robot_status.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__struct.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__builder.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__traits.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_cpp/rmoss_interfaces/msg/detail/robot_status__type_support.hpp \
  /opt/ros/humble/include/std_msgs/std_msgs/msg/bool.hpp \
  /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/bool__struct.hpp \
  /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/bool__builder.hpp \

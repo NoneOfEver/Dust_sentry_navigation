@@ -1,7 +1,7 @@
 CMakeFiles/rmoss_projectile_motion.dir/src/iterative_projectile_tool.cpp.o: \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_projectile_motion/src/iterative_projectile_tool.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_projectile_motion/src/iterative_projectile_tool.cpp \
  /usr/include/stdc-predef.h \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_projectile_motion/include/rmoss_projectile_motion/iterative_projectile_tool.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_projectile_motion/include/rmoss_projectile_motion/iterative_projectile_tool.hpp \
  /usr/include/c++/11/string \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \

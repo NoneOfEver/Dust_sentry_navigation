@@ -1,1 +1,0 @@
-/home/rmsentry/ros_ws/src/rm_auto_aim/armor_solver/include/armor_solver/utils.hpp

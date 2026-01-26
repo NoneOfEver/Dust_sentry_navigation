@@ -23,7 +23,7 @@ function(ament_cmake_symlink_install_directory cmake_current_source_dir)
 
   # make destination absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/rmoss_core/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_core/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -123,7 +123,7 @@ function(ament_cmake_symlink_install_files cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/rmoss_core/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_core/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -181,7 +181,7 @@ function(ament_cmake_symlink_install_programs cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/rmoss_core/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_core/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -251,7 +251,7 @@ function(ament_cmake_symlink_install_targets)
 
     # make destination an absolute path and ensure that it exists
     if(NOT IS_ABSOLUTE "${destination}")
-      set(destination "/home/rmsentry/ros_ws/install/rmoss_core/${destination}")
+      set(destination "/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_core/${destination}")
     endif()
     if(NOT EXISTS "${destination}")
       file(MAKE_DIRECTORY "${destination}")
@@ -292,7 +292,7 @@ function(_ament_cmake_symlink_install_create_symlink absolute_file symlink)
   endif()
 
   execute_process(
-    COMMAND "/usr/local/bin/cmake" "-E" "create_symlink"
+    COMMAND "/usr/bin/cmake" "-E" "create_symlink"
       "${absolute_file}"
       "${symlink}"
   )
@@ -310,44 +310,44 @@ message(STATUS "Execute custom install script")
 
 # begin of custom install code
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/rmoss_core" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/rmoss_core" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/rmoss_core" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/rmoss_core" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/rmoss_core" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/rmoss_core" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/rmoss_core" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/rmoss_core" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/rmoss_core/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/rmoss_core/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/rmoss_core/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/rmoss_core/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/rmoss_core/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/rmoss_core/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/rmoss_core/environment")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/rmoss_core/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/rmoss_core/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/rmoss_core/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/rmoss_core/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/rmoss_core/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/rmoss_core/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/rmoss_core/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/rmoss_core")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/rmoss_core")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/rmoss_core")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/rmoss_core")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/rmoss_core")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/rmoss_core")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/rmoss_core")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/rmoss_core")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/rmoss_core")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/rmoss_core")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/rmoss_core")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/rmoss_core")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/rmoss_core")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/rmoss_core")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/rmoss_core")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/rmoss_core")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/rmoss_core")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/rmoss_core")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/rmoss_core")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/rmoss_core")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/packages/rmoss_core" "DESTINATION" "share/ament_index/resource_index/packages")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/packages/rmoss_core" "DESTINATION" "share/ament_index/resource_index/packages")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/packages/rmoss_core" "DESTINATION" "share/ament_index/resource_index/packages")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_index/share/ament_index/resource_index/packages/rmoss_core" "DESTINATION" "share/ament_index/resource_index/packages")
 
-# install(FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_core/rmoss_coreConfig.cmake" "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_core/rmoss_coreConfig-version.cmake" "DESTINATION" "share/rmoss_core/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_core/rmoss_coreConfig.cmake" "/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_core/rmoss_coreConfig-version.cmake" "DESTINATION" "share/rmoss_core/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_core/rmoss_coreConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_core/rmoss_coreConfig-version.cmake" "DESTINATION" "share/rmoss_core/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_core/rmoss_coreConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_core/rmoss_coreConfig-version.cmake" "DESTINATION" "share/rmoss_core/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core/package.xml" "DESTINATION" "share/rmoss_core")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core" FILES "/home/rmsentry/ros_ws/src/rmoss_core/rmoss_core/package.xml" "DESTINATION" "share/rmoss_core")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core/package.xml" "DESTINATION" "share/rmoss_core")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_core/package.xml" "DESTINATION" "share/rmoss_core")

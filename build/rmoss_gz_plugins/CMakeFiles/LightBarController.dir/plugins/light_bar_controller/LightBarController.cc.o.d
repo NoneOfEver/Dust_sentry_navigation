@@ -1,5 +1,5 @@
 CMakeFiles/LightBarController.dir/plugins/light_bar_controller/LightBarController.cc.o: \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_plugins/plugins/light_bar_controller/LightBarController.cc \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_plugins/plugins/light_bar_controller/LightBarController.cc \
  /usr/include/stdc-predef.h /usr/include/c++/11/mutex \
  /usr/include/c++/11/tuple /usr/include/c++/11/utility \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
@@ -818,7 +818,7 @@ CMakeFiles/LightBarController.dir/plugins/light_bar_controller/LightBarControlle
  /usr/include/ignition/gazebo6/ignition/gazebo/Util.hh \
  /usr/include/ignition/gazebo6/gz/sim/Util.hh \
  /usr/include/ignition/gazebo6/ignition/gazebo/Conversions.hh \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_plugins/plugins/light_bar_controller/LightBarController.hh \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_plugins/plugins/light_bar_controller/LightBarController.hh \
  /usr/include/ignition/gazebo6/ignition/gazebo/System.hh \
  /usr/include/ignition/gazebo6/gz/sim/System.hh \
  /usr/include/ignition/transport11/gz/transport/parameters/Registry.hh \

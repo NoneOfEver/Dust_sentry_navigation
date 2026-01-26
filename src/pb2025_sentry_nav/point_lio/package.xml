@@ -29,6 +29,7 @@
   <depend>livox_ros_driver2</depend>
   <depend>libunwind-dev</depend>
   <depend>libgoogle-glog-dev</depend>
+  <depend>boost</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

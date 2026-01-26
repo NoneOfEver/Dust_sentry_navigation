@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/rmoss_core/ament_cmake_core/rmoss_coreConfig-version.cmake
+/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_core/rmoss_coreConfig-version.cmake

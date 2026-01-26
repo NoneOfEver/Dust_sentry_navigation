@@ -1,6 +1,12 @@
 # Copyright(c) 2020 livoxtech limited.
 
 cmake_minimum_required(VERSION 3.5)
+
+# Set CMake policy to suppress PCL_ROOT warning
+if(POLICY CMP0074)
+  cmake_policy(SET CMP0074 NEW)
+endif()
+
 project(livox_ros2_driver)
 
 # Default to C99

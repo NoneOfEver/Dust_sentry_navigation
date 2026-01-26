@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/rmoss_interfaces/msg/referee/RfidStatusArray.msg
+/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_interfaces/msg/referee/RfidStatusArray.msg

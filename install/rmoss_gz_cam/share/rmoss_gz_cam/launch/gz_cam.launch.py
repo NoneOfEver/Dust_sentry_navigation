@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_cam/launch/gz_cam.launch.py
+/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_cam/launch/gz_cam.launch.py

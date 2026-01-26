@@ -1,1 +1,1 @@
-ament_cmake_symlink_install_targets("TARGET_FILES" "/home/rmsentry/ros_ws/build/small_gicp_relocalization/libsmall_gicp_relocalization.so" "TARGETS" "small_gicp_relocalization" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/sentry2070/DUST_Sentry_Navigation/build/small_gicp_relocalization/libsmall_gicp_relocalization.so" "TARGETS" "small_gicp_relocalization" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")

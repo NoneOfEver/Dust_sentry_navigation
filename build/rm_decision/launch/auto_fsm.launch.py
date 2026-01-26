@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/rm_decision/rm_decision/launch/auto_fsm.launch.py
+/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/rm_decision/launch/auto_fsm.launch.py

@@ -1,8 +1,8 @@
-# Install script for directory: /home/rmsentry/ros_ws/src/rmoss_core/rmoss_util/test
+# Install script for directory: /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_util/test
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/rmsentry/ros_ws/install/rmoss_util")
+  set(CMAKE_INSTALL_PREFIX "/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_util")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -12,7 +12,7 @@ if(NOT DEFINED CMAKE_INSTALL_CONFIG_NAME)
     string(REGEX REPLACE "^[^A-Za-z0-9_]+" ""
            CMAKE_INSTALL_CONFIG_NAME "${BUILD_TYPE}")
   else()
-    set(CMAKE_INSTALL_CONFIG_NAME "release")
+    set(CMAKE_INSTALL_CONFIG_NAME "Release")
   endif()
   message(STATUS "Install configuration: \"${CMAKE_INSTALL_CONFIG_NAME}\"")
 endif()
@@ -44,7 +44,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/rmsentry/ros_ws/build/rmoss_util/gtest/cmake_install.cmake")
+  include("/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_util/gtest/cmake_install.cmake")
 
 endif()
 

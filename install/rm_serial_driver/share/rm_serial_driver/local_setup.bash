@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/rm_serial_driver/ament_cmake_environment_hooks/local_setup.bash
+/home/sentry2070/DUST_Sentry_Navigation/build/rm_serial_driver/ament_cmake_environment_hooks/local_setup.bash

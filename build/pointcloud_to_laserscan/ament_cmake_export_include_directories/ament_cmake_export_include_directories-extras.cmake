@@ -1,6 +1,6 @@
 # generated from ament_cmake_export_include_directories/cmake/ament_cmake_export_include_directories-extras.cmake.in
 
-set(_exported_include_dirs "${pointcloud_to_laserscan_DIR}/../../../include")
+set(_exported_include_dirs "${pointcloud_to_laserscan_DIR}/../../../include/pointcloud_to_laserscan")
 
 # append include directories to pointcloud_to_laserscan_INCLUDE_DIRS
 # warn about not existing paths

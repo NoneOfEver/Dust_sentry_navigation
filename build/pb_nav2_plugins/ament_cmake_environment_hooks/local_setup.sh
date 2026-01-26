@@ -2,7 +2,7 @@
 
 # since this file is sourced use either the provided AMENT_CURRENT_PREFIX
 # or fall back to the destination set at configure time
-: ${AMENT_CURRENT_PREFIX:="/home/rmsentry/ros_ws/install/pb_nav2_plugins"}
+: ${AMENT_CURRENT_PREFIX:="/home/sentry2070/DUST_Sentry_Navigation/install/pb_nav2_plugins"}
 if [ ! -d "$AMENT_CURRENT_PREFIX" ]; then
   if [ -z "$COLCON_CURRENT_PREFIX" ]; then
     echo "The compile time prefix path '$AMENT_CURRENT_PREFIX' doesn't " \

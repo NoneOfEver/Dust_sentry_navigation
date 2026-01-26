@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.bash
+/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.bash

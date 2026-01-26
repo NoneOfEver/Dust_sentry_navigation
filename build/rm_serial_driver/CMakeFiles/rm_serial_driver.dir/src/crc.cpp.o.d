@@ -1,7 +1,7 @@
 CMakeFiles/rm_serial_driver.dir/src/crc.cpp.o: \
- /home/rmsentry/ros_ws/src/rm_serial_driver/src/crc.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rm_serial_driver/src/crc.cpp \
  /usr/include/stdc-predef.h \
- /home/rmsentry/ros_ws/src/rm_serial_driver/include/rm_serial_driver/crc.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rm_serial_driver/include/rm_serial_driver/crc.hpp \
  /usr/include/c++/11/cstdint \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \

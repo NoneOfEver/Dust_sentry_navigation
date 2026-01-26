@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/rmoss_core/rmoss_cam/include/rmoss_cam/cam_server.hpp
+/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/include/rmoss_cam/cam_server.hpp

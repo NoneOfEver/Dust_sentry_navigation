@@ -112,7 +112,7 @@ cdr_deserialize(
   cdr >> ros_message.blue_base_hp;
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 size_t
 ROSIDL_TYPESUPPORT_FASTRTPS_CPP_PUBLIC_pb_rm_interfaces

@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/rmu_gazebo_simulator/ament_cmake_environment_hooks/local_setup.zsh
+/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/ament_cmake_environment_hooks/local_setup.zsh

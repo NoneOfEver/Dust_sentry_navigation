@@ -47,7 +47,7 @@ cdr_deserialize(
   cdr >> ros_message.robot_hp;
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 size_t
 ROSIDL_TYPESUPPORT_FASTRTPS_CPP_PUBLIC_rm_decision_interfaces

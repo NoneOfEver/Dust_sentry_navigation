@@ -1,3 +1,3 @@
 # generated from colcon_core/shell/template/hook_prepend_value.sh.em
 
-_colcon_prepend_unique_value PYTHONPATH "/home/rmsentry/ros_ws/build/sdformat_tools"
+_colcon_prepend_unique_value PYTHONPATH "/home/sentry2070/DUST_Sentry_Navigation/build/sdformat_tools"

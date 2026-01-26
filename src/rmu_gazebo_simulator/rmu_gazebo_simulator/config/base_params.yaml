@@ -2,7 +2,7 @@
   ros__parameters:
     world_name: "default"
     chassis_controller:
-      follow_yaw: true
+      follow_yaw: false  # 关闭小陀螺模式，底盘不再跟随云台旋转
       follow_yaw_pid:
         p: 5.0
         i: 0.0

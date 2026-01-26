@@ -2,6 +2,7 @@ package.xml
 setup.cfg
 setup.py
 launch/auto_fsm.launch.py
+launch/decision_test.launch.py
 resource/rm_decision
 rm_decision/__init__.py
 rm_decision/auto_fsm.py
@@ -16,3 +17,11 @@ rm_decision.egg-info/requires.txt
 rm_decision.egg-info/top_level.txt
 rm_decision.egg-info/zip-safe
 rm_decision/config/goal.yaml
+rm_decision/rl_decision/__init__.py
+rm_decision/rl_decision/gazebo_map_viewer.py
+rm_decision/rl_decision/rl_agent.py
+rm_decision/rl_decision/rl_env.py
+rm_decision/rl_decision/rl_inference_node.py
+rm_decision/rl_decision/sentry_decision_node.py
+rm_decision/rl_decision/sentry_rl_env.py
+rm_decision/rl_decision/train_dqn.py

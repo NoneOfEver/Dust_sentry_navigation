@@ -1,7 +1,7 @@
 CMakeFiles/fake_vel_transform.dir/src/fake_vel_transform.cpp.o: \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform/src/fake_vel_transform.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform/src/fake_vel_transform.cpp \
  /usr/include/stdc-predef.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp \
  /usr/include/c++/11/memory /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -383,6 +383,7 @@ CMakeFiles/fake_vel_transform.dir/src/fake_vel_transform.cpp.o: \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info_array.h \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info.h \
  /opt/ros/humble/include/rclcpp/rclcpp/event.hpp \
+ /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/detail/node_interfaces_helpers.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/qos.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/duration.hpp \
  /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/duration.hpp \

@@ -1,15 +1,15 @@
 {
   "package_name": "auto_aim_interfaces",
   "non_idl_tuples": [
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/Armor.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/Armors.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/Target.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/DebugLight.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/DebugLights.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/DebugArmor.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/DebugArmors.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/TrackerInfo.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/GimbalCmd.msg",
-    "/home/rmsentry/ros_ws/src/auto_aim_interfaces:msg/Measurement.msg"
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/Armor.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/Armors.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/Target.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/DebugLight.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/DebugLights.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/DebugArmor.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/DebugArmors.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/TrackerInfo.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/GimbalCmd.msg",
+    "/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces:msg/Measurement.msg"
   ]
 }

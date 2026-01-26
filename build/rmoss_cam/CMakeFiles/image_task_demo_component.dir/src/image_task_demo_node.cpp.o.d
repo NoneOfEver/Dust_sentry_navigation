@@ -1,5 +1,5 @@
 CMakeFiles/image_task_demo_component.dir/src/image_task_demo_node.cpp.o: \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_cam/src/image_task_demo_node.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/src/image_task_demo_node.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/11/string \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -355,6 +355,7 @@ CMakeFiles/image_task_demo_component.dir/src/image_task_demo_node.cpp.o: \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info_array.h \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info.h \
  /opt/ros/humble/include/rclcpp/rclcpp/event.hpp \
+ /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/detail/node_interfaces_helpers.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/qos.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/duration.hpp \
  /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/duration.hpp \
@@ -627,8 +628,8 @@ CMakeFiles/image_task_demo_component.dir/src/image_task_demo_node.cpp.o: \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/thread_safe_synchronization.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_template.hpp \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_cam/include/rmoss_cam/image_task_demo_node.hpp \
- /home/rmsentry/ros_ws/src/rmoss_core/rmoss_cam/include/rmoss_cam/cam_client.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/include/rmoss_cam/image_task_demo_node.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/include/rmoss_cam/cam_client.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/image.hpp \
  /opt/ros/humble/include/sensor_msgs/sensor_msgs/msg/detail/image__struct.hpp \
  /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/header__struct.hpp \

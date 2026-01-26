@@ -1,5 +1,5 @@
 CMakeFiles/pose_bridge.dir/src/pose_bridge_main.cpp.o: \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_bridge/src/pose_bridge_main.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_bridge/src/pose_bridge_main.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/11/memory \
  /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
@@ -355,6 +355,7 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_main.cpp.o: \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info_array.h \
  /opt/ros/humble/include/rmw/rmw/topic_endpoint_info.h \
  /opt/ros/humble/include/rclcpp/rclcpp/event.hpp \
+ /opt/ros/humble/include/rclcpp/rclcpp/node_interfaces/detail/node_interfaces_helpers.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/qos.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/duration.hpp \
  /opt/ros/humble/include/builtin_interfaces/builtin_interfaces/msg/duration.hpp \
@@ -627,7 +628,7 @@ CMakeFiles/pose_bridge.dir/src/pose_bridge_main.cpp.o: \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/thread_safe_synchronization.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp \
  /opt/ros/humble/include/rclcpp/rclcpp/wait_set_template.hpp \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_bridge/include/rmoss_gz_bridge/pose_bridge_node.hpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_bridge/include/rmoss_gz_bridge/pose_bridge_node.hpp \
  /usr/include/ignition/transport11/ignition/transport/Node.hh \
  /usr/include/ignition/transport11/gz/transport/Node.hh \
  /usr/include/ignition/msgs8/ignition/msgs.hh \

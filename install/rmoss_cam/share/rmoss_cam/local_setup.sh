@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/rmoss_cam/ament_cmake_environment_hooks/local_setup.sh
+/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_cam/ament_cmake_environment_hooks/local_setup.sh

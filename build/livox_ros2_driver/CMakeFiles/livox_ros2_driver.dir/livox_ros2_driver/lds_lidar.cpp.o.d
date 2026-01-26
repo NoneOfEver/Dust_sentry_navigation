@@ -1,7 +1,7 @@
 CMakeFiles/livox_ros2_driver.dir/livox_ros2_driver/lds_lidar.cpp.o: \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/lds_lidar.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/lds_lidar.cpp \
  /usr/include/stdc-predef.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/lds_lidar.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/lds_lidar.h \
  /usr/include/c++/11/memory /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -166,7 +166,7 @@ CMakeFiles/livox_ros2_driver.dir/livox_ros2_driver/lds_lidar.cpp.o: \
  /usr/include/c++/11/bits/stl_vector.h \
  /usr/include/c++/11/bits/stl_bvector.h \
  /usr/include/c++/11/bits/vector.tcc \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/lds.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/lds.h \
  /usr/include/c++/11/math.h /usr/include/c++/11/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
@@ -190,34 +190,35 @@ CMakeFiles/livox_ros2_driver.dir/livox_ros2_driver/lds_lidar.cpp.o: \
  /usr/include/c++/11/tr1/poly_laguerre.tcc \
  /usr/include/c++/11/tr1/riemann_zeta.tcc /usr/include/c++/11/stdlib.h \
  /usr/include/c++/11/condition_variable \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/ldq.h \
- /usr/local/include/livox_def.h /usr/local/include/livox_sdk.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/livox_ros2_driver/ldq.h \
+ /home/sentry2070/DUST_Sentry_Navigation/install/livox_sdk_vendor/include/livox_def.h \
+ /home/sentry2070/DUST_Sentry_Navigation/install/livox_sdk_vendor/include/livox_sdk.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/stdbool.h \
- /usr/local/include/livox_def.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/document.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/encodedstream.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/memorystream.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/stream.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/rapidjson.h \
+ /home/sentry2070/DUST_Sentry_Navigation/install/livox_sdk_vendor/include/livox_def.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/document.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/encodedstream.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/memorystream.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/stream.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/rapidjson.h \
  /usr/include/c++/11/cstring /usr/include/string.h /usr/include/strings.h \
  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
  /usr/include/inttypes.h /usr/include/c++/11/cassert \
  /usr/include/assert.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/encodings.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/meta.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../rapidjson.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/strfunc.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../stream.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../rapidjson.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/reader.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/allocators.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/clzll.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/stack.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/encodings.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/meta.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../rapidjson.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/strfunc.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../stream.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../rapidjson.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/reader.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/allocators.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/clzll.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/stack.h \
  /usr/include/c++/11/cstddef \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../allocators.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/swap.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/strtod.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/../allocators.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/swap.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/strtod.h \
  /usr/include/c++/11/climits \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/syslimits.h \
@@ -227,29 +228,29 @@ CMakeFiles/livox_ros2_driver.dir/livox_ros2_driver/lds_lidar.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/biginteger.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/diyfp.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/clzll.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/ieee754.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/pow10.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/error/error.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/error/../rapidjson.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/biginteger.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/diyfp.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/clzll.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/ieee754.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/internal/pow10.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/error/error.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/error/../rapidjson.h \
  /usr/include/c++/11/iterator /usr/include/c++/11/bits/stream_iterator.h \
  /usr/include/c++/11/bits/streambuf_iterator.h \
  /usr/include/c++/11/streambuf /usr/include/c++/11/bits/ios_base.h \
  /usr/include/c++/11/bits/locale_classes.h \
  /usr/include/c++/11/bits/locale_classes.tcc \
  /usr/include/c++/11/bits/streambuf.tcc \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/timesync.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/timesync.h \
  /usr/include/c++/11/thread /usr/include/c++/11/bits/std_thread.h \
  /usr/include/c++/11/bits/this_thread_sleep.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/comm_protocol.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/gps_protocol.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/protocol.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/sdk_protocol.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/FastCRC/FastCRC.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/comm_device.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/user_uart/user_uart.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/comm_protocol.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/gps_protocol.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/protocol.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/sdk_protocol.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/FastCRC/FastCRC.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/comm/comm_device.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/user_uart/user_uart.h \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/stat.h \
  /usr/include/x86_64-linux-gnu/bits/struct_stat.h \
@@ -281,5 +282,5 @@ CMakeFiles/livox_ros2_driver.dir/livox_ros2_driver/lds_lidar.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/termios-tcflow.h \
  /usr/include/x86_64-linux-gnu/bits/termios-misc.h \
  /usr/include/x86_64-linux-gnu/sys/ttydefaults.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/filereadstream.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/stringbuffer.h
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/filereadstream.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/common/rapidjson/stringbuffer.h

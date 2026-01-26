@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/rm_decision/vision_msg/msg/GimblePosition.msg
+/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/msg/GimblePosition.msg

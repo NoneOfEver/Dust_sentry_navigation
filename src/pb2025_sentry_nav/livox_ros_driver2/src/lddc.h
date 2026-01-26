@@ -31,6 +31,9 @@
 #include "driver_node.h"
 #include "lds.h"
 
+#include <pcl/point_cloud.h>
+#include <pcl/point_types.h>
+
 namespace livox_ros
 {
 

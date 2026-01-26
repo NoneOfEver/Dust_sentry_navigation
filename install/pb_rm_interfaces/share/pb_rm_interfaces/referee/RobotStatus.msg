@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/pb_rm_interfaces/msg/referee/RobotStatus.msg
+/home/sentry2070/DUST_Sentry_Navigation/src/pb_rm_interfaces/msg/referee/RobotStatus.msg

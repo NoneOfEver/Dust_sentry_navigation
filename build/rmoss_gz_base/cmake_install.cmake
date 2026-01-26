@@ -1,8 +1,8 @@
-# Install script for directory: /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_base
+# Install script for directory: /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/rmsentry/ros_ws/install/rmoss_gz_base")
+  set(CMAKE_INSTALL_PREFIX "/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_gz_base")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -12,7 +12,7 @@ if(NOT DEFINED CMAKE_INSTALL_CONFIG_NAME)
     string(REGEX REPLACE "^[^A-Za-z0-9_]+" ""
            CMAKE_INSTALL_CONFIG_NAME "${BUILD_TYPE}")
   else()
-    set(CMAKE_INSTALL_CONFIG_NAME "release")
+    set(CMAKE_INSTALL_CONFIG_NAME "Release")
   endif()
   message(STATUS "Install configuration: \"${CMAKE_INSTALL_CONFIG_NAME}\"")
 endif()
@@ -42,23 +42,23 @@ if(NOT DEFINED CMAKE_OBJDUMP)
   set(CMAKE_OBJDUMP "/usr/bin/objdump")
 endif()
 
-if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/rmsentry/ros_ws/build/rmoss_gz_base/ament_cmake_symlink_install/ament_cmake_symlink_install.cmake")
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  include("/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_gz_base/ament_cmake_symlink_install/ament_cmake_symlink_install.cmake")
 endif()
 
-if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/librmoss_gz_base.so" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/librmoss_gz_base.so")
     file(RPATH_CHECK
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/librmoss_gz_base.so"
          RPATH "")
   endif()
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES "/home/rmsentry/ros_ws/build/rmoss_gz_base/librmoss_gz_base.so")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_gz_base/librmoss_gz_base.so")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/librmoss_gz_base.so" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/librmoss_gz_base.so")
     file(RPATH_CHANGE
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/librmoss_gz_base.so"
-         OLD_RPATH "/opt/ros/humble/lib:/home/rmsentry/ros_ws/install/rmoss_interfaces/lib:"
+         OLD_RPATH "/opt/ros/humble/lib:/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_interfaces/lib:"
          NEW_RPATH "")
     if(CMAKE_INSTALL_DO_STRIP)
       execute_process(COMMAND "/usr/bin/strip" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/librmoss_gz_base.so")
@@ -66,29 +66,25 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
   endif()
 endif()
 
-if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
 endif()
 
-if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake/rmoss_gz_baseExport.cmake")
-    file(DIFFERENT _cmake_export_file_changed FILES
+    file(DIFFERENT EXPORT_FILE_CHANGED FILES
          "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake/rmoss_gz_baseExport.cmake"
-         "/home/rmsentry/ros_ws/build/rmoss_gz_base/CMakeFiles/Export/7306b097d698b951f213bc1045833c9a/rmoss_gz_baseExport.cmake")
-    if(_cmake_export_file_changed)
-      file(GLOB _cmake_old_config_files "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake/rmoss_gz_baseExport-*.cmake")
-      if(_cmake_old_config_files)
-        string(REPLACE ";" ", " _cmake_old_config_files_text "${_cmake_old_config_files}")
-        message(STATUS "Old export file \"$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake/rmoss_gz_baseExport.cmake\" will be replaced.  Removing files [${_cmake_old_config_files_text}].")
-        unset(_cmake_old_config_files_text)
-        file(REMOVE ${_cmake_old_config_files})
+         "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_gz_base/CMakeFiles/Export/share/rmoss_gz_base/cmake/rmoss_gz_baseExport.cmake")
+    if(EXPORT_FILE_CHANGED)
+      file(GLOB OLD_CONFIG_FILES "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake/rmoss_gz_baseExport-*.cmake")
+      if(OLD_CONFIG_FILES)
+        message(STATUS "Old export file \"$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake/rmoss_gz_baseExport.cmake\" will be replaced.  Removing files [${OLD_CONFIG_FILES}].")
+        file(REMOVE ${OLD_CONFIG_FILES})
       endif()
-      unset(_cmake_old_config_files)
     endif()
-    unset(_cmake_export_file_changed)
   endif()
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake" TYPE FILE FILES "/home/rmsentry/ros_ws/build/rmoss_gz_base/CMakeFiles/Export/7306b097d698b951f213bc1045833c9a/rmoss_gz_baseExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake" TYPE FILE FILES "/home/rmsentry/ros_ws/build/rmoss_gz_base/CMakeFiles/Export/7306b097d698b951f213bc1045833c9a/rmoss_gz_baseExport-release.cmake")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake" TYPE FILE FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_gz_base/CMakeFiles/Export/share/rmoss_gz_base/cmake/rmoss_gz_baseExport.cmake")
+  if("${CMAKE_INSTALL_CONFIG_NAME}" MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/rmoss_gz_base/cmake" TYPE FILE FILES "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_gz_base/CMakeFiles/Export/share/rmoss_gz_base/cmake/rmoss_gz_baseExport-release.cmake")
   endif()
 endif()
 
@@ -100,5 +96,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/rmsentry/ros_ws/build/rmoss_gz_base/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_gz_base/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

@@ -23,7 +23,7 @@ function(ament_cmake_symlink_install_directory cmake_current_source_dir)
 
   # make destination absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/vision_msg/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/vision_msg/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -123,7 +123,7 @@ function(ament_cmake_symlink_install_files cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/vision_msg/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/vision_msg/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -181,7 +181,7 @@ function(ament_cmake_symlink_install_programs cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/vision_msg/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/vision_msg/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -251,7 +251,7 @@ function(ament_cmake_symlink_install_targets)
 
     # make destination an absolute path and ensure that it exists
     if(NOT IS_ABSOLUTE "${destination}")
-      set(destination "/home/rmsentry/ros_ws/install/vision_msg/${destination}")
+      set(destination "/home/sentry2070/DUST_Sentry_Navigation/install/vision_msg/${destination}")
     endif()
     if(NOT EXISTS "${destination}")
       file(MAKE_DIRECTORY "${destination}")
@@ -292,7 +292,7 @@ function(_ament_cmake_symlink_install_create_symlink absolute_file symlink)
   endif()
 
   execute_process(
-    COMMAND "/usr/local/bin/cmake" "-E" "create_symlink"
+    COMMAND "/usr/bin/cmake" "-E" "create_symlink"
       "${absolute_file}"
       "${symlink}"
   )
@@ -310,131 +310,131 @@ message(STATUS "Execute custom install script")
 
 # begin of custom install code
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/rosidl_interfaces/vision_msg" "DESTINATION" "share/ament_index/resource_index/rosidl_interfaces")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/rosidl_interfaces/vision_msg" "DESTINATION" "share/ament_index/resource_index/rosidl_interfaces")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/rosidl_interfaces/vision_msg" "DESTINATION" "share/ament_index/resource_index/rosidl_interfaces")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/rosidl_interfaces/vision_msg" "DESTINATION" "share/ament_index/resource_index/rosidl_interfaces")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_generator_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_generator_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_generator_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_generator_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
 
 # install(FILES "/opt/ros/humble/lib/python3.10/site-packages/ament_package/template/environment_hook/library_path.sh" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/opt/ros/humble/lib/python3.10/site-packages/ament_package/template/environment_hook/library_path.sh" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/opt/ros/humble/lib/python3.10/site-packages/ament_package/template/environment_hook/library_path.sh" "DESTINATION" "share/vision_msg/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/vision_msg/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/library_path.dsv" "DESTINATION" "share/vision_msg/environment")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_fastrtps_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_fastrtps_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_fastrtps_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_fastrtps_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_introspection_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_introspection_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_introspection_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_introspection_c/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.h")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_generator_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_generator_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_generator_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_generator_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_fastrtps_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_fastrtps_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_fastrtps_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_fastrtps_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN_EXCLUDE" "*.cpp")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_introspection_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_typesupport_introspection_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_introspection_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_introspection_cpp/vision_msg/" "DESTINATION" "include/vision_msg/vision_msg" "PATTERN" "*.hpp")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/pythonpath.sh" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/pythonpath.sh" "DESTINATION" "share/vision_msg/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/pythonpath.sh" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/pythonpath.sh" "DESTINATION" "share/vision_msg/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/pythonpath.dsv" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/pythonpath.dsv" "DESTINATION" "share/vision_msg/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/pythonpath.dsv" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/pythonpath.dsv" "DESTINATION" "share/vision_msg/environment")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_python/vision_msg/vision_msg.egg-info/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg-0.0.0-py3.10.egg-info")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_python/vision_msg/vision_msg.egg-info/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg-0.0.0-py3.10.egg-info")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_python/vision_msg/vision_msg.egg-info/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg-0.0.0-py3.10.egg-info")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_python/vision_msg/vision_msg.egg-info/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg-0.0.0-py3.10.egg-info")
 
-# install(DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_generator_py/vision_msg/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg" "PATTERN_EXCLUDE" "*.pyc" "PATTERN_EXCLUDE" "__pycache__")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" DIRECTORY "/home/rmsentry/ros_ws/build/vision_msg/rosidl_generator_py/vision_msg/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg" "PATTERN_EXCLUDE" "*.pyc" "PATTERN_EXCLUDE" "__pycache__")
+# install(DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_generator_py/vision_msg/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg" "PATTERN_EXCLUDE" "*.pyc" "PATTERN_EXCLUDE" "__pycache__")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" DIRECTORY "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_generator_py/vision_msg/" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg" "PATTERN_EXCLUDE" "*.pyc" "PATTERN_EXCLUDE" "__pycache__")
 
 # install("TARGETS" "vision_msg__rosidl_typesupport_fastrtps_c__pyext" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg")
-include("/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_symlink_install_targets_0_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_symlink_install_targets_0_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
 # install("TARGETS" "vision_msg__rosidl_typesupport_introspection_c__pyext" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg")
-include("/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_symlink_install_targets_1_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_symlink_install_targets_1_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
 # install("TARGETS" "vision_msg__rosidl_typesupport_c__pyext" "DESTINATION" "local/lib/python3.10/dist-packages/vision_msg")
-include("/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_symlink_install_targets_2_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_symlink_install_targets_2_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg/msg/GimblePosition.idl" "DESTINATION" "share/vision_msg/msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg/msg/GimblePosition.idl" "DESTINATION" "share/vision_msg/msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg/msg/GimblePosition.idl" "DESTINATION" "share/vision_msg/msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg/msg/GimblePosition.idl" "DESTINATION" "share/vision_msg/msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg/msg/DetectedId.idl" "DESTINATION" "share/vision_msg/msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg/msg/DetectedId.idl" "DESTINATION" "share/vision_msg/msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg/msg/DetectedId.idl" "DESTINATION" "share/vision_msg/msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg/msg/DetectedId.idl" "DESTINATION" "share/vision_msg/msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg/msg/SelectedId.idl" "DESTINATION" "share/vision_msg/msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_adapter/vision_msg/msg/SelectedId.idl" "DESTINATION" "share/vision_msg/msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg/msg/SelectedId.idl" "DESTINATION" "share/vision_msg/msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_adapter/vision_msg/msg/SelectedId.idl" "DESTINATION" "share/vision_msg/msg")
 
-# install(FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/msg/GimblePosition.msg" "DESTINATION" "share/vision_msg/msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/msg/GimblePosition.msg" "DESTINATION" "share/vision_msg/msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/msg/GimblePosition.msg" "DESTINATION" "share/vision_msg/msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/msg/GimblePosition.msg" "DESTINATION" "share/vision_msg/msg")
 
-# install(FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/msg/DetectedId.msg" "DESTINATION" "share/vision_msg/msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/msg/DetectedId.msg" "DESTINATION" "share/vision_msg/msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/msg/DetectedId.msg" "DESTINATION" "share/vision_msg/msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/msg/DetectedId.msg" "DESTINATION" "share/vision_msg/msg")
 
-# install(FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/msg/SelectedId.msg" "DESTINATION" "share/vision_msg/msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/msg/SelectedId.msg" "DESTINATION" "share/vision_msg/msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/msg/SelectedId.msg" "DESTINATION" "share/vision_msg/msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/msg/SelectedId.msg" "DESTINATION" "share/vision_msg/msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/vision_msg" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/vision_msg" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/vision_msg" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/vision_msg" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/vision_msg" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/vision_msg" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/vision_msg" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/vision_msg" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/vision_msg/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/vision_msg/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/vision_msg/environment")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/vision_msg/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/vision_msg/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/vision_msg/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/vision_msg/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/vision_msg/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/vision_msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/vision_msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/vision_msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/vision_msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/vision_msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/vision_msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/vision_msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/vision_msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/vision_msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/vision_msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/vision_msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/vision_msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/vision_msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/vision_msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/vision_msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/vision_msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/vision_msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/vision_msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/vision_msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/vision_msg")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/packages/vision_msg" "DESTINATION" "share/ament_index/resource_index/packages")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/packages/vision_msg" "DESTINATION" "share/ament_index/resource_index/packages")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/packages/vision_msg" "DESTINATION" "share/ament_index/resource_index/packages")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_index/share/ament_index/resource_index/packages/vision_msg" "DESTINATION" "share/ament_index/resource_index/packages")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_cmake/rosidl_cmake-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_cmake/rosidl_cmake-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_cmake/rosidl_cmake-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_cmake/rosidl_cmake-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_libraries/ament_cmake_export_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_targets/ament_cmake_export_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_export_targets/ament_cmake_export_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_targets/ament_cmake_export_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_export_targets/ament_cmake_export_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_targets-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_core/vision_msgConfig.cmake" "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_core/vision_msgConfig-version.cmake" "DESTINATION" "share/vision_msg/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_core/vision_msgConfig.cmake" "/home/rmsentry/ros_ws/build/vision_msg/ament_cmake_core/vision_msgConfig-version.cmake" "DESTINATION" "share/vision_msg/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_core/vision_msgConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_core/vision_msgConfig-version.cmake" "DESTINATION" "share/vision_msg/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_core/vision_msgConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_core/vision_msgConfig-version.cmake" "DESTINATION" "share/vision_msg/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/package.xml" "DESTINATION" "share/vision_msg")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/rm_decision/vision_msg" FILES "/home/rmsentry/ros_ws/src/rm_decision/vision_msg/package.xml" "DESTINATION" "share/vision_msg")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/package.xml" "DESTINATION" "share/vision_msg")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/rm_decision/vision_msg/package.xml" "DESTINATION" "share/vision_msg")

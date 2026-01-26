@@ -532,7 +532,12 @@ class BasicNavigator(Node):
     def _waitForNodeToActivate(self, node_name):
         # Waits for the node within the tester namespace to become active
         self.debug(f'Waiting for {node_name} to become active..')
-        node_service = f'{node_name}/get_state'
+        # 获取当前节点的命名空间并构建完整的服务路径
+        namespace = self.get_namespace()
+        if namespace == '/':
+            node_service = f'/{node_name}/get_state'
+        else:
+            node_service = f'{namespace}/{node_name}/get_state' if not namespace.endswith('/') else f'{namespace}{node_name}/get_state'
         state_client = self.create_client(GetState, node_service)
         while not state_client.wait_for_service(timeout_sec=1.0):
             self.info(f'{node_service} service not available, waiting...')

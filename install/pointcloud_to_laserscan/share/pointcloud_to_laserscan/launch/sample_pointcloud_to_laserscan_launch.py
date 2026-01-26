@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pointcloud_to_laserscan/launch/sample_pointcloud_to_laserscan_launch.py
+/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pointcloud_to_laserscan/launch/sample_pointcloud_to_laserscan_launch.py

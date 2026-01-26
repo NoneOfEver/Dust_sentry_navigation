@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_interfaces/msg/CustomPoint.msg
+/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_interfaces/msg/CustomPoint.msg

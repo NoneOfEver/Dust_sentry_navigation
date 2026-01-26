@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/terrain_analysis_ext/ament_cmake_environment_hooks/local_setup.zsh
+/home/sentry2070/DUST_Sentry_Navigation/build/terrain_analysis_ext/ament_cmake_environment_hooks/local_setup.zsh

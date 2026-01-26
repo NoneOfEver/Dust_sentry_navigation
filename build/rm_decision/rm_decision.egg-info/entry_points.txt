@@ -1,3 +1,6 @@
 [console_scripts]
 auto_fsm = rm_decision.auto_fsm:main
+rl_inference_node = rm_decision.rl_decision.rl_inference_node:main
+rl_navigator_node = rm_decision.rl_decision.rl_navigator:main
+sentry_decision_node = rm_decision.rl_decision.sentry_decision_node:main
 

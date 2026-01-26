@@ -12,11 +12,11 @@ point_lio:
     prop_at_freq_of_imu: True
     check_satu: True
     init_map_size: 10
-    point_filter_num: 8                                 # Options: 4, 3
+    point_filter_num: 4                                 # 减小以保留更多点 (原 8)
     space_down_sample: True
-    filter_size_surf: 0.2                               # Options: 0.5, 0.3, 0.2, 0.15, 0.1
-    filter_size_map: 0.2                                # Options: 0.5, 0.3, 0.15, 0.1
-    ivox_nearby_type: 18                                # Options: 0, 6, 18, 26
+    filter_size_surf: 0.1                               # 减小以提高精度 (原 0.2)
+    filter_size_map: 0.1                                # 减小以提高精度 (原 0.2)
+    ivox_nearby_type: 26                                # 增加搜索邻居数 (原 18)
     runtime_pos_log_enable: False                       # Option: True
 
     common:
@@ -48,7 +48,7 @@ point_lio:
       satu_acc: 30.0                                    # the saturation value of IMU's acceleration. not related to the units
       satu_gyro: 35.0                                   # the saturation value of IMU's angular velocity. not related to the units
       acc_norm: 9.81                                    # 1.0 for g as unit, 9.81 for m/s^2 as unit of the IMU's acceleration
-      lidar_meas_cov: 0.001                             # 0.001
+      lidar_meas_cov: 0.0001                            # 减小以更信任激光雷达 (原 0.001)
       acc_cov_output: 500.0
       gyr_cov_output: 1000.0
       b_acc_cov: 0.0001
@@ -57,9 +57,9 @@ point_lio:
       imu_meas_omg_cov: 0.1
       gyr_cov_input: 0.01                               # for IMU as input model
       acc_cov_input: 0.1                                # for IMU as input model
-      plane_thr: 0.1                                    # 0.05, the threshold for plane criteria, the smaller, the flatter a plane
+      plane_thr: 0.05                                   # 减小以更严格的平面检测 (原 0.1)
       match_s: 81.0
-      ivox_grid_resolution: 0.5
+      ivox_grid_resolution: 0.3                         # 减小以提高精度 (原 0.5)
       gravity: [ 0.0, -4.9, -8.487047153776548 ]        # gravity to be aligned # rpy = [0, pi/6, 0]
       gravity_init: [ 0.0, -4.9, -8.487047153776548 ]   # preknown gravity in the first IMU body frame, use when imu_en is False or start from a non-stationary state
       extrinsic_T: [ 0.0, 0.0, 0.0 ]
@@ -162,9 +162,9 @@ small_gicp_relocalization:
     use_sim_time: True
     num_threads: 4
     num_neighbors: 20
-    global_leaf_size: 0.1
-    registered_leaf_size: 0.05
-    max_dist_sq: 3.0
+    global_leaf_size: 0.05              # 减小以提高精度 (原 0.1)
+    registered_leaf_size: 0.025         # 减小以提高精度 (原 0.05)
+    max_dist_sq: 1.0                    # 减小匹配距离阈值 (原 3.0)
     map_frame: "map"
     odom_frame: "odom"
     base_frame: "base_footprint"

@@ -23,7 +23,7 @@ function(ament_cmake_symlink_install_directory cmake_current_source_dir)
 
   # make destination absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/pb2025_nav_bringup/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/pb2025_nav_bringup/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -123,7 +123,7 @@ function(ament_cmake_symlink_install_files cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/pb2025_nav_bringup/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/pb2025_nav_bringup/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -181,7 +181,7 @@ function(ament_cmake_symlink_install_programs cmake_current_source_dir)
 
   # make destination an absolute path and ensure that it exists
   if(NOT IS_ABSOLUTE "${ARG_DESTINATION}")
-    set(ARG_DESTINATION "/home/rmsentry/ros_ws/install/pb2025_nav_bringup/${ARG_DESTINATION}")
+    set(ARG_DESTINATION "/home/sentry2070/DUST_Sentry_Navigation/install/pb2025_nav_bringup/${ARG_DESTINATION}")
   endif()
   if(NOT EXISTS "${ARG_DESTINATION}")
     file(MAKE_DIRECTORY "${ARG_DESTINATION}")
@@ -251,7 +251,7 @@ function(ament_cmake_symlink_install_targets)
 
     # make destination an absolute path and ensure that it exists
     if(NOT IS_ABSOLUTE "${destination}")
-      set(destination "/home/rmsentry/ros_ws/install/pb2025_nav_bringup/${destination}")
+      set(destination "/home/sentry2070/DUST_Sentry_Navigation/install/pb2025_nav_bringup/${destination}")
     endif()
     if(NOT EXISTS "${destination}")
       file(MAKE_DIRECTORY "${destination}")
@@ -292,7 +292,7 @@ function(_ament_cmake_symlink_install_create_symlink absolute_file symlink)
   endif()
 
   execute_process(
-    COMMAND "/usr/local/bin/cmake" "-E" "create_symlink"
+    COMMAND "/usr/bin/cmake" "-E" "create_symlink"
       "${absolute_file}"
       "${symlink}"
   )
@@ -311,67 +311,67 @@ message(STATUS "Execute custom install script")
 # begin of custom install code
 
 # install("TARGETS" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")
-include("/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_symlink_install_targets_0_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_symlink_install_targets_0_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
 # install("TARGETS" "DESTINATION" "lib/pb2025_nav_bringup")
-include("/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_symlink_install_targets_1_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
+include("/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_symlink_install_targets_1_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 
 # install(DIRECTORY "launch" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "launch" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "launch" "DESTINATION" "share/pb2025_nav_bringup")
 
 # install(DIRECTORY "map" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "map" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "map" "DESTINATION" "share/pb2025_nav_bringup")
 
 # install(DIRECTORY "pcd" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "pcd" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "pcd" "DESTINATION" "share/pb2025_nav_bringup")
 
 # install(DIRECTORY "config" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "config" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "config" "DESTINATION" "share/pb2025_nav_bringup")
 
 # install(DIRECTORY "behavior_trees" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "behavior_trees" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "behavior_trees" "DESTINATION" "share/pb2025_nav_bringup")
 
 # install(DIRECTORY "rviz" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_directory("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "rviz" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_directory("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" DIRECTORY "rviz" "DESTINATION" "share/pb2025_nav_bringup")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/parent_prefix_path")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/pb2025_nav_bringup/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/pb2025_nav_bringup/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh" "DESTINATION" "share/pb2025_nav_bringup/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/ament_prefix_path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
 
 # install(FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/pb2025_nav_bringup/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/pb2025_nav_bringup/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh" "DESTINATION" "share/pb2025_nav_bringup/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/path.dsv" "DESTINATION" "share/pb2025_nav_bringup/environment")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/pb2025_nav_bringup")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.bash" "DESTINATION" "share/pb2025_nav_bringup")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/pb2025_nav_bringup")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.sh" "DESTINATION" "share/pb2025_nav_bringup")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/pb2025_nav_bringup")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.zsh" "DESTINATION" "share/pb2025_nav_bringup")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/pb2025_nav_bringup")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/local_setup.dsv" "DESTINATION" "share/pb2025_nav_bringup")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/pb2025_nav_bringup")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_environment_hooks/package.dsv" "DESTINATION" "share/pb2025_nav_bringup")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/packages/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/packages")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/packages/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/packages")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/packages/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/packages")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_index/share/ament_index/resource_index/packages/pb2025_nav_bringup" "DESTINATION" "share/ament_index/resource_index/packages")
 
-# install(FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig.cmake" "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig-version.cmake" "DESTINATION" "share/pb2025_nav_bringup/cmake")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig.cmake" "/home/rmsentry/ros_ws/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig-version.cmake" "DESTINATION" "share/pb2025_nav_bringup/cmake")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig-version.cmake" "DESTINATION" "share/pb2025_nav_bringup/cmake")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig.cmake" "/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_core/pb2025_nav_bringupConfig-version.cmake" "DESTINATION" "share/pb2025_nav_bringup/cmake")
 
-# install(FILES "/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup/package.xml" "DESTINATION" "share/pb2025_nav_bringup")
-ament_cmake_symlink_install_files("/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/rmsentry/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup/package.xml" "DESTINATION" "share/pb2025_nav_bringup")
+# install(FILES "/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup/package.xml" "DESTINATION" "share/pb2025_nav_bringup")
+ament_cmake_symlink_install_files("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" FILES "/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup/package.xml" "DESTINATION" "share/pb2025_nav_bringup")

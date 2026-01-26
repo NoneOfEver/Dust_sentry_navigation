@@ -1,5 +1,5 @@
 CMakeFiles/ProjectileShooter.dir/plugins/projectile_shooter/ProjectileShooter.cc.o: \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_plugins/plugins/projectile_shooter/ProjectileShooter.cc \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_plugins/plugins/projectile_shooter/ProjectileShooter.cc \
  /usr/include/stdc-predef.h /usr/include/c++/11/mutex \
  /usr/include/c++/11/tuple /usr/include/c++/11/utility \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
@@ -824,7 +824,7 @@ CMakeFiles/ProjectileShooter.dir/plugins/projectile_shooter/ProjectileShooter.cc
  /usr/include/ignition/gazebo6/ignition/gazebo/Util.hh \
  /usr/include/ignition/gazebo6/gz/sim/Util.hh \
  /usr/include/ignition/math6/ignition/math/Quaternion.hh \
- /home/rmsentry/ros_ws/src/rmoss_gazebo/rmoss_gz_plugins/plugins/projectile_shooter/ProjectileShooter.hh \
+ /home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_plugins/plugins/projectile_shooter/ProjectileShooter.hh \
  /usr/include/ignition/gazebo6/ignition/gazebo/System.hh \
  /usr/include/ignition/gazebo6/gz/sim/System.hh \
  /usr/include/ignition/transport11/gz/transport/parameters/Registry.hh \

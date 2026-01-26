@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/livox_interfaces/ament_cmake_core/livox_interfacesConfig-version.cmake
+/home/sentry2070/DUST_Sentry_Navigation/build/livox_interfaces/ament_cmake_core/livox_interfacesConfig-version.cmake

@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.sh
+/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/ament_cmake_environment_hooks/local_setup.sh

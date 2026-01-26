@@ -1,8 +1,8 @@
-# Install script for directory: /home/rmsentry/ros_ws/build/livox_ros_driver2/livox_interfaces2__py
+# Install script for directory: /home/sentry2070/DUST_Sentry_Navigation/build/livox_ros_driver2/livox_interfaces2__py
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/rmsentry/ros_ws/install/livox_ros_driver2")
+  set(CMAKE_INSTALL_PREFIX "/home/sentry2070/DUST_Sentry_Navigation/install/livox_ros_driver2")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -12,7 +12,7 @@ if(NOT DEFINED CMAKE_INSTALL_CONFIG_NAME)
     string(REGEX REPLACE "^[^A-Za-z0-9_]+" ""
            CMAKE_INSTALL_CONFIG_NAME "${BUILD_TYPE}")
   else()
-    set(CMAKE_INSTALL_CONFIG_NAME "release")
+    set(CMAKE_INSTALL_CONFIG_NAME "Release")
   endif()
   message(STATUS "Install configuration: \"${CMAKE_INSTALL_CONFIG_NAME}\"")
 endif()

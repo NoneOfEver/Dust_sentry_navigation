@@ -1,7 +1,7 @@
 CMakeFiles/livox_ros2_driver.dir/timesync/user_uart/user_uart.cpp.o: \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/user_uart/user_uart.cpp \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/user_uart/user_uart.cpp \
  /usr/include/stdc-predef.h \
- /home/rmsentry/ros_ws/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/user_uart/user_uart.h \
+ /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/livox_ros2_driver/livox_ros2_driver/timesync/user_uart/user_uart.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \

@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/small_gicp_relocalization/ament_cmake_environment_hooks/local_setup.zsh
+/home/sentry2070/DUST_Sentry_Navigation/build/small_gicp_relocalization/ament_cmake_environment_hooks/local_setup.zsh

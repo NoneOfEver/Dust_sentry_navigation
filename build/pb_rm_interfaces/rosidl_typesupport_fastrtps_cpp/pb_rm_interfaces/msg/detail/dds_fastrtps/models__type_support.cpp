@@ -67,7 +67,7 @@ cdr_deserialize(
   cdr >> ros_message.custom_controller;
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 size_t
 ROSIDL_TYPESUPPORT_FASTRTPS_CPP_PUBLIC_pb_rm_interfaces

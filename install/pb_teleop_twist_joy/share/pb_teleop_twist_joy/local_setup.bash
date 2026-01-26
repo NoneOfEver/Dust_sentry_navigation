@@ -1,1 +1,1 @@
-/home/rmsentry/ros_ws/build/pb_teleop_twist_joy/ament_cmake_environment_hooks/local_setup.bash
+/home/sentry2070/DUST_Sentry_Navigation/build/pb_teleop_twist_joy/ament_cmake_environment_hooks/local_setup.bash
