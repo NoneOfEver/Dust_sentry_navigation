@@ -79,7 +79,25 @@ ros2 launch rmu_gazebo_simulator bringup_sim.launch.py
 ros2 launch pb2025_nav_bringup rm_navigation_simulation_launch.py \
     world:=rmul_2026 slam:=False
 ```
+#### 2.3.2 网页端控制
 
+支持局域网内联机操作,来控制另一台机器人对战以获得训练集，只需要将 localhost 改为主机 ip 即可。
+
+操作手端
+
+<http://localhost:5000/>
+
+```sh
+python3 src/rmu_gazebo_simulator/rmu_gazebo_simulator/scripts/player_web/main_no_vision.py
+```
+
+裁判系统端
+
+<http://localhost:2350/>
+
+```sh
+python3 src/rmu_gazebo_simulator/rmu_gazebo_simulator/scripts/referee_web/main.py
+```
 ### 2. 收集训练数据
 
 ```bash
