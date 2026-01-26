@@ -486,7 +486,7 @@ LiDAR Configurations (such as ip, port, data type... etc.) can be set via a json
 </launch>
 ```
 
-## 5. Supported LiDAR list
+## 5. Supported LiDAR List
 
 * HAP
 * Mid360
