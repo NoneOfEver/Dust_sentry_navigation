@@ -310,6 +310,9 @@ message(STATUS "Execute custom install script")
 
 # begin of custom install code
 
+# install(PROGRAMS "scripts/enemy_marker_publisher.py" "DESTINATION" "lib/pb2025_nav_bringup")
+ament_cmake_symlink_install_programs("/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup" PROGRAMS "scripts/enemy_marker_publisher.py" "DESTINATION" "lib/pb2025_nav_bringup")
+
 # install("TARGETS" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")
 include("/home/sentry2070/DUST_Sentry_Navigation/build/pb2025_nav_bringup/ament_cmake_symlink_install_targets_0_${CMAKE_INSTALL_CONFIG_NAME}.cmake")
 

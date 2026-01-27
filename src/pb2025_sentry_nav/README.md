@@ -180,9 +180,8 @@ blue_standard_robot1={x: 5.6, y: 1.4, yaw: 3.14}; \
 ros2 launch pb2025_nav_bringup rm_navigation_reality_launch.py \
 slam:=True \
 use_robot_state_pub:=True
-```
-
 保存栅格地图：`ros2 run nav2_map_server map_saver_cli -f <YOUR_MAP_NAME>  --ros-args -r __ns:=/red_standard_robot1`
+```
 
 导航模式：
 
@@ -193,6 +192,10 @@ ros2 launch pb2025_nav_bringup rm_navigation_reality_launch.py \
 world:=rmul_2026 \
 slam:=False \
 use_robot_state_pub:=True
+```
+索敌可视化
+```bash
+ros2 run pb2025_nav_bringup enemy_marker_publisher.py --ros-args   -p marker_frame:=gimbal_yaw   -p timeout:=0.1
 ```
 
 ### 2.4 Launch Arguments

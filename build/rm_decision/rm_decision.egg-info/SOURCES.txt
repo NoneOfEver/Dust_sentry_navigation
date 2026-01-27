@@ -19,8 +19,6 @@ rm_decision.egg-info/zip-safe
 rm_decision/config/goal.yaml
 rm_decision/rl_decision/__init__.py
 rm_decision/rl_decision/gazebo_map_viewer.py
-rm_decision/rl_decision/rl_agent.py
-rm_decision/rl_decision/rl_env.py
 rm_decision/rl_decision/rl_inference_node.py
 rm_decision/rl_decision/sentry_decision_node.py
 rm_decision/rl_decision/sentry_rl_env.py
