@@ -12,6 +12,7 @@ Classifier: Intended Audience :: Developers
 Classifier: License :: OSI Approved :: Apache Software License
 Classifier: Programming Language :: Python
 Classifier: Topic :: Software Development
+License-File: LICENSE
 
 UNKNOWN
 

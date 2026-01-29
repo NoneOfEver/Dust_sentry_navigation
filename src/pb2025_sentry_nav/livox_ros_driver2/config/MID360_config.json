@@ -11,13 +11,13 @@
       "log_data_port": 56500
     },
     "host_net_info" : {
-      "cmd_data_ip" : "192.168.117.1",
+      "cmd_data_ip" : "192.168.25.1",
       "cmd_data_port": 56101,
-      "push_msg_ip": "192.168.117.1",
+      "push_msg_ip": "192.168.25.1",
       "push_msg_port": 56201,
-      "point_data_ip": "192.168.117.1",
+      "point_data_ip": "192.168.25.1",
       "point_data_port": 56301,
-      "imu_data_ip" : "192.168.117.1",
+      "imu_data_ip" : "192.168.25.1",
       "imu_data_port": 56401,
       "log_data_ip" : "",
       "log_data_port": 56501
@@ -25,7 +25,20 @@
   },
   "lidar_configs" : [
     {
-      "ip" : "192.168.117.100",
+      "ip" : "192.168.25.136",
+      "pcl_data_type" : 1,
+      "pattern_mode" : 0,
+      "extrinsic_parameter" : {
+        "roll": -0.8,
+        "pitch": 44.8,
+        "yaw": 0.0,
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+        {
+      "ip" : "192.168.25.100",
       "pcl_data_type" : 1,
       "pattern_mode" : 0,
       "extrinsic_parameter" : {

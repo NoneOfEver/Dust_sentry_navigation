@@ -1,1 +1,7 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision/rm_decision/config/goal.yaml
+1: [0.18,-5.28]   # 家门里
+2: [4.57,-5.18]   # 家门外
+3: [4.72,-2.96]   # 进攻区
+4: [0.08,-0.11]   # 己方哨兵出生点
+
+path: [1,2,3]     # 路径1
+path2: [2,1,4]    # 路径2
