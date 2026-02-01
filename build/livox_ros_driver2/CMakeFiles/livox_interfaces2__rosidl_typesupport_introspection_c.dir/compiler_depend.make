@@ -54,7 +54,6 @@ CMakeFiles/livox_interfaces2__rosidl_typesupport_introspection_c.dir/rosidl_type
   /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
@@ -62,9 +61,7 @@ CMakeFiles/livox_interfaces2__rosidl_typesupport_introspection_c.dir/rosidl_type
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/alloca.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   rosidl_generator_c/livox_ros_driver2/msg/rosidl_generator_c__visibility_control.h \
   rosidl_generator_c/livox_ros_driver2/msg/detail/custom_msg__struct.h \
   /opt/ros/humble/include/std_msgs/std_msgs/msg/detail/header__struct.h \
@@ -136,7 +133,6 @@ CMakeFiles/livox_interfaces2__rosidl_typesupport_introspection_c.dir/rosidl_type
   /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
@@ -144,9 +140,7 @@ CMakeFiles/livox_interfaces2__rosidl_typesupport_introspection_c.dir/rosidl_type
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/alloca.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   rosidl_generator_c/livox_ros_driver2/msg/rosidl_generator_c__visibility_control.h \
   rosidl_generator_c/livox_ros_driver2/msg/detail/custom_point__struct.h
 
@@ -180,8 +174,6 @@ rosidl_generator_c/livox_ros_driver2/msg/rosidl_generator_c__visibility_control.
 /opt/ros/humble/include/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c/identifier.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib.h:
 
 /usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
 
@@ -243,8 +235,6 @@ rosidl_typesupport_introspection_c/livox_ros_driver2/msg/rosidl_typesupport_intr
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
-
 /usr/include/stdc-predef.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
@@ -296,8 +286,6 @@ rosidl_generator_c/livox_ros_driver2/msg/detail/custom_point__type_support.h:
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
-
-/usr/include/x86_64-linux-gnu/bits/select2.h:
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
 

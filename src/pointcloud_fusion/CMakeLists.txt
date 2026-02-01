@@ -8,6 +8,7 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(livox_ros_driver2 REQUIRED)
 find_package(pcl_conversions REQUIRED)
 find_package(pcl_ros REQUIRED)
 find_package(sensor_msgs REQUIRED)
@@ -21,12 +22,18 @@ add_executable(merge_cloud_node src/merge_cloud_code.cpp)
 # 链接依赖库
 target_link_libraries(merge_cloud_node Boost::date_time)
 
-ament_target_dependencies(merge_cloud_node rclcpp pcl_conversions pcl_ros sensor_msgs message_filters Eigen3)
+ament_target_dependencies(merge_cloud_node rclcpp livox_ros_driver2 pcl_conversions pcl_ros sensor_msgs message_filters Eigen3)
 
 # 安装可执行文件
 install(TARGETS
   merge_cloud_node
   DESTINATION lib/${PROJECT_NAME})
+
+# 安装启动文件
+install(DIRECTORY
+  launch
+  DESTINATION share/${PROJECT_NAME}/
+)
 
   if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

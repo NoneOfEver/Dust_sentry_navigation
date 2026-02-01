@@ -1,5 +1,6 @@
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
+#include <livox_ros_driver2/msg/custom_msg.hpp>
 #include <pcl/point_types.h>
 #include <pcl/point_cloud.h>
 #include <pcl_conversions/pcl_conversions.h>
@@ -23,6 +24,10 @@ public:
       ns = "/";
     }
     
+    // 声明输出坐标系参数
+    this->declare_parameter<std::string>("output_frame_id", "front_mid360");
+    this->get_parameter("output_frame_id", output_frame_id_);
+
     // 订阅两个 Livox 点云话题（支持命名空间）
     std::string topic1 = ns + "livox/lidar_192_168_25_100";
     std::string topic2 = ns + "livox/lidar_192_168_25_136";
@@ -39,19 +44,19 @@ public:
       std::bind(&MergeCloudNode::syncCallback, this, std::placeholders::_1, std::placeholders::_2));
 
     // 发布合并后的点云
-    merged_cloud_pub_ = this->create_publisher<sensor_msgs::msg::PointCloud2>("merged_cloud", 10);
+    merged_cloud_pub_ = this->create_publisher<livox_ros_driver2::msg::CustomMsg>("merged_cloud", 10);
   }
 
 private:
   void syncCallback(
-    const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
-    const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg)
+    const livox_ros_driver2::msg::CustomMsg::ConstSharedPtr& cloud1_msg,
+    const livox_ros_driver2::msg::CustomMsg::ConstSharedPtr& cloud2_msg)
   {
-    // 将 ROS2 PointCloud2消息转换为 PCL 点云
+    // 将 Livox CustomMsg 转换为 PCL 点云
     pcl::PointCloud<pcl::PointXYZI>::Ptr cloud1(new pcl::PointCloud<pcl::PointXYZI>);
     pcl::PointCloud<pcl::PointXYZI>::Ptr cloud2(new pcl::PointCloud<pcl::PointXYZI>);
-    pcl::fromROSMsg(*cloud1_msg, *cloud1);
-    pcl::fromROSMsg(*cloud2_msg, *cloud2);
+    convertLivoxMsgToPCL(*cloud1_msg, *cloud1);
+    convertLivoxMsgToPCL(*cloud2_msg, *cloud2);
 
 
     // 定义变换矩阵
@@ -74,15 +79,56 @@ private:
     pcl::PointCloud<pcl::PointXYZI>::Ptr merged_cloud(new pcl::PointCloud<pcl::PointXYZI>);
     *merged_cloud = *cloud1_transformed + *cloud2_transformed;
     
-    // 将 PCL 点云转换为 ROS 2 消息
-    sensor_msgs::msg::PointCloud2 merged_msg;
-    pcl::toROSMsg(*merged_cloud, merged_msg);
-    merged_msg.header.frame_id = "map"; // 设置坐标系
-    merged_msg.header.stamp = this->now();
+    // 将 PCL 点云转换为 Livox CustomMsg
+    livox_ros_driver2::msg::CustomMsg merged_msg;
+    convertPCLToLivoxMsg(*merged_cloud, merged_msg);
+    merged_msg.header.frame_id = output_frame_id_; // 使用参数设置的坐标系
+    merged_msg.header.stamp = cloud1_msg->header.stamp; // 使用主雷达的时间戳
 
     // 发布合并后的点云
     merged_cloud_pub_->publish(merged_msg);
     RCLCPP_INFO(this->get_logger(), "Published merged cloud with %zu points.", merged_cloud->size());
+  }
+
+  // PCL 转 Livox CustomMsg 的转换函数
+  void convertPCLToLivoxMsg(const pcl::PointCloud<pcl::PointXYZI>& pcl_cloud, livox_ros_driver2::msg::CustomMsg& livox_msg)
+  {
+    livox_msg.timebase = 0;
+    livox_msg.point_num = pcl_cloud.size();
+    livox_msg.lidar_id = 0;
+    livox_msg.rsvd[0] = 0; livox_msg.rsvd[1] = 0; livox_msg.rsvd[2] = 0;
+    
+    livox_msg.points.resize(pcl_cloud.size());
+    
+    for (size_t i = 0; i < pcl_cloud.size(); ++i) {
+      livox_msg.points[i].x = pcl_cloud[i].x;
+      livox_msg.points[i].y = pcl_cloud[i].y;
+      livox_msg.points[i].z = pcl_cloud[i].z;
+      livox_msg.points[i].reflectivity = static_cast<uint8_t>(pcl_cloud[i].intensity);
+      livox_msg.points[i].tag = 0;
+      livox_msg.points[i].line = 0;
+      livox_msg.points[i].offset_time = 0;
+    }
+  }
+
+  // Livox CustomMsg 转 PCL 的转换函数
+  void convertLivoxMsgToPCL(const livox_ros_driver2::msg::CustomMsg& livox_msg, pcl::PointCloud<pcl::PointXYZI>& pcl_cloud)
+  {
+    pcl_cloud.clear();
+    pcl_cloud.reserve(livox_msg.point_num);
+    
+    for (uint32_t i = 0; i < livox_msg.point_num; ++i) {
+      pcl::PointXYZI point;
+      point.x = livox_msg.points[i].x;
+      point.y = livox_msg.points[i].y;
+      point.z = livox_msg.points[i].z;
+      point.intensity = livox_msg.points[i].reflectivity;
+      pcl_cloud.push_back(point);
+    }
+    
+    pcl_cloud.width = livox_msg.point_num;
+    pcl_cloud.height = 1;
+    pcl_cloud.is_dense = true;
   }
 
   // 设置变换矩阵（欧拉角 + 平移）
@@ -107,17 +153,19 @@ private:
 
   // 定义同步策略
   typedef message_filters::sync_policies::ApproximateTime<
-    sensor_msgs::msg::PointCloud2, sensor_msgs::msg::PointCloud2> SyncPolicy;
+    livox_ros_driver2::msg::CustomMsg, livox_ros_driver2::msg::CustomMsg> SyncPolicy;
 
   // 订阅器
-  message_filters::Subscriber<sensor_msgs::msg::PointCloud2> cloud1_sub_;
-  message_filters::Subscriber<sensor_msgs::msg::PointCloud2> cloud2_sub_;
+  message_filters::Subscriber<livox_ros_driver2::msg::CustomMsg> cloud1_sub_;
+  message_filters::Subscriber<livox_ros_driver2::msg::CustomMsg> cloud2_sub_;
 
   // 同步器
   std::shared_ptr<message_filters::Synchronizer<SyncPolicy>> sync_;
 
   // 发布器
-  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr merged_cloud_pub_;
+  rclcpp::Publisher<livox_ros_driver2::msg::CustomMsg>::SharedPtr merged_cloud_pub_;
+  
+  std::string output_frame_id_;
 
   // 变换参数（欧拉角 + 平移
   // 注意两个topic对应的变换矩阵的不同

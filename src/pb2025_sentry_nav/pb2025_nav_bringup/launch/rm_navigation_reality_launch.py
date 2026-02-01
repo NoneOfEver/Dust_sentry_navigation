@@ -157,14 +157,14 @@ def generate_launch_description():
         }.items(),
     )
 
-    start_livox_ros_driver2_node = Node(
-        package="livox_ros_driver2",
-        executable="livox_ros_driver2_node",
-        name="livox_ros_driver2",
-        output="screen",
-        namespace=namespace,
-        parameters=[configured_params],
-    )
+    # start_livox_ros_driver2_node = Node(
+    #     package="livox_ros_driver2",
+    #     executable="livox_ros_driver2_node",
+    #     name="livox_ros_driver2",
+    #     output="screen",
+    #     namespace=namespace,
+    #     parameters=[configured_params],
+    # )
 
     rviz_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(launch_dir, "rviz_launch.py")),
@@ -219,7 +219,7 @@ def generate_launch_description():
 
     # Add the actions to launch all of the navigation nodes
     ld.add_action(start_robot_state_publisher_cmd)
-    ld.add_action(start_livox_ros_driver2_node)
+    # ld.add_action(start_livox_ros_driver2_node)
     ld.add_action(bringup_cmd)
     ld.add_action(joy_teleop_cmd)
     ld.add_action(rviz_cmd)

@@ -1,3 +1,6 @@
+LICENSE
+MANIFEST.in
+README.md
 package.xml
 setup.py
 ../../build/sdformat_tools/sdformat_tools.egg-info/PKG-INFO
@@ -14,10 +17,3 @@ sdformat_tools/sdf2urdf.py
 sdformat_tools/sdf_util.py
 sdformat_tools/urdf_generator.py
 sdformat_tools/xmacro4sdf.py
-sdformat_tools.egg-info/PKG-INFO
-sdformat_tools.egg-info/SOURCES.txt
-sdformat_tools.egg-info/dependency_links.txt
-sdformat_tools.egg-info/entry_points.txt
-sdformat_tools.egg-info/requires.txt
-sdformat_tools.egg-info/top_level.txt
-sdformat_tools.egg-info/zip-safe
