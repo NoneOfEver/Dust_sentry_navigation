@@ -6,5 +6,5 @@ CXX_DEFINES = -DBUILDING_ROS2 -DFASTCDR_DYN_LINK -DRCUTILS_ENABLE_FAULT_INJECTIO
 
 CXX_INCLUDES = -I/usr/include/eigen3 -I/home/sentry2070/DUST_Sentry_Navigation/build/livox_ros_driver2/rosidl_typesupport_fastrtps_cpp -I/home/sentry2070/DUST_Sentry_Navigation/build/livox_ros_driver2/rosidl_generator_cpp -isystem /opt/ros/humble/include/fastcdr -isystem /opt/ros/humble/include/rmw -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/rosidl_runtime_cpp -isystem /opt/ros/humble/include/rosidl_typesupport_fastrtps_cpp -isystem /opt/ros/humble/include/builtin_interfaces -isystem /opt/ros/humble/include/std_msgs
 
-CXX_FLAGS = -O3 -DNDEBUG -fPIC -Wall -Wextra -Wpedantic -Wno-unused-parameter -Wredundant-decls -std=gnu++14
+CXX_FLAGS = -g -fPIC -Wall -Wextra -Wpedantic -Wno-unused-parameter -Wredundant-decls -std=gnu++14
 

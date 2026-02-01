@@ -6,5 +6,5 @@ C_DEFINES = -DBUILDING_ROS2 -DFASTCDR_DYN_LINK -DRCUTILS_ENABLE_FAULT_INJECTION 
 
 C_INCLUDES = -I/usr/include/eigen3 -I/home/sentry2070/DUST_Sentry_Navigation/build/livox_ros_driver2/rosidl_generator_c -I/home/sentry2070/DUST_Sentry_Navigation/build/livox_ros_driver2/rosidl_generator_py -I/usr/include/python3.10 -I/home/sentry2070/DUST_Sentry_Navigation/build/livox_ros_driver2/rosidl_typesupport_fastrtps_c -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rosidl_typesupport_c -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/builtin_interfaces -isystem /opt/ros/humble/include/std_msgs -isystem /opt/ros/humble/include/rmw -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/fastcdr -isystem /opt/ros/humble/include/rosidl_runtime_cpp -isystem /opt/ros/humble/include/rosidl_typesupport_fastrtps_cpp -isystem /opt/ros/humble/include/rosidl_typesupport_fastrtps_c -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_c -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_cpp
 
-C_FLAGS = -O3 -DNDEBUG -fPIC -Wall -Wextra -std=gnu99
+C_FLAGS = -g -fPIC -Wall -Wextra -std=gnu99
 

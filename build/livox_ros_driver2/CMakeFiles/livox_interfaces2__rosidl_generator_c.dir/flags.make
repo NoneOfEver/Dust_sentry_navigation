@@ -6,5 +6,5 @@ C_DEFINES = -DBUILDING_ROS2 -DRCUTILS_ENABLE_FAULT_INJECTION -DROSIDL_GENERATOR_
 
 C_INCLUDES = -I/usr/include/eigen3 -I/home/sentry2070/DUST_Sentry_Navigation/build/livox_ros_driver2/rosidl_generator_c -isystem /opt/ros/humble/include/builtin_interfaces -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/std_msgs
 
-C_FLAGS = -O3 -DNDEBUG -fPIC -Wall -std=gnu11
+C_FLAGS = -g -fPIC -Wall -std=gnu11
 

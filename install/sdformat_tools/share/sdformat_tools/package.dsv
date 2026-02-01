@@ -10,3 +10,6 @@ source;share/sdformat_tools/hook/pythonscriptspath.sh
 source;share/sdformat_tools/hook/ament_prefix_path.ps1
 source;share/sdformat_tools/hook/ament_prefix_path.dsv
 source;share/sdformat_tools/hook/ament_prefix_path.sh
+source;../../build/sdformat_tools/share/sdformat_tools/hook/pythonpath_develop.ps1
+source;../../build/sdformat_tools/share/sdformat_tools/hook/pythonpath_develop.dsv
+source;../../build/sdformat_tools/share/sdformat_tools/hook/pythonpath_develop.sh
