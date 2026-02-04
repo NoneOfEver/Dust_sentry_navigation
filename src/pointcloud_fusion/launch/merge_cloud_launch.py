@@ -17,25 +17,19 @@ def generate_launch_description():
     # 声明主雷达和副雷达的IP，用于自动映射Topic
     # 请根据实际IP修改这里，或者在命令行通过 lidar1_ip:=... 传入
     # 假设 100 是前雷达(主)，136 是后雷达(副)
-    lidar1_ip_arg = DeclareLaunchArgument('lidar1_ip', default_value='192_168_25_100', description='Main Lidar IP (Front)')
-    lidar2_ip_arg = DeclareLaunchArgument('lidar2_ip', default_value='192_168_25_136', description='Second Lidar IP (Rear)')
+    lidar1_ip_arg = DeclareLaunchArgument('lidar1_ip', default_value='192_168_25_136', description='Main Lidar IP (Front)')
+    lidar2_ip_arg = DeclareLaunchArgument('lidar2_ip', default_value='192_168_25_100', description='Second Lidar IP (Rear)')
 
     # Livox驱动节点 (配置 mid360_user_config.json 包含两个雷达IP)
-    livox_driver_node = Node(
-        package='livox_ros_driver2',
-        executable='livox_ros_driver2_node',
-        name='livox_driver_node',
-        output='screen',
-        parameters=[
-            {'user_config_path': LaunchConfiguration('config_path')},
-            {'multi_topic': 1},     # 开启多topic模式，每个雷达一个topic
-            {'xfer_format': 1},     # 1-CustomMsg (Livox自定义格式，merge_cloud节点已支持)
-            {'data_src': 0},
-            {'publish_freq': 10.0},
-            {'output_data_type': 0},
-            {'frame_id': 'livox_frame'}, # 驱动发出的原始frame_id，会被merge节点覆盖
-        ]
-    )
+    # NOTE: Livox driver should be started elsewhere (e.g., in rm_navigation_reality_launch.py)
+    # to avoid duplicate node startup. This comment is kept for reference.
+    # livox_driver_node = Node(
+    #     package='livox_ros_driver2',
+    #     executable='livox_ros_driver2_node',
+    #     name='livox_driver_node',
+    #     output='screen',
+    #     parameters=[...]
+    # )
 
     # Merge Cloud节点参数设置
     # 目标：将 radar2 (后) 融合到 radar1 (前) 的坐标系中
@@ -54,16 +48,16 @@ def generate_launch_description():
             'output_frame_id': 'front_mid360', 
             
             # 雷达1 (主雷达-前) 参数：不做变换 (Identity)
-            'roll1': 0.0, 'pitch1': 0.0, 'yaw1': 0.0,
+            'roll1': -2.609, 'pitch1': 0.0, 'yaw1': 0.0,
             'tx1': 0.0, 'ty1': 0.0, 'tz1': 0.0,
             
             # 雷达2 (副雷达-后) 参数：变换到雷达1
             # 注意：这是基于URDF的理论值，实际建议使用 Livox 标定工具微调
             'roll2': 0.0, 
             'pitch2': 0.0, 
-            'yaw2': 3.1415926,  # 旋转180度对齐方向
+            'yaw2': 0.0,  # 旋转180度对齐方向
             'tx2': 0.0, 
-            'ty2': -0.1872,     # 在Y轴方向移动约 18cm (负向)
+            'ty2': 0.1872,     # 在Y轴方向移动约 18cm (负向)
             'tz2': 0.0,
         }],
         remappings=[
@@ -80,6 +74,5 @@ def generate_launch_description():
         config_path_arg,
         lidar1_ip_arg,
         lidar2_ip_arg,
-        livox_driver_node,
         merge_cloud_node,
     ])

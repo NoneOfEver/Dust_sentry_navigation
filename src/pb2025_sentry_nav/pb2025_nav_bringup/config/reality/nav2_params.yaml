@@ -24,7 +24,7 @@ point_lio:
     runtime_pos_log_enable: False                       # Option: True
 
     common:
-      lid_topic: "/livox/lidar_192_168_25_136"
+      lid_topic: "/merged_cloud"                     # the topic of input point cloud
       imu_topic: "/livox/imu_192_168_25_136"
       con_frame: False                                  # True: if you need to combine several LiDAR frames into one
       con_frame_num: 1                                  # the number of frames combined

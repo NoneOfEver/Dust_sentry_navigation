@@ -82,6 +82,7 @@ _colcon_package_sh_source_script "$COLCON_CURRENT_PREFIX/share/sdformat_tools/ho
 _colcon_package_sh_source_script "$COLCON_CURRENT_PREFIX/share/sdformat_tools/hook/pythonpath.sh"
 _colcon_package_sh_source_script "$COLCON_CURRENT_PREFIX/share/sdformat_tools/hook/pythonscriptspath.sh"
 _colcon_package_sh_source_script "$COLCON_CURRENT_PREFIX/share/sdformat_tools/hook/ament_prefix_path.sh"
+_colcon_package_sh_source_script "$COLCON_CURRENT_PREFIX/../../build/sdformat_tools/share/sdformat_tools/hook/pythonpath_develop.sh"
 
 unset _colcon_package_sh_source_script
 unset COLCON_CURRENT_PREFIX

@@ -17,8 +17,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 #######################
 
 find_package(ament_cmake_auto REQUIRED)
-find_package(Boost REQUIRED COMPONENTS date_time)
 ament_auto_find_build_dependencies()
+find_package(Boost REQUIRED COMPONENTS date_time)
 
 ###########
 ## Build ##
@@ -27,6 +27,8 @@ ament_auto_find_build_dependencies()
 ament_auto_add_library(${PROJECT_NAME} SHARED
   DIRECTORY src
 )
+
+target_link_libraries(${PROJECT_NAME} Boost::date_time)
 
 rclcpp_components_register_node(${PROJECT_NAME}
   PLUGIN loam_interface::LoamInterfaceNode

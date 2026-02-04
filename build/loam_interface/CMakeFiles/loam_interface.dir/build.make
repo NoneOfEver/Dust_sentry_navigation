@@ -100,6 +100,7 @@ libloam_interface.so: /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_cpp.so
 libloam_interface.so: /opt/ros/humble/lib/libnav_msgs__rosidl_generator_py.so
 libloam_interface.so: /opt/ros/humble/lib/libpcl_ros_tf.a
 libloam_interface.so: /opt/ros/humble/lib/libpcd_to_pointcloud_lib.so
+libloam_interface.so: /usr/lib/x86_64-linux-gnu/libboost_date_time.so.1.74.0
 libloam_interface.so: /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_c.so
 libloam_interface.so: /opt/ros/humble/lib/libnav_msgs__rosidl_generator_c.so
 libloam_interface.so: /opt/ros/humble/lib/libstatic_transform_broadcaster_node.so
@@ -314,7 +315,6 @@ libloam_interface.so: /usr/lib/x86_64-linux-gnu/libpthread.a
 libloam_interface.so: /usr/lib/x86_64-linux-gnu/libvtkRenderingContextOpenGL2-9.1.so.9.1.0
 libloam_interface.so: /usr/lib/x86_64-linux-gnu/libboost_system.so.1.74.0
 libloam_interface.so: /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.74.0
-libloam_interface.so: /usr/lib/x86_64-linux-gnu/libboost_date_time.so.1.74.0
 libloam_interface.so: /usr/lib/x86_64-linux-gnu/libboost_iostreams.so.1.74.0
 libloam_interface.so: /usr/lib/x86_64-linux-gnu/libboost_serialization.so.1.74.0
 libloam_interface.so: /usr/lib/x86_64-linux-gnu/libusb-1.0.so

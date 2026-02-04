@@ -119,7 +119,7 @@ def generate_launch_description():
 
     declare_use_robot_state_pub_cmd = DeclareLaunchArgument(
         "use_robot_state_pub",
-        default_value="False",
+        default_value="True",
         description="Whether to start the robot state publisher",
     )
 
@@ -164,6 +164,20 @@ def generate_launch_description():
         output="screen",
         namespace=namespace,
         parameters=[configured_params],
+    )
+
+    # Start point cloud fusion (merge_cloud)
+    merge_cloud_cmd = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(
+                get_package_share_directory("merge_cloud"),
+                "launch",
+                "merge_cloud_launch.py",
+            )
+        ),
+        launch_arguments={
+            "namespace": namespace,
+        }.items(),
     )
 
     rviz_cmd = IncludeLaunchDescription(
@@ -220,6 +234,7 @@ def generate_launch_description():
     # Add the actions to launch all of the navigation nodes
     ld.add_action(start_robot_state_publisher_cmd)
     ld.add_action(start_livox_ros_driver2_node)
+    ld.add_action(merge_cloud_cmd)
     ld.add_action(bringup_cmd)
     ld.add_action(joy_teleop_cmd)
     ld.add_action(rviz_cmd)

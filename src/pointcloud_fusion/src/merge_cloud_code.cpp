@@ -28,6 +28,43 @@ public:
     this->declare_parameter<std::string>("output_frame_id", "front_mid360");
     this->get_parameter("output_frame_id", output_frame_id_);
 
+    // 声明雷达1的变换参数
+    this->declare_parameter<double>("roll1", 0.0);
+    this->declare_parameter<double>("pitch1", 0.0);
+    this->declare_parameter<double>("yaw1", 0.0);
+    this->declare_parameter<double>("tx1", 0.0);
+    this->declare_parameter<double>("ty1", 0.0);
+    this->declare_parameter<double>("tz1", 0.0);
+    
+    // 声明雷达2的变换参数
+    this->declare_parameter<double>("roll2", 0.0);
+    this->declare_parameter<double>("pitch2", 0.0);
+    this->declare_parameter<double>("yaw2", 0.0);
+    this->declare_parameter<double>("tx2", 0.0);
+    this->declare_parameter<double>("ty2", 0.0);
+    this->declare_parameter<double>("tz2", 0.0);
+    
+    // 读取雷达1的变换参数
+    roll1_ = this->get_parameter("roll1").as_double();
+    pitch1_ = this->get_parameter("pitch1").as_double();
+    yaw1_ = this->get_parameter("yaw1").as_double();
+    tx1_ = this->get_parameter("tx1").as_double();
+    ty1_ = this->get_parameter("ty1").as_double();
+    tz1_ = this->get_parameter("tz1").as_double();
+    
+    // 读取雷达2的变换参数
+    roll2_ = this->get_parameter("roll2").as_double();
+    pitch2_ = this->get_parameter("pitch2").as_double();
+    yaw2_ = this->get_parameter("yaw2").as_double();
+    tx2_ = this->get_parameter("tx2").as_double();
+    ty2_ = this->get_parameter("ty2").as_double();
+    tz2_ = this->get_parameter("tz2").as_double();
+    
+    RCLCPP_INFO(this->get_logger(), "Transform parameters - Lidar1: roll=%.3f, pitch=%.3f, yaw=%.3f, tx=%.3f, ty=%.3f, tz=%.3f",
+                roll1_, pitch1_, yaw1_, tx1_, ty1_, tz1_);
+    RCLCPP_INFO(this->get_logger(), "Transform parameters - Lidar2: roll=%.3f, pitch=%.3f, yaw=%.3f, tx=%.3f, ty=%.3f, tz=%.3f",
+                roll2_, pitch2_, yaw2_, tx2_, ty2_, tz2_);
+
     // 订阅两个 Livox 点云话题（支持命名空间）
     std::string topic1 = ns + "livox/lidar_192_168_25_100";
     std::string topic2 = ns + "livox/lidar_192_168_25_136";
