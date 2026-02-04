@@ -1,14 +1,14 @@
-# livox_ros_driver2:
-#   ros__parameters:
-#     xfer_format: 1                                      # 0-PointCloud2Msg(PointXYZRTL), 1-LivoxCustomMsg, 2-PclPxyziMsg, 3-LivoxImuMsg, 4-AllMsg
-#     multi_topic: 1                                      # 0-All LiDARs share the same topic, 1-One LiDAR one topic
-#     data_src: 0                                         # 0-lidar, others-Invalid data src
-#     publish_freq: 10.0                                  # frequency of publish, 5.0, 10.0, 20.0, 50.0, etc.
-#     output_data_type: 0
-#     frame_id: front_mid360
-#     user_config_path: /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup/config/reality/mid360_user_config.json
-#     cmdline_input_bd_code: livox0000000001
-#     lvx_file_path: ""
+livox_ros_driver2:
+  ros__parameters:
+    xfer_format: 1                                      # 0-PointCloud2Msg(PointXYZRTL), 1-LivoxCustomMsg, 2-PclPxyziMsg, 3-LivoxImuMsg, 4-AllMsg
+    multi_topic: 1                                      # 0-All LiDARs share the same topic, 1-One LiDAR one topic
+    data_src: 0                                         # 0-lidar, others-Invalid data src
+    publish_freq: 10.0                                  # frequency of publish, 5.0, 10.0, 20.0, 50.0, etc.
+    output_data_type: 0
+    frame_id: front_mid360
+    user_config_path: /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup/config/reality/mid360_user_config.json
+    cmdline_input_bd_code: livox0000000001
+    lvx_file_path: ""
 
 point_lio:
   ros__parameters:
@@ -24,7 +24,7 @@ point_lio:
     runtime_pos_log_enable: False                       # Option: True
 
     common:
-      lid_topic: "/merged_cloud"
+      lid_topic: "/livox/lidar_192_168_25_136"
       imu_topic: "/livox/imu_192_168_25_136"
       con_frame: False                                  # True: if you need to combine several LiDAR frames into one
       con_frame_num: 1                                  # the number of frames combined
@@ -46,7 +46,7 @@ point_lio:
 
     mapping:
       imu_en: True
-      extrinsic_est_en: False                           # for aggressive motion, set this variable False
+      extrinsic_est_en: True                            # 启用外参在线估计 (用于标定阶段)
       imu_time_inte: 0.02                             # = 1 / frequency of IMU
       lidar_time_inte: 0.1
       satu_acc: 4.0                                     # the saturation value of IMU's acceleration. not related to the units
@@ -64,9 +64,11 @@ point_lio:
       plane_thr: 0.1                                    # 0.05, the threshold for plane criteria, the smaller, the flatter a plane
       match_s: 81.0
       ivox_grid_resolution: 0.5
-      gravity_init: [-0.6847279667854309,0.004033109173178673,-0.7171700596809387]
-      gravity: [-0.6847279667854309,0.004033109173178673,-0.7171700596809387]
-      extrinsic_T: [ -0.011, -0.02329, 0.04412 ]
+      gravity_init: [-0.01014226209372282,-0.9584342837333679,-0.2909633219242096]
+      gravity: [-0.01014226209372282,-0.9584342837333679,-0.2909633219242096]
+      # 外部IMU相对于前置雷达(front_mid360)的外参
+      # 请根据实际安装位置调整以下值：
+      extrinsic_T: [ 0.0, 0.0, 0.0 ]                    # [x, y, z] 外部IMU相对雷达的平移(米)
       extrinsic_R: [ 1.0, 0.0, 0.0,
                      0.0, 1.0, 0.0,
                      0.0, 0.0, 1.0 ]

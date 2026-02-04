@@ -29,8 +29,8 @@
       "pcl_data_type" : 1,
       "pattern_mode" : 0,
       "extrinsic_parameter" : {
-        "roll": -0.8,
-        "pitch": 44.8,
+        "roll": 0.0,
+        "pitch": 0.0,
         "yaw": 0.0,
         "x": 0,
         "y": 0,
@@ -42,8 +42,8 @@
       "pcl_data_type" : 1,
       "pattern_mode" : 0,
       "extrinsic_parameter" : {
-        "roll": -0.8,
-        "pitch": 44.8,
+        "roll": 0.0,
+        "pitch": 0.0,
         "yaw": 0.0,
         "x": 0,
         "y": 0,
