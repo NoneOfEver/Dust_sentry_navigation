@@ -214,6 +214,27 @@ def generate_launch_description():
         }.items(),
     )
 
+    # Start enemy marker publisher
+    enemy_marker_publisher_cmd = Node(
+        package="pb2025_nav_bringup",
+        executable="enemy_marker_publisher.py",
+        name="enemy_marker_publisher",
+        output="screen",
+        namespace=namespace,
+        parameters=[
+            {
+                "marker_frame": "map",
+                "gimbal_height": 0.2,
+                "marker_scale": 0.3,
+                "marker_lifetime": 0.5,
+                "timeout": 0.5,
+                "encircle_radius": 2.0,
+                "encircle_points": 16,
+                "base_frame": "map",
+            }
+        ],
+    )
+
     ld = LaunchDescription()
 
     # Declare the launch options
@@ -237,6 +258,7 @@ def generate_launch_description():
     ld.add_action(merge_cloud_cmd)
     ld.add_action(bringup_cmd)
     ld.add_action(joy_teleop_cmd)
+    ld.add_action(enemy_marker_publisher_cmd)
     ld.add_action(rviz_cmd)
 
     return ld

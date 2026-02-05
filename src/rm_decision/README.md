@@ -15,11 +15,15 @@
 
 ### 3.测试
 
-```
-ros2 launch rm_decision auto_fsm.py
+```bash
+# 方式1: 使用 launch 文件
+ros2 launch rm_decision auto_fsm.launch.py
+
+# 方式2: 直接运行节点
+ros2 run rm_decision auto_fsm
 ```
 
-```
+```bash
 ros2 topic pub -r 5 /refree_data rm_decision_interfaces/msg/Refree "{robot_hp: 600, base_hp: 1500, color: 1}"
 ```
 
