@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_base/ament_cmake_core/rmoss_baseConfig-version.cmake

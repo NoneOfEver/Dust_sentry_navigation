@@ -1,3 +1,0 @@
-repository='https://github.com/koide3/small_gicp.git'
-module=''
-tag='origin'

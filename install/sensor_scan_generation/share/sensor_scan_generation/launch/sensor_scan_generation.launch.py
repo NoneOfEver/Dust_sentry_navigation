@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/sensor_scan_generation/launch/sensor_scan_generation.launch.py

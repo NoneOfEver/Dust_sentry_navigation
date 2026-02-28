@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/pb_nav2_plugins/ament_cmake_core/pb_nav2_pluginsConfig-version.cmake

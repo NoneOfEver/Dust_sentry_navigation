@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_py/rmoss_interfaces/_rmoss_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c

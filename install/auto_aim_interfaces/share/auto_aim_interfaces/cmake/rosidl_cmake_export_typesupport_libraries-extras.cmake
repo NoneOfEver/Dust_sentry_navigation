@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake

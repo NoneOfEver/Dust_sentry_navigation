@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_core/ament_cmake_environment_hooks/local_setup.sh

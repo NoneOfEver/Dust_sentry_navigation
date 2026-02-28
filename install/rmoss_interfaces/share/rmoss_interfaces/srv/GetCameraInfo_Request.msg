@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_cmake/srv/GetCameraInfo_Request.msg

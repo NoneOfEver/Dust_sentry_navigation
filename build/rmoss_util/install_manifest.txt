@@ -1,3 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_util/lib/librmoss_util.so
-/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_util/share/rmoss_util/cmake/rmoss_utilExport.cmake
-/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_util/share/rmoss_util/cmake/rmoss_utilExport-release.cmake

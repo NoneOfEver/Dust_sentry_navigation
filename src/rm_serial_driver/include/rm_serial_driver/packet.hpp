@@ -28,7 +28,7 @@ struct ReceivePacket
 
 struct NavPacket
 {
-    uint8_t header = 0xA6;  // 数据包的头部
+    // uint8_t header = 0xA6;  // 数据包的头部
     // struct
     // {
     //     uint16_t red_1_robot_HP;
@@ -54,7 +54,7 @@ struct NavPacket
     //     uint32_t event_data;
     // }event_data_t;  // 场地事件数据
 
-    uint16_t current_HP;  // 机器人当前血量数据
+    // uint16_t current_HP;  // 机器人当前血量数据
 
 
     // struct
@@ -76,8 +76,13 @@ struct NavPacket
     //     uint8_t target_robot_id;
     //     uint8_t cmd_source;
     // } map_command_t;  // 选手端下发的数据
-
-    uint16_t checksum = 0;  // 校验和
+  uint8_t header = 0xA6;
+  uint8_t stage_enum ;
+  uint16_t stage_remain_time;;
+  uint16_t current_HP;
+  uint8_t middle_buff_status;
+  uint8_t end_of_frame = 0xEF ;
+    // uint16_t checksum = 0;  // 校验和
 }__attribute__((packed));
 
 struct SendPacket

@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/src/auto_aim_interfaces/msg/TrackerInfo.msg

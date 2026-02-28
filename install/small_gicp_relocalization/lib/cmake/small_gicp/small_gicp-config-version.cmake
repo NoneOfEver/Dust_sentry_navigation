@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/small_gicp_relocalization/_deps/small_gicp-build/small_gicp-config-version.cmake

@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_typesupport_fastrtps_cpp/auto_aim_interfaces/msg/detail/armor__rosidl_typesupport_fastrtps_cpp.hpp

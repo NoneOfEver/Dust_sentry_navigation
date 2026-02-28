@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_typesupport_fastrtps_cpp/rmoss_interfaces/msg/detail/robot_status__rosidl_typesupport_fastrtps_cpp.hpp

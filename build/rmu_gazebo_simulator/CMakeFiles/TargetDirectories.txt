@@ -1,9 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/uninstall.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/rmu_gazebo_simulator_uninstall.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/test.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/edit_cache.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/rebuild_cache.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/list_install_components.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/install.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/install/local.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/rmu_gazebo_simulator/CMakeFiles/install/strip.dir

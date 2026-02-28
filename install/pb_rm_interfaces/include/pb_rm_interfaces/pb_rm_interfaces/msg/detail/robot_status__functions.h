@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/pb_rm_interfaces/rosidl_generator_c/pb_rm_interfaces/msg/detail/robot_status__functions.h

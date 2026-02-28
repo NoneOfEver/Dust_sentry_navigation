@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/rmua19_robot_base_node.hpp

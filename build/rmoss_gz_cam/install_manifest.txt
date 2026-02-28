@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/install/rmoss_gz_cam/lib/librmoss_gz_cam.so

@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/pb_rm_interfaces/rosidl_typesupport_fastrtps_cpp/pb_rm_interfaces/msg/detail/event_data__rosidl_typesupport_fastrtps_cpp.hpp

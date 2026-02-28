@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/rmoss_interfaces/rosidl_generator_py/rmoss_interfaces/msg/_gimbal_cmd.py

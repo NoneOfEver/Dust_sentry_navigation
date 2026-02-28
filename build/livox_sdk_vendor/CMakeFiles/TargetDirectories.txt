@@ -1,9 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/uninstall.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/livox_sdk_vendor_uninstall.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/test.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/edit_cache.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/rebuild_cache.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/list_install_components.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/install.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/install/local.dir
-/home/sentry2070/DUST_Sentry_Navigation/build/livox_sdk_vendor/CMakeFiles/install/strip.dir

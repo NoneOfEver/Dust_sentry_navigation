@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/src/rmoss_core/rmoss_cam/include/rmoss_cam/usb_cam_node.hpp

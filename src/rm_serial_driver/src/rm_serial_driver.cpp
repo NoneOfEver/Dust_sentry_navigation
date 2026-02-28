@@ -273,13 +273,15 @@ bool crc_ok = crc16::Verify_CRC16_Check_Sum(data.data(), data.size());
         serial_driver_->port()->receive(data);
         data.insert(data.begin(), header[0]);
         NavPacket nav_packet = nav_fromVector(data);
-        // CRC 校验
-        bool crc_ok = crc16::Verify_CRC16_Check_Sum(reinterpret_cast<const uint8_t*>(&nav_packet), sizeof(nav_packet));
-        if (true || crc_ok) 
+        // 帧尾校验
+        bool frame_ok = (nav_packet.end_of_frame == 0xEF);
+        if (frame_ok) 
         {
         // 数据包有效，处理数据
-          // 读取当前血量（NavPacket 中为 uint16_t）
+          uint8_t stage_enum = nav_packet.stage_enum;
+          uint16_t stage_remain_time = nav_packet.stage_remain_time;
           uint16_t current_HP = nav_packet.current_HP;
+          uint8_t middle_buff_status = nav_packet.middle_buff_status;
           
           // 验证血量数据有效性：只接受0-400范围内的数据
           if (current_HP < 0 || current_HP > 400) {
@@ -308,7 +310,10 @@ bool crc_ok = crc16::Verify_CRC16_Check_Sum(data.data(), data.size());
           
           if (refree_pub_) {
             rm_decision_interfaces::msg::Refree ref_msg;
+            ref_msg.stage_enum = stage_enum;
+            ref_msg.stage_remain_time = stage_remain_time;
             ref_msg.robot_hp = current_HP;
+            ref_msg.middle_buff_status = middle_buff_status;
             refree_pub_->publish(ref_msg);
           }
         } 

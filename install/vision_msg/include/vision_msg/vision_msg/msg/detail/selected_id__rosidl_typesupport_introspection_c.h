@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/rosidl_typesupport_introspection_c/vision_msg/msg/detail/selected_id__rosidl_typesupport_introspection_c.h

@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/auto_aim_interfaces/rosidl_typesupport_introspection_cpp/auto_aim_interfaces/msg/detail/tracker_info__rosidl_typesupport_introspection_cpp.hpp

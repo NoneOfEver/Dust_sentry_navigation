@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/pb_rm_interfaces/rosidl_typesupport_fastrtps_c/pb_rm_interfaces/msg/detail/buff__rosidl_typesupport_fastrtps_c.h

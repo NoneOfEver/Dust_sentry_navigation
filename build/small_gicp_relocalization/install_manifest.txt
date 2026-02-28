@@ -1,3 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/install/small_gicp_relocalization/lib/libsmall_gicp.so
-/home/sentry2070/DUST_Sentry_Navigation/install/small_gicp_relocalization/lib/cmake/small_gicp/small_gicp-targets.cmake
-/home/sentry2070/DUST_Sentry_Navigation/install/small_gicp_relocalization/lib/cmake/small_gicp/small_gicp-targets-release.cmake

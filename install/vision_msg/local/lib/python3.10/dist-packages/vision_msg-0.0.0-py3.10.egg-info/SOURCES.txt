@@ -1,1 +1,0 @@
-/home/sentry2070/DUST_Sentry_Navigation/build/vision_msg/ament_cmake_python/vision_msg/vision_msg.egg-info/SOURCES.txt

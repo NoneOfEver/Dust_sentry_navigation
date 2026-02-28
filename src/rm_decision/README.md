@@ -40,3 +40,26 @@ ros2 topic pub -r 5 /refree_data rm_decision_interfaces/msg/Refree "{robot_hp: 6
 
 
 
+rm_decision/                      # 仓库根目录
+├── rm_decision/                  # 主决策 ROS2 Python 包
+│   ├── rm_decision/              # Python 模块
+│   │   ├── auto_fsm.py           # 🎯 基于规则的 FSM 决策主节点
+│   │   ├── callback_msg.py       # 📨 话题回调数据存储
+│   │   ├── nav_to_pose.py        # 🧭 导航工具函数
+│   │   ├── robot_navigator.py    # 🤖 NAV2 Python API 封装
+│   │   ├── config/
+│   │   │   └── goal.yaml         # 📍 导航目标点坐标配置
+│   │   └── rl_decision/          # 🧠 强化学习决策子系统
+│   │       ├── sentry_decision_node.py  # RL 数据收集+规则决策
+│   │       ├── sentry_rl_env.py         # Gymnasium RL 环境定义
+│   │       ├── train_dqn.py             # DQN 离线训练脚本
+│   │       ├── rl_inference_node.py     # RL 模型在线推理节点
+│   │       └── gazebo_map_viewer.py     # Pyglet 地图可视化
+│   └── launch/
+│       ├── auto_fsm.launch.py           # FSM 决策启动
+│       └── decision_test.launch.py      # 仿真+导航+决策一键启动
+├── rm_decision_interfaces/       # 自定义消息包
+│   └── msg/
+│       └── Refree.msg            # 裁判系统消息定义
+└── vision_msg/
+
