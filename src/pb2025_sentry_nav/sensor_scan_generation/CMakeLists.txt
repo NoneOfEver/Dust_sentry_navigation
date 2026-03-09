@@ -28,6 +28,8 @@ ament_auto_add_library(${PROJECT_NAME} SHARED
   DIRECTORY src
 )
 
+target_link_libraries(${PROJECT_NAME} Boost::date_time)
+
 rclcpp_components_register_node(${PROJECT_NAME}
   PLUGIN sensor_scan_generation::SensorScanGenerationNode
   EXECUTABLE ${PROJECT_NAME}_node

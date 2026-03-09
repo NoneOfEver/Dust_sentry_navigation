@@ -15,7 +15,7 @@
     <!-- gimbal_yaw 相对于底盘的 z 轴安装偏移 -->
     <xmacro_define_value name="gimbal_yaw_height" value="0.0" />
     <!-- gimbal_pitch 相对于 gimbal_yaw 的高度差 -->
-    <xmacro_define_value name="gimbal_pitch_height" value="0.2" />
+    <xmacro_define_value name="gimbal_pitch_height" value="0.45" />
 
     <!--pb2025_sentry_robot model-->
     <model name="pb2025_sentry_robot">

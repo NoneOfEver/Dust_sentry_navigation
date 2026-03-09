@@ -5,11 +5,14 @@
 
 #include <auto_aim_interfaces/msg/detail/gimbal_cmd__struct.hpp>
 #include "rm_decision_interfaces/msg/refree.hpp"
+#include "sp_msgs/msg/refree.hpp"
 #include <rclcpp/logging.hpp>
 #include <rclcpp/qos.hpp>
 #include <rclcpp/utilities.hpp>
 #include <serial_driver/serial_driver.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <std_msgs/msg/u_int8_multi_array.hpp>
+#include <example_interfaces/msg/float32.hpp>
 #include<chrono>
 #include<thread>
 
@@ -40,9 +43,6 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
 
   getParams();
 
-  // Publisher: publish referee data (robot HP) to /refree for decision node
-  refree_pub_ = this->create_publisher<rm_decision_interfaces::msg::Refree>("/refree_data", 10);
-
   // TF broadcaster
   timestamp_offset_ = this->declare_parameter("timestamp_offset", 0.0);
   tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
@@ -50,6 +50,10 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
   // Create Publisher
   latency_pub_ = this->create_publisher<std_msgs::msg::Float64>("/latency", 10);
   marker_pub_ = this->create_publisher<visualization_msgs::msg::Marker>("/aiming_point", 10);
+
+  // Publishers for sent serial data (raw bytes)
+  send_aim_data_pub_ = this->create_publisher<std_msgs::msg::UInt8MultiArray>("/serial/send_aim_data", 10);
+  send_cmd_vel_data_pub_ = this->create_publisher<std_msgs::msg::UInt8MultiArray>("/serial/send_cmd_vel_data", 10);
 
   // site_pub = this->create_publisher<decision_moudle::msg::Site>("/incident", 10);
   // health_pub = this->create_publisher<decision_moudle::msg::Hp>("/allhealth", 10);
@@ -65,11 +69,47 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
   // Tracker reset service client
   reset_tracker_client_ = this->create_client<std_srvs::srv::Trigger>("/tracker/reset");
 
+  // Subscribe to local_plan to detect navigation active status (路径跟踪状态)
+  last_local_plan_time_ = this->now();
+  local_plan_sub_ = this->create_subscription<nav_msgs::msg::Path>(
+    "/local_plan", 10,
+    [this](const nav_msgs::msg::Path::SharedPtr /*msg*/) {
+      last_local_plan_time_ = this->now();
+      if (!nav_active_.load()) {
+        nav_active_ = true;
+        RCLCPP_INFO(get_logger(), "Navigation active (scan_status=1)");
+      }
+    });
+  // Timer to check navigation timeout (0.5s no local_plan = idle)
+  nav_timeout_timer_ = this->create_wall_timer(
+    std::chrono::milliseconds(200),
+    [this]() {
+      if (nav_active_.load() && (this->now() - last_local_plan_time_).seconds() > 0.5) {
+        nav_active_ = false;
+        RCLCPP_INFO(get_logger(), "Navigation idle (scan_status=0)");
+      }
+    });
+
+  // Subscribe to cmd_spin topic to track spin mode control (小陀螺模式控制)
+  // 进攻(1.0)、追击(1.0)时激活 -> spin_mode_active = true
+  // 回血(0.0)、待命(0.0)、回防(0.0)时关闭 -> spin_mode_active = false
+  cmd_spin_sub_ = this->create_subscription<example_interfaces::msg::Float32>(
+    "/cmd_spin", 10,
+    [this](const example_interfaces::msg::Float32::SharedPtr msg) {
+      spin_mode_active_ = (msg->data > 0.5f);  // 大于0.5认为激活
+      RCLCPP_INFO(get_logger(), "Spin mode decision: %.2f -> spin_mode: %s",
+                  msg->data, spin_mode_active_.load() ? "ACTIVE(1)" : "INACTIVE(0)");
+    });
+
+  // Subscribe to /receive_data topic for receiving raw serial data
+  receive_data_sub_ = this->create_subscription<sp_msgs::msg::Refree>(
+    "/receive_data", 10,
+    std::bind(&RMSerialDriver::receiveDataCallback, this, std::placeholders::_1));
+
   try {
     serial_driver_->init_port(device_name_, *device_config_);
     if (!serial_driver_->port()->is_open()) {
       serial_driver_->port()->open();
-      receive_thread_ = std::thread(&RMSerialDriver::receiveData, this);
     }
   } catch (const std::exception & ex) {
     RCLCPP_ERROR(
@@ -95,13 +135,16 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
     std::bind(&RMSerialDriver::sendData, this, std::placeholders::_1));
 
   cmd_vel_sub_ = this->create_subscription<geometry_msgs::msg::Twist>(
-    "/cmd_vel", rclcpp::SensorDataQoS(),
+    "/cmd_vel", 10,
 
     [this](const geometry_msgs::msg::Twist::SharedPtr msg) {
       try{
         CmdVelPacket packet;
         packet.linear_x = msg->linear.x;
         packet.linear_y = -msg->linear.y;
+        packet.all = 0;  // 先清零所有位，确保 reserved 为 0
+        packet.classis_mode = spin_mode_active_.load() ? 1 : 0;
+        packet.scan_status = nav_active_.load() ? 1 : 0;
         crc16::Append_CRC16_Check_Sum(reinterpret_cast<uint8_t *>(&packet), sizeof(packet));
 
         std::vector<uint8_t> data = cmd_toVector(packet);
@@ -123,7 +166,10 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
         RCLCPP_WARN(get_logger(), "%s", hex_data.c_str());
         RCLCPP_WARN(get_logger(), "==========================================");
         
-        serial_driver_->port()->send(data);
+        // Publish sent cmd_vel data to topic
+        std_msgs::msg::UInt8MultiArray send_msg;
+        send_msg.data = data;
+        send_cmd_vel_data_pub_->publish(send_msg);
       } catch (const std::exception & ex) {
         RCLCPP_ERROR(get_logger(), "Error while sending cmd_vel data: %s", ex.what());
         reopenPort();
@@ -133,10 +179,6 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
 
 RMSerialDriver::~RMSerialDriver()
 {
-  if (receive_thread_.joinable()) {
-    receive_thread_.join();
-  }
-
   if (serial_driver_->port()->is_open()) {
     serial_driver_->port()->close();
   }
@@ -146,192 +188,40 @@ RMSerialDriver::~RMSerialDriver()
   }
 }
 
-void RMSerialDriver::receiveData()
+void RMSerialDriver::receiveDataCallback(const sp_msgs::msg::Refree::SharedPtr msg)
 {
-  std::vector<uint8_t> header(1);
-  std::vector<uint8_t> data;
+  try {
+    // 直接从 Refree 消息中读取字段
+    uint8_t stage_enum = msg->stage_enum;
+    uint16_t stage_remain_time = msg->stage_remain_time;
+    uint16_t current_HP = msg->current_hp;
+    uint8_t middle_buff_status = msg->middle_buff_status;
 
-  // 用于提取前11位数据的掩码
-  // uint32_t mask = 0x7FF;
-  // uint32_t extracted_bits;
-  // uint16_t purchase_bullet;
-  // uint8_t team = -1;
-  while (rclcpp::ok()) {
-    try {
-      serial_driver_->port()->receive(header);
-    static auto last_time = std::chrono::steady_clock::now();
-
-    auto now = std::chrono::steady_clock::now();
-
-    double dt = std::chrono::duration<double>(now - last_time).count(); // 秒
-    last_time = now;
-        double freq = (dt > 0) ? (1.0 / dt) : 0.0;
-      if (header[0] == 0x5A)        // 自瞄
-      {
-        (void)freq;
-    // 1. 先调整 data 尺寸
-    //data.resize(sizeof(ReceivePacket) - 2); // 减去 checksum 的两个字节
-
-    // 2. 从串口接收数据
-    serial_driver_->port()->receive(data);
-
-    // 3. 在数据前面加上 header
-     data.insert(data.begin(), header[0]);
-
-    // 4. 扩展 data 给 checksum 两个字节
-    data.resize(sizeof(ReceivePacket));
-
-    // 5. 计算 CRC 并追加到末尾
-    crc16::Append_CRC16_Check_Sum(data.data(), data.size());
-
-    // 6. 转换为结构体
-ReceivePacket packet;
-packet.header = data[0];
-packet.detect_color = data[1] & 0x01;
-packet.reset_tracker = (data[1] >> 1) & 0x01;
-packet.reserved = (data[1] >> 2) & 0x3F;
-
-// 小端解析 float
-packet.roll  = *reinterpret_cast<float*>(&data[2]);
-packet.yaw = *reinterpret_cast<float*>(&data[8]);
-packet.pitch = *reinterpret_cast<float*>(&data[12]);
-packet.reserved2 = *reinterpret_cast<uint16_t*>(&data[14]);
-
-  // 新增保留位 data[14] data[15]
-  packet.checksum = *reinterpret_cast<uint16_t*>(&data[16]);
-
-
-//  printf("packet.header = 0x%X\n", packet.header);
-//  printf("packet.detect_color = %u\n", packet.detect_color);
-//  printf("packet.reset_tracker = %u\n", packet.reset_tracker);
-//  printf("packet.reserved = %u\n", packet.reserved);
-  // printf("packet.roll = %f\n,freq = %.2f Hz\n", packet.roll,freq);
-
- 
-// printf("packet.checksum = 0x%X\n", packet.checksum);
-//         printf("Receive Data: %zu\n",sizeof(packet));
-//        for (size_t i = 0; i < data.size(); ++i) {
-//     printf("%02X ", data[i]);
-// }
-// printf("\n");
-
-bool crc_ok = crc16::Verify_CRC16_Check_Sum(data.data(), data.size());
-//  printf("CRC check: %s\n", crc_ok ? "PASS" : "FAIL");
-        if (crc_ok) {
-          // Update desired detect_color and attempt to push to detectors
-          if (packet.detect_color != previous_receive_color_) {
-            previous_receive_color_ = packet.detect_color;
-          }
-          setParam(rclcpp::Parameter("detect_color", static_cast<int>(previous_receive_color_)));
-
-          if (packet.reset_tracker) {
-            resetTracker();
-          }
-          // packet.roll = packet.roll;
-          // packet.pitch = packet.pitch ;
-          // packet.yaw = packet.yaw ;  
-          // packet.roll = packet.roll * (180.0 / M_PI);
-          // packet.pitch = packet.pitch *(180.0 / M_PI);
-          // packet.yaw = packet.yaw * (180.0 / M_PI);  
-  // printf("packet.pitch = %f\n", packet.pitch);
-  // printf("packet.yaw = %f\n", packet.yaw);
-          geometry_msgs::msg::TransformStamped t;
-          timestamp_offset_ = this->get_parameter("timestamp_offset").as_double();
-          t.header.stamp = this->now();
-          t.header.frame_id = "odom";
-          t.child_frame_id = "gimbal_link";
-          tf2::Quaternion q;
-          q.setRPY(packet.roll, packet.pitch, packet.yaw);
-          t.transform.rotation = tf2::toMsg(q);
-          tf_broadcaster_->sendTransform(t);
-
-          //  if (packet.detect_color == 1)
-          //    team = 0;
-          //   else
-          //    team = 1;
-
-          if (true) {
-            aiming_point_.header.stamp = this->now();
-            aiming_point_.pose.position.x = 0.0;
-            aiming_point_.pose.position.y = 0.0;
-            aiming_point_.pose.position.z = 0.0;
-            // aiming_point_.pose.position.x = packet.aim_x;
-            // aiming_point_.pose.position.y = packet.aim_y;
-            // aiming_point_.pose.position.z = packet.aim_z;
-            marker_pub_->publish(aiming_point_);
-            //RCLCPP_WARN(get_logger(), "CRC true");
-          }
-        } else {
-
-          RCLCPP_ERROR(get_logger(), "CRC error!");
-        }
-      } 
-      else if (header[0] == 0xA6)   // 导航决策
-      {
-      	// RCLCPP_INFO(get_logger(), "gggggggggggggggg");
-        data.resize(sizeof(NavPacket) - 1);
-        serial_driver_->port()->receive(data);
-        data.insert(data.begin(), header[0]);
-        NavPacket nav_packet = nav_fromVector(data);
-        // 帧尾校验
-        bool frame_ok = (nav_packet.end_of_frame == 0xEF);
-        if (frame_ok) 
-        {
-        // 数据包有效，处理数据
-          uint8_t stage_enum = nav_packet.stage_enum;
-          uint16_t stage_remain_time = nav_packet.stage_remain_time;
-          uint16_t current_HP = nav_packet.current_HP;
-          uint8_t middle_buff_status = nav_packet.middle_buff_status;
-          
-          // 验证血量数据有效性：只接受0-400范围内的数据
-          if (current_HP < 0 || current_HP > 400) {
-            // RCLCPP_WARN(get_logger(), "Invalid current_HP: %u (out of range 0-400), discarding data", current_HP);
-            continue;
-          }
-          
-          // // 打印导航数据详细信息
-          // RCLCPP_WARN(get_logger(), "===== Received Navigation (0xA6) Data =====");
-          // RCLCPP_WARN(get_logger(), "Header: 0x%02X", nav_packet.header);
-          // RCLCPP_WARN(get_logger(), "Current Robot HP: %u", current_HP);
-          // RCLCPP_WARN(get_logger(), "Checksum: 0x%04X (Valid: %s)", 
-          //            nav_packet.checksum, crc_ok ? "YES" : "NO");
-          // RCLCPP_WARN(get_logger(), "Packet Size: %zu bytes", sizeof(nav_packet));
-          
-          //打印原始数据包（十六进制）
-          std::string hex_data = "Raw Data: ";
-          const uint8_t* raw_data = reinterpret_cast<const uint8_t*>(&nav_packet);
-          for (size_t i = 0; i < sizeof(nav_packet); ++i) {
-            char hex_str[4];
-            snprintf(hex_str, sizeof(hex_str), "%02X ", raw_data[i]);
-            hex_data += hex_str;
-          }
-          RCLCPP_WARN(get_logger(), "%s", hex_data.c_str());
-          RCLCPP_WARN(get_logger(), "==========================================");
-          
-          if (refree_pub_) {
-            rm_decision_interfaces::msg::Refree ref_msg;
-            ref_msg.stage_enum = stage_enum;
-            ref_msg.stage_remain_time = stage_remain_time;
-            ref_msg.robot_hp = current_HP;
-            ref_msg.middle_buff_status = middle_buff_status;
-            refree_pub_->publish(ref_msg);
-          }
-        } 
-
-        else 
-        {
-          RCLCPP_ERROR(get_logger(), "CRC error!");
-        }
-      }
-      
-      else {
-        // RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 20, "Invalid header: %02X", header[0]);
-      }
-    } catch (const std::exception & ex) {
-      RCLCPP_ERROR_THROTTLE(
-        get_logger(), *get_clock(), 20, "Error while receiving data: %s", ex.what());
-      reopenPort();
+    // 验证数据有效性
+    if (stage_enum > 5) {
+      return;
     }
+    if (stage_remain_time > 360) {
+      return;
+    }
+    if (current_HP > 400) {
+      return;
+    }
+    if (middle_buff_status > 3) {
+      return;
+    }
+
+    // 打印导航数据接收时间间隔
+    static auto last_receive_nav = std::chrono::steady_clock::now();
+    auto now_nav = std::chrono::steady_clock::now();
+    double interval_nav = std::chrono::duration<double>(now_nav - last_receive_nav).count() * 1000.0;
+    last_receive_nav = now_nav;
+    RCLCPP_INFO(get_logger(), "[receive_data Nav] Interval: %.2f ms (%.1f Hz), HP: %u, Stage: %u, Time: %u, Buff: %u",
+                interval_nav, (interval_nav > 0) ? (1000.0 / interval_nav) : 0,
+                current_HP, stage_enum, stage_remain_time, middle_buff_status);
+  } catch (const std::exception & ex) {
+    RCLCPP_ERROR_THROTTLE(
+      get_logger(), *get_clock(), 20, "Error while processing receive_data: %s", ex.what());
   }
 }
 
@@ -369,6 +259,12 @@ void RMSerialDriver::sendData(const auto_aim_interfaces::msg::GimbalCmd::SharedP
 
    
     serial_driver_->port()->send(data);
+
+    // Publish sent aim data to topic
+    std_msgs::msg::UInt8MultiArray send_msg;
+    send_msg.data = data;
+    send_aim_data_pub_->publish(send_msg);
+
 //std::this_thread::sleep_for(std::chrono::milliseconds(2000));
     std_msgs::msg::Float64 latency;
     latency.data = (this->now() - msg->header.stamp).seconds() * 1000.0;
@@ -525,6 +421,21 @@ void RMSerialDriver::setParam(const rclcpp::Parameter & param)
           RCLCPP_INFO(get_logger(), "Successfully set %s.detect_color to %d!", name.c_str(), desired);
         });
     }
+  }
+}
+
+void RMSerialDriver::clearSerialBuffer()
+{
+  // Clear the serial port buffer by closing and reopening the port
+  try {
+    if (serial_driver_->port()->is_open()) {
+      serial_driver_->port()->close();
+      std::this_thread::sleep_for(std::chrono::milliseconds(10));
+      serial_driver_->port()->open();
+      RCLCPP_WARN(get_logger(), "Cleared serial buffer by reopening port");
+    }
+  } catch (const std::exception & ex) {
+    RCLCPP_WARN(get_logger(), "Error clearing serial buffer: %s", ex.what());
   }
 }
 

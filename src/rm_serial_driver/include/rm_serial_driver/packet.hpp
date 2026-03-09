@@ -76,12 +76,12 @@ struct NavPacket
     //     uint8_t target_robot_id;
     //     uint8_t cmd_source;
     // } map_command_t;  // 选手端下发的数据
-  uint8_t header = 0xA6;
+  uint8_t header = '@' ;
   uint8_t stage_enum ;
-  uint16_t stage_remain_time;;
+  uint16_t stage_remain_time;
   uint16_t current_HP;
   uint8_t middle_buff_status;
-  uint8_t end_of_frame = 0xEF ;
+  uint8_t end_of_frame = '#' ;
     // uint16_t checksum = 0;  // 校验和
 }__attribute__((packed));
 
@@ -101,7 +101,7 @@ struct SendPacket
   // float vz;
   // float v_yaw;
   // float r1;
-  // float r2;
+  // float r2;0000000000000
   // float dz;
   // float pitch;
   // float yaw;
@@ -117,15 +117,27 @@ struct CmdVelPacket
   uint8_t header = 0x6A;
   float linear_x;
   float linear_y;
+  union
+  {
+    uint8_t all = 0;
+    struct 
+    {
+      uint8_t classis_mode : 1;  // 导航决策: 1/2/4 -> 1, 其余 -> 0
+      uint8_t scan_status : 1;
+      uint8_t reserved : 6;
+    };
+    
+  };
+  
   uint16_t checksum = 0;
 } __attribute__((packed));
 
-inline ReceivePacket fromVector(const std::vector<uint8_t> & data)
-{
-  ReceivePacket packet;
-  std::copy(data.begin(), data.end(), reinterpret_cast<uint8_t *>(&packet));
-  return packet;
-}
+// inline ReceivePacket fromVector(const std::vector<uint8_t> & data)
+// {
+//   ReceivePacket packet;
+//   std::copy(data.begin(), data.end(), reinterpret_cast<uint8_t *>(&packet));
+//   return packet;
+// }
 
 inline NavPacket nav_fromVector(const std::vector<uint8_t> & data)
 {

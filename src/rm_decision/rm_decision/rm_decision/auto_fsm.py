@@ -9,7 +9,7 @@ import threading
 import random
 import time
 import math
-from rm_decision_interfaces.msg import Refree
+from sp_msgs.msg import Refree
 from geometry_msgs.msg import PoseStamped, Point, Quaternion
 from std_msgs.msg import Float64
 from sensor_msgs.msg import JointState
@@ -21,6 +21,7 @@ from tf2_ros import LookupException, ConnectivityException, ExtrapolationExcepti
 from rm_decision.callback_msg import CallBackMsg
 from rm_decision.nav_to_pose import nav_to_pose
 from std_msgs.msg import UInt8
+from example_interfaces.msg import Float32
 from ament_index_python.packages import get_package_share_directory
 from nav2_msgs.action import NavigateToPose
 
@@ -28,6 +29,9 @@ from nav2_msgs.action import NavigateToPose
 class AutoFSM(Node):
     def __init__(self):
         super().__init__('auto_fsm_node')
+
+        # 记录节点信息
+        self.get_logger().info(f'FSM 节点启动，命名空间: {self.get_namespace()}')
 
         # 固定参数
         self.set_unhealth_robot_hp = 100
@@ -49,6 +53,8 @@ class AutoFSM(Node):
         self.enemy_x = None
         self.enemy_y = None
         self.enemy_last_time = None
+        self.last_chase_time = None  # 追击冷却时间戳
+        self.chase_cooldown = 30.0  # 30秒冷却
 
         # 敌方可视化参数
         self.declare_parameter('marker_frame', 'map')
@@ -89,7 +95,7 @@ class AutoFSM(Node):
         self.rate_nav = self.create_rate(100)
 
         #接收话题
-        self.refree_sub = self.create_subscription(Refree, "/refree_data", self.msg_callback.callback_refree, QoSProfile(depth=1))
+        self.refree_sub = self.create_subscription(Refree, "/receive_data", self.msg_callback.callback_refree, QoSProfile(depth=1))
         self.armor_distance_sub = self.create_subscription(
             Float64,
             'armor_distance',
@@ -106,11 +112,22 @@ class AutoFSM(Node):
         # Connect to Navigation (ActionClient)
         self.nav_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
         self.get_logger().info('等待 navigator 服务器连接...')
+        max_attempts = 30  # 最多等待 30 秒
+        attempts = 0
         while not self.nav_client.wait_for_server(timeout_sec=1.0):
-            self.get_logger().info('导航服务不可用，继续等待...')
+            attempts += 1
+            if attempts >= max_attempts:
+                self.get_logger().error(f'导航服务连接失败! 已尝试 {max_attempts} 次')
+                break
+            self.get_logger().info(f'导航服务不可用，继续等待... ({attempts}/{max_attempts})')
         self.get_logger().info('成功连接导航服务')
 
+        # 发布 cmd_spin 话题（控制小陀螺模式）
+        self.cmd_spin_pub = self.create_publisher(Float32, '/cmd_spin', 10)
+
+        self.get_logger().info('等待 3 秒，让所有消息都被正常接收...')
         time.sleep(3) # 停滞三秒，让所有 msg 都被正常接收
+        self.get_logger().info('初始化完成，启动 FSM 线程...')
 
         #启动多个线程
         self.thread_FSM_state_ = threading.Thread(target=self.thread_FSM_state)
@@ -149,50 +166,176 @@ class AutoFSM(Node):
         else:
             self.get_logger().warn(f'未知路径: {path_name}')
 
-
+    def diagnose_nav_status(self):
+        """诊断导航系统状态"""
+        try:
+            # 获取节点命名空间
+            namespace = self.get_namespace()
+            
+            # 构建预期的 Action 服务名称
+            if namespace == '/' or namespace == '':
+                expected_action_name = '/navigate_to_pose'
+            else:
+                if namespace.endswith('/'):
+                    expected_action_name = f'{namespace}navigate_to_pose'
+                else:
+                    expected_action_name = f'{namespace}/navigate_to_pose'
+            
+            # 检查导航 Action 连接
+            nav_ready = self.nav_client.wait_for_server(timeout_sec=0.1)
+            
+            status_msg = f'[导航诊断] 命名空间: {namespace} | 预期 Action: {expected_action_name} | 就绪: {nav_ready}'
+            
+            if nav_ready:
+                self.get_logger().info(status_msg)
+            else:
+                self.get_logger().warn(status_msg)
+                
+        except Exception as e:
+            self.get_logger().error(f'[导航诊断] 诊断失败: {str(e)}')
 
     def init_wait_for_messages(self):
         message_topics = [
-            (Refree, "/refree_data"),
+            (Refree, "/receive_data"),
         ]
         for message_type, topic in message_topics:
             self.get_logger().info(f'等待 {topic} 消息')
             nav_to_pose.wait_for_message(self, message_type, topic)
 
+    def _check_chase_cooldown(self) -> bool:
+        """检查追击冷却是否已结束"""
+        if self.last_chase_time is None:
+            return True  # 首次追击，无冷却限制
+        elapsed = time.time() - self.last_chase_time
+        if elapsed >= self.chase_cooldown:
+            return True  # 冷却已结束，可以再次追击
+        return False  # 仍在冷却期内
+
     def thread_FSM_state(self):
+        log_counter = 0  # 用于定期输出诊断日志
         while rclpy.ok():
             self.state_update()
+            
+            # 每 100 次迭代（约 1 秒）输出一次诊断信息
+            log_counter += 1
+            if log_counter >= 100:
+                self.diagnose_nav_status()
+                log_counter = 0
+            
             self.rate_nav.sleep()
 
     def state_update(self):
-        # 仅根据机器人血量与标志位切换：
-        # - 血量高且允许进攻(flag=True) -> 进攻
-        # - 血量低或未允许进攻 -> 回血
-        if self.should_chase_enemy():
-            self.FSM_state = 4  # 追击敌方
-        elif self.msg_callback.current_robot_hp > self.set_unhealth_robot_hp and self.flag and self.msg_callback.current_robot_hp>0 and self.msg_callback.current_robot_hp<=400:
+        stage = int(self.msg_callback.stage_enum or 0)
+        remain_time = int(self.msg_callback.stage_remain_time or 0)
+        hp = int(self.msg_callback.current_robot_hp or 400)
+        buff = int(self.msg_callback.middle_buff_status or 0)
+
+        # 比赛未开始 / 准备 / 自检 -> 待命
+        if stage in [0, 1, 2]:
+            self.FSM_state = 0
+            return
+
+        # 5s 倒计时 -> 回防就位
+        if stage == 3:
+            self.FSM_state = 3
+            return
+
+        # 比赛结束(结算) -> 待命
+        if stage == 5:
+            self.FSM_state = 0
+            return
+        # 最后 30 秒：激进进攻，降低回血阈值
+        # if 0 < remain_time <= 30:
+        #     if hp > 50:
+        #         self.FSM_state = 1  # 激进进攻
+        #         return
+
+        # 优先级最高，确保追击状态中区域变化能立即响应
+        if self.FSM_state == 4 and buff != 1:
+            self.FSM_state = 1  # 立即切换到进攻争夺
+            self.get_logger().info('追击中增益区被对方占领，切换到进攻争夺')
+            return
+
+        # 中央增益区被对方占领 -> 优先争夺（进攻）
+        if buff != 1:
+            if hp > self.set_unhealth_robot_hp:
+                self.FSM_state = 1  # 血量充足：正常进攻争夺
+                return
+            elif hp > 100:
+                self.FSM_state = 1
+                self.get_logger().info(f'敌方占领增益区，血量低({hp}HP)但仍执行争夺')
+                return
+            
+        # 敌方追击：当检测到敌方位置,占领区域已经被我方占领且自身血量充裕时，优先追击敌方
+        # 加入30秒冷却，防止频繁触发追击决策
+        should_chase = self.should_chase_enemy()
+        cooldown_ok = self._check_chase_cooldown()
+        can_chase = should_chase and buff == 1 and hp > self.set_unhealth_robot_hp
+        
+        # 诊断信息：显示追击条件检查结果
+        if self.enemy_x is not None or self.enemy_y is not None:
+            distance = None
+            if self.enemy_x is not None and self.enemy_y is not None:
+                distance = ((self.enemy_x - self.robot_x) ** 2 + (self.enemy_y - self.robot_y) ** 2) ** 0.5
+            distance_str = f'{distance:.2f}m' if distance is not None else '未知'
+            chase_status = (f'[追击诊断] 敌方检测: {should_chase or "未知"} | 区域占领(buff={buff or "未知"}): {buff==1} | '
+                          f'血量({hp}HP>100): {hp>100} | 冷却: {cooldown_ok} | '
+                          f'距离: {distance_str} | 最终决策: {can_chase}')
+            if can_chase:
+                self.get_logger().info(chase_status)
+            elif should_chase or buff == 2 or hp > 100:  # 只要有任何条件部分满足就输出警告
+                self.get_logger().warn(chase_status)
+        
+        if can_chase and self._check_chase_cooldown():
+            self.FSM_state = 4
+            self.last_chase_time = time.time()  # 记录追击时间
+            return
+
+        # 血量管理
+        # 时间充裕(>120s)时采用保守阈值，否则用默认阈值（目前未采用）
+        hp_threshold = 150 # if remain_time > 120 else self.set_unhealth_robot_hp
+
+        if hp > hp_threshold and self.flag and 0 < hp <= 400:
             self.FSM_state = 1  # 进攻
-        elif self.msg_callback.current_robot_hp <= self.set_unhealth_robot_hp and self.msg_callback.current_robot_hp>0 and self.msg_callback.current_robot_hp<=400:
+        elif hp <= hp_threshold and 0 < hp <= 400:
             self.FSM_state = 2  # 回血
         else:
-            # 默认保持进攻（例如 flag True 但血量边界情况）
-            self.FSM_state = 1
+            self.FSM_state = 1  # 默认进攻
 
     def thread_FSM(self):
         self.get_logger().info('准备完成, 等待比赛开始')
         while rclpy.ok():
-            if self.FSM_state == 1:
-                self.mission_attack()
+            if self.FSM_state == 0:
+                self.mission_standby()# 待命状态: 比赛未开始或已结束, 原地等待
+            elif self.FSM_state == 1:
+                self.mission_attack()# 进攻状态: 血量充足时, 前往敌方增益区或对方占领的中央增益区
             elif self.FSM_state == 2:
-                self.mission_restore()
+                self.mission_restore()# 回血状态: 血量较低时, 前往己方增益区或未被占领的中央增益区回血
             elif self.FSM_state == 3:
-                self.mission_resist()
+                self.mission_resist()# 回防就位: 比赛开始前的 5s 倒计时, 前往回防位置准备
             elif self.FSM_state == 4:
-                self.mission_chase()
+                self.mission_chase()# 追击敌方: 当检测到敌方位置且血量允许时, 前往敌方位置进行追击
+
+    def mission_standby(self):
+        """待命状态: 比赛未开始或已结束, 原地等待"""
+        self.get_logger().info('待命中, 等待比赛开始...')
+        # 发送小陀螺关闭信号
+        spin_msg = Float32()
+        spin_msg.data = 0.0
+        self.cmd_spin_pub.publish(spin_msg)
+        self.get_logger().info("小陀螺模式已关闭 (spin_mode = 0)")
+        while self.FSM_state == 0 and rclpy.ok():
+            self.rate.sleep()
+        self.get_logger().info('退出待命')
 
     def mission_attack(self):
         self.get_logger().info("开始进攻")
         self.switch_path('path')  # 血量高时使用路径1（进攻路线）
+        # 发送小陀螺激活信号（值为1表示激活小陀螺）
+        spin_msg = Float32()
+        spin_msg.data = 1.0
+        self.cmd_spin_pub.publish(spin_msg)
+        self.get_logger().info("小陀螺模式已激活 (spin_mode = 1)")
         while self.FSM_state == 1 and rclpy.ok():
             self.get_logger().info("正在进攻状态中...")
             goal_pose = PoseStamped()
@@ -211,6 +354,11 @@ class AutoFSM(Node):
         self.get_logger().info("开始回血")
         self.switch_path('path2')  # 血量低时使用路径2（回血路线）
         self.flag = False
+        # 发送小陀螺关闭信号（值为0表示关闭小陀螺）
+        spin_msg = Float32()
+        spin_msg.data = 0.0
+        self.cmd_spin_pub.publish(spin_msg)
+        self.get_logger().info("小陀螺模式已关闭 (spin_mode = 0)")
         while self.FSM_state == 2 and rclpy.ok():
             self.get_logger().info("正在回血状态中...")
             goal_pose = PoseStamped()
@@ -229,6 +377,11 @@ class AutoFSM(Node):
 
     def mission_resist(self):
         self.get_logger().info("开始回防")
+        # 发送小陀螺关闭信号
+        spin_msg = Float32()
+        spin_msg.data = 0.0
+        self.cmd_spin_pub.publish(spin_msg)
+        self.get_logger().info("小陀螺模式已关闭 (spin_mode = 0)")
         while self.FSM_state == 3 and rclpy.ok():
             self.get_logger().info("正在回防状态中...")
             goal_pose = PoseStamped()
@@ -461,30 +614,57 @@ class AutoFSM(Node):
             if nearest_wp is not None:
                 self.send_nav_goal(nearest_wp)
 
-    def enemy_position_callback(self, msg: PoseStamped):
-        self.enemy_x = msg.pose.position.x
-        self.enemy_y = msg.pose.position.y
-        self.enemy_last_time = time.time()
+    # def enemy_position_callback(self, msg: PoseStamped):
+    #     self.enemy_x = msg.pose.position.x
+    #     self.enemy_y = msg.pose.position.y
+    #     self.enemy_last_time = time.time()
 
     def should_chase_enemy(self) -> bool:
-        if not self.chase_enabled:
-            return False
-        if self.enemy_x is None or self.enemy_y is None:
-            return False
-        if self.enemy_last_time is None:
-            return False
-        if time.time() - self.enemy_last_time > 1.0:
-            return False
-        if self.msg_callback.current_robot_hp <= self.set_unhealth_robot_hp:
-            return False
-        self.get_robot_position()
-        dx = self.enemy_x - self.robot_x
-        dy = self.enemy_y - self.robot_y
-        distance = (dx * dx + dy * dy) ** 0.5
-        return distance <= self.chase_distance
+        """检查是否应该追击敌方，返回详细的诊断信息"""
+        # 检查各个条件
+        condition_1 = self.chase_enabled
+        condition_2 = self.enemy_x is not None and self.enemy_y is not None
+        condition_3 = self.enemy_last_time is not None
+        condition_4 = True
+        condition_5 = True
+        condition_6 = True
+        distance = None
+        
+        if condition_3:
+            condition_4 = time.time() - self.enemy_last_time <= 1.0
+        
+        if self.msg_callback.current_robot_hp is not None:
+            condition_5 = self.msg_callback.current_robot_hp > self.set_unhealth_robot_hp
+        else:
+            condition_5 = False
+        
+        if condition_2:
+            self.get_robot_position()
+            dx = self.enemy_x - self.robot_x
+            dy = self.enemy_y - self.robot_y
+            distance = (dx * dx + dy * dy) ** 0.5
+            condition_6 = distance <= self.chase_distance
+        
+        result = condition_1 and condition_2 and condition_3 and condition_4 and condition_5 and condition_6
+        
+        # 当有部分条件不满足时输出诊断信息
+        if condition_2 and (not result):  # 只有检测到敌方时才输出诊断
+            self.get_logger().debug(
+                f'[敌方检测诊断] 追击启用: {condition_1} | '
+                f'敌方位置: {condition_2} | 时间戳: {condition_3} | '
+                f'数据实时性: {condition_4} | 血量({self.msg_callback.current_robot_hp}HP): {condition_5} | '
+                f'距离({distance:.2f}m<=6.0m): {condition_6} | 综合: {result}'
+            )
+        
+        return result
 
     def mission_chase(self):
         self.get_logger().info("开始追击敌方")
+        # 发送小陀螺激活信号（值为1表示激活小陀螺）
+        spin_msg = Float32()
+        spin_msg.data = 1.0
+        self.cmd_spin_pub.publish(spin_msg)
+        self.get_logger().info("小陀螺模式已激活 (spin_mode = 1)")
         while self.FSM_state == 4 and rclpy.ok():
             if self.enemy_x is None or self.enemy_y is None:
                 self.rate.sleep()
@@ -501,12 +681,31 @@ class AutoFSM(Node):
         self.get_logger().info("退出追击")
 
     def send_nav_goal(self, goal_pose: PoseStamped):
-        if not self.nav_client.wait_for_server(timeout_sec=0.1):
-            self.get_logger().warn('导航服务不可用，跳过本次目标')
-            return
-        goal_msg = NavigateToPose.Goal()
-        goal_msg.pose = goal_pose
-        self.nav_client.send_goal_async(goal_msg)
+        """发送导航目标，带重试机制"""
+        max_retries = 3
+        retry_count = 0
+        
+        while retry_count < max_retries:
+            if self.nav_client.wait_for_server(timeout_sec=1.0):
+                try:
+                    goal_msg = NavigateToPose.Goal()
+                    goal_msg.pose = goal_pose
+                    self.get_logger().info(f'发送导航目标: ({goal_pose.pose.position.x:.2f}, {goal_pose.pose.position.y:.2f})')
+                    self.nav_client.send_goal_async(goal_msg)
+                    return  # 成功发送，退出
+                except Exception as e:
+                    self.get_logger().error(f'发送导航目标失败: {str(e)}')
+                    retry_count += 1
+                    if retry_count < max_retries:
+                        self.get_logger().info(f'尝试重新发送目标 ({retry_count}/{max_retries-1})')
+                        time.sleep(0.5)
+            else:
+                retry_count += 1
+                if retry_count < max_retries:
+                    self.get_logger().warn(f'导航服务不可用，尝试重连 ({retry_count}/{max_retries-1})')
+                    time.sleep(0.5)
+        
+        self.get_logger().warn(f'导航服务不可用，已跳过目标 ({goal_pose.pose.position.x:.2f}, {goal_pose.pose.position.y:.2f})')
 
     @staticmethod
     def euler_to_quaternion(roll: float, pitch: float, yaw: float) -> Quaternion:

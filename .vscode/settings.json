@@ -1,0 +1,17 @@
+{
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/install/**": true,
+    "**/log/**": true,
+    "**/.git/**": true
+  },
+  "files.exclude": {
+    "**/build": true,
+    "**/install": true,
+    "**/log": true
+  },
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "python.analysis.indexing": false,
+  "git.enabled": false,
+  "cmake.sourceDirectory": "/home/sentry2070/DUST_Sentry_Navigation/src/Livox_automatic_calibration"
+}

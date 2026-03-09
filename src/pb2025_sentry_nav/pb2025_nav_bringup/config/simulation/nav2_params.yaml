@@ -60,8 +60,8 @@ point_lio:
       plane_thr: 0.05                                   # 减小以更严格的平面检测 (原 0.1)
       match_s: 81.0
       ivox_grid_resolution: 0.3                         # 减小以提高精度 (原 0.5)
-      gravity: [ 0.0, -4.9, -8.487047153776548 ]        # gravity to be aligned # rpy = [0, pi/6, 0]
-      gravity_init: [ 0.0, -4.9, -8.487047153776548 ]   # preknown gravity in the first IMU body frame, use when imu_en is False or start from a non-stationary state
+      gravity: [ 0.07101132145007094, 1.3962568745354237e-08, 9.799742720870219 ]        # gravity to be aligned # rpy = [0, pi/6, 0]
+      gravity_init: [ 0.07101132145007094, 1.3962568745354237e-08, 9.799742720870219 ]   # preknown gravity in the first IMU body frame, use when imu_en is False or start from a non-stationary state
       extrinsic_T: [ 0.0, 0.0, 0.0 ]
       extrinsic_R: [ 1.0, 0.0, 0.0,
                      0.0, 1.0, 0.0,
@@ -328,7 +328,7 @@ bt_navigator:
 controller_server:
   ros__parameters:
     use_sim_time: True
-    odom_topic: odometry
+    odom_topic: <robot_namespace>/odometry
     controller_frequency: 20.0
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5

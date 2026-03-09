@@ -336,7 +336,7 @@ bt_navigator:
 controller_server:
   ros__parameters:
     use_sim_time: False
-    odom_topic: odometry
+    odom_topic: <robot_namespace>/odometry
     controller_frequency: 20.0
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
@@ -584,7 +584,7 @@ velocity_smoother:
 pb_teleop_twist_joy_node:
   ros__parameters:
     use_sim_time: False
-    robot_base_frame: gimbal_yaw
+    robot_base_frame: base_footprint
     control_mode: auto_control    # Option: auto_control, manual_control
 
     require_enable_button: true

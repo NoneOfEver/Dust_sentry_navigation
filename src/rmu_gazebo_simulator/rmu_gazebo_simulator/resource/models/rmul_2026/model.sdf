@@ -3,7 +3,9 @@
   <model name='rmul_2026'>
     <static>true</static>
     <link name='body'>
-      <pose frame=''>-1 -2 0.0 -1.57 0 3.14</pose>
+      <!-- <pose frame=''>-1 -2 0.0 -1.57 0 3.14</pose> -->
+      <!-- <pose frame=''>6.5 2 -2 -1.57 0 0</pose> -->
+      <pose frame=''>5 2 0 0 0 3.14</pose>
       <self_collide>0</self_collide>
       <kinematic>0</kinematic>
       <gravity>1</gravity>

@@ -24,7 +24,7 @@ ros2 run rm_decision auto_fsm
 ```
 
 ```bash
-ros2 topic pub -r 5 /refree_data rm_decision_interfaces/msg/Refree "{robot_hp: 600, base_hp: 1500, color: 1}"
+ros2 topic pub -r 5 /receive_data rm_decision_interfaces/msg/Refree "{robot_hp: 600, base_hp: 1500, color: 1}"
 ```
 
 启动一个Nav仿真即可，注意goal.yaml里的坐标要合法

@@ -156,7 +156,7 @@ start_navigation() {
 }
 
 # ========================= 启动决策 =========================
-DECISION_STARTUP_DELAY=5
+DECISION_STARTUP_DELAY=15  # 增加至 15 秒，确保导航完全就绪
 
 start_decision() {
     log_info "等待 ${DECISION_STARTUP_DELAY}s 导航就绪后启动决策模块..."
@@ -165,6 +165,7 @@ start_decision() {
     log_info "启动决策模块 (rm_decision auto_fsm)..."
 
     ros2 launch rm_decision auto_fsm.launch.py \
+        namespace:=/red_standard_robot1 \
         > "${LOG_DIR}/decision_${TIMESTAMP}.log" 2>&1 &
     DECISION_PID=$!
 

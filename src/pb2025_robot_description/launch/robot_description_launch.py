@@ -1,4 +1,5 @@
 import os
+import re
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchContext, LaunchDescription
@@ -15,6 +16,25 @@ from launch_ros.descriptions import ParameterFile
 from nav2_common.launch import RewrittenYaml
 from sdformat_tools.urdf_generator import UrdfGenerator
 from xmacro.xmacro4sdf import XMLMacro4sdf
+
+
+def _file_uri_to_package_uri(urdf_xml: str) -> str:
+    """Replace absolute file:// mesh paths with portable package:// URIs.
+
+    The SDF-to-URDF converter resolves model:// to file:// absolute paths
+    (e.g. file:///home/user/ws/install/pkg/share/pkg/...).  These break when
+    the URDF is consumed on a different machine.  This helper converts them
+    to package://pkg/... which ROS can resolve on any machine that has the
+    package installed.
+
+    It matches the ament install layout: .../\<pkg\>/share/\<pkg\>/...
+    """
+    return re.sub(
+        r'file://.*?/([^/]+)/share/\1/',
+        r'package://\1/',
+        urdf_xml,
+    )
+
 
 
 def launch_setup(context: LaunchContext) -> list:
@@ -43,6 +63,10 @@ def launch_setup(context: LaunchContext) -> list:
     urdf_generator = UrdfGenerator()
     urdf_generator.parse_from_sdf_string(robot_xml)
     robot_urdf_xml = urdf_generator.to_string()
+
+    # Convert absolute file:// mesh paths to portable package:// URIs so
+    # the URDF works on any machine (e.g. a remote rviz2 client).
+    robot_urdf_xml = _file_uri_to_package_uri(robot_urdf_xml)
 
     # Ensure horizon mesh includes an explicit scale in the URDF.
     # Some SDF->URDF generators omit mesh scale attributes; inject one

@@ -14,8 +14,12 @@
 #include <serial_driver/serial_driver.hpp>
 #include <std_msgs/msg/float64.hpp>
 #include <std_srvs/srv/trigger.hpp>
+#include <std_msgs/msg/u_int8_multi_array.hpp>
+#include <example_interfaces/msg/float32.hpp>
+#include <nav_msgs/msg/path.hpp>
 #include <visualization_msgs/msg/marker.hpp>
 #include "rm_decision_interfaces/msg/refree.hpp"
+#include "sp_msgs/msg/refree.hpp"
 
 // C++ system
 #include <future>
@@ -45,7 +49,7 @@ public:
 private:
   void getParams();
 
-  void receiveData();
+  void receiveDataCallback(const sp_msgs::msg::Refree::SharedPtr msg);
 
   void sendData(auto_aim_interfaces::msg::GimbalCmd::SharedPtr msg);
 
@@ -54,6 +58,9 @@ private:
   void setParam(const rclcpp::Parameter & param);
 
   void resetTracker();
+  
+  // Clear serial port buffer to resynchronize with incoming data stream
+  void clearSerialBuffer();
 
   // Serial port
   std::unique_ptr<IoContext> owned_ctx_;
@@ -80,12 +87,6 @@ private:
   // Aimimg point receiving from serial port for visualization
   visualization_msgs::msg::Marker aiming_point_;
 
-  // 决策消息
-  // decision_moudle::msg::Site site_msg;
-  // decision_moudle::msg::Hp hp_msg;
-  // 发布给决策模块的裁判数据
-  rclcpp::Publisher<rm_decision_interfaces::msg::Refree>::SharedPtr refree_pub_;
-
   // Broadcast tf from odom to gimbal_link
   double timestamp_offset_ = 0;
   std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
@@ -97,10 +98,24 @@ private:
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr latency_pub_;
   rclcpp::Publisher<visualization_msgs::msg::Marker>::SharedPtr marker_pub_;
 
+  // Publishers for sent serial data (raw bytes)
+  rclcpp::Publisher<std_msgs::msg::UInt8MultiArray>::SharedPtr send_aim_data_pub_;
+  rclcpp::Publisher<std_msgs::msg::UInt8MultiArray>::SharedPtr send_cmd_vel_data_pub_;
+  
   // rclcpp::Publisher<decision_moudle::msg::Site>::SharedPtr site_pub;
   // rclcpp::Publisher<decision_moudle::msg::Hp>::SharedPtr health_pub;
 
-  std::thread receive_thread_;
+  rclcpp::Subscription<sp_msgs::msg::Refree>::SharedPtr receive_data_sub_;
+
+  // Spin mode (小陀螺) tracking
+  rclcpp::Subscription<example_interfaces::msg::Float32>::SharedPtr cmd_spin_sub_;
+  std::atomic<bool> spin_mode_active_{false};  // default false: safe for mapping mode (no decision node)
+
+  // Navigation active (路径跟踪) tracking
+  rclcpp::Subscription<nav_msgs::msg::Path>::SharedPtr local_plan_sub_;
+  std::atomic<bool> nav_active_{false};  // true when controller is following a path
+  rclcpp::Time last_local_plan_time_;
+  rclcpp::TimerBase::SharedPtr nav_timeout_timer_;
 };
 }  // namespace rm_serial_driver
 

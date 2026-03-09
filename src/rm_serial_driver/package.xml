@@ -25,7 +25,10 @@
   <depend>visualization_msgs</depend>
   <depend>auto_aim_interfaces</depend>
   <depend>rm_decision_interfaces</depend>
+  <depend>sp_msgs</depend>
   <depend>std_srvs</depend>
+  <depend>example_interfaces</depend>
+  <depend>nav_msgs</depend>
   <!-- <depend>decision_moudle</depend> -->
 
   <test_depend>ament_lint_auto</test_depend>
