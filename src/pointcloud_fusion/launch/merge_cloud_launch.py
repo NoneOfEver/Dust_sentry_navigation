@@ -20,6 +20,18 @@ def generate_launch_description():
     lidar1_ip_arg = DeclareLaunchArgument('lidar1_ip', default_value='192_168_25_136', description='Main Lidar IP (Front)')
     lidar2_ip_arg = DeclareLaunchArgument('lidar2_ip', default_value='192_168_25_100', description='Second Lidar IP (Rear)')
 
+    # 声明格点下采样参数
+    enable_downsample_arg = DeclareLaunchArgument(
+        'enable_downsample',
+        default_value='true',
+        description='Enable voxel-grid downsampling'
+    )
+    voxel_leaf_size_arg = DeclareLaunchArgument(
+        'voxel_leaf_size',
+        default_value='0.10',
+        description='Voxel leaf size in meters'
+    )
+
     # Livox驱动节点 (配置 mid360_user_config.json 包含两个雷达IP)
     # NOTE: Livox driver should be started elsewhere (e.g., in rm_navigation_reality_launch.py)
     # to avoid duplicate node startup. This comment is kept for reference.
@@ -46,6 +58,10 @@ def generate_launch_description():
         parameters=[{
             # 输出坐标系：设置为系统中的主雷达坐标系
             'output_frame_id': 'front_mid360', 
+
+            # 格点采样参数
+            'enable_downsample': LaunchConfiguration('enable_downsample'),
+            'voxel_leaf_size': LaunchConfiguration('voxel_leaf_size'),
             
             # 雷达1 (主雷达-前) 参数：不做变换 (Identity)
             'roll1': -3.133, 'pitch1': 3.14159, 'yaw1': 0.02,
@@ -74,5 +90,7 @@ def generate_launch_description():
         config_path_arg,
         lidar1_ip_arg,
         lidar2_ip_arg,
+        enable_downsample_arg,
+        voxel_leaf_size_arg,
         merge_cloud_node,
     ])

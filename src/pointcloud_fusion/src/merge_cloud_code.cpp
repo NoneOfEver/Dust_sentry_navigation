@@ -5,6 +5,7 @@
 #include <pcl/point_cloud.h>
 #include <pcl_conversions/pcl_conversions.h>
 #include <pcl/common/transforms.h>
+#include <pcl/filters/voxel_grid.h>
 #include <pcl/io/pcd_io.h>
 #include <message_filters/subscriber.h>
 #include <message_filters/sync_policies/approximate_time.h>
@@ -27,6 +28,16 @@ public:
     // 声明输出坐标系参数
     this->declare_parameter<std::string>("output_frame_id", "front_mid360");
     this->get_parameter("output_frame_id", output_frame_id_);
+
+    // 声明下采样参数
+    this->declare_parameter<bool>("enable_downsample", true);
+    this->declare_parameter<double>("voxel_leaf_size", 0.10);
+    enable_downsample_ = this->get_parameter("enable_downsample").as_bool();
+    voxel_leaf_size_ = static_cast<float>(this->get_parameter("voxel_leaf_size").as_double());
+    if (voxel_leaf_size_ <= 0.0f) {
+      RCLCPP_WARN(this->get_logger(), "voxel_leaf_size <= 0, fallback to 0.10m");
+      voxel_leaf_size_ = 0.10f;
+    }
 
     // 声明雷达1的变换参数
     this->declare_parameter<double>("roll1", 0.0);
@@ -64,6 +75,8 @@ public:
                 roll1_, pitch1_, yaw1_, tx1_, ty1_, tz1_);
     RCLCPP_INFO(this->get_logger(), "Transform parameters - Lidar2: roll=%.3f, pitch=%.3f, yaw=%.3f, tx=%.3f, ty=%.3f, tz=%.3f",
                 roll2_, pitch2_, yaw2_, tx2_, ty2_, tz2_);
+    RCLCPP_INFO(this->get_logger(), "Downsample config - enable=%s, voxel_leaf_size=%.3f m",
+          enable_downsample_ ? "true" : "false", voxel_leaf_size_);
 
     // 订阅两个 Livox 点云话题（支持命名空间）
     std::string topic1 = ns + "livox/lidar_192_168_25_100";
@@ -115,6 +128,19 @@ private:
     // 合并点云
     pcl::PointCloud<pcl::PointXYZI>::Ptr merged_cloud(new pcl::PointCloud<pcl::PointXYZI>);
     *merged_cloud = *cloud1_transformed + *cloud2_transformed;
+
+    std::size_t original_points = merged_cloud->size();
+
+    // 下采样减少点云数量
+    if (enable_downsample_) {
+      pcl::VoxelGrid<pcl::PointXYZI> voxel_filter;
+      voxel_filter.setInputCloud(merged_cloud);
+      voxel_filter.setLeafSize(voxel_leaf_size_, voxel_leaf_size_, voxel_leaf_size_);
+
+      pcl::PointCloud<pcl::PointXYZI>::Ptr downsampled_cloud(new pcl::PointCloud<pcl::PointXYZI>);
+      voxel_filter.filter(*downsampled_cloud);
+      merged_cloud = downsampled_cloud;
+    }
     
     // 将 PCL 点云转换为 Livox CustomMsg
     livox_ros_driver2::msg::CustomMsg merged_msg;
@@ -124,7 +150,7 @@ private:
 
     // 发布合并后的点云
     merged_cloud_pub_->publish(merged_msg);
-    RCLCPP_INFO(this->get_logger(), "Published merged cloud with %zu points.", merged_cloud->size());
+    RCLCPP_INFO(this->get_logger(), "Published merged cloud: %zu -> %zu points.", original_points, merged_cloud->size());
   }
 
   // PCL 转 Livox CustomMsg 的转换函数
@@ -203,6 +229,8 @@ private:
   rclcpp::Publisher<livox_ros_driver2::msg::CustomMsg>::SharedPtr merged_cloud_pub_;
   
   std::string output_frame_id_;
+  bool enable_downsample_ = true;
+  float voxel_leaf_size_ = 0.10f;
 
   // 变换参数（欧拉角 + 平移
   // 注意两个topic对应的变换矩阵的不同

@@ -140,7 +140,7 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
     [this](const geometry_msgs::msg::Twist::SharedPtr msg) {
       try{
         CmdVelPacket packet;
-        packet.linear_x = msg->linear.x;
+        packet.linear_x = -msg->linear.x;
         packet.linear_y = -msg->linear.y;
         packet.all = 0;  // 先清零所有位，确保 reserved 为 0
         packet.classis_mode = spin_mode_active_.load() ? 1 : 0;
