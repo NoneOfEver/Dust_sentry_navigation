@@ -150,7 +150,7 @@ private:
 
     // 发布合并后的点云
     merged_cloud_pub_->publish(merged_msg);
-    RCLCPP_INFO(this->get_logger(), "Published merged cloud: %zu -> %zu points.", original_points, merged_cloud->size());
+    // RCLCPP_INFO(this->get_logger(), "Published merged cloud: %zu -> %zu points.", original_points, merged_cloud->size());
   }
 
   // PCL 转 Livox CustomMsg 的转换函数
