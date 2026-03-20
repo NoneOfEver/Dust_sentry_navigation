@@ -1,0 +1,7 @@
+[INFO] [launch]: All log files can be found below /home/sentry2070/.ros/log/2026-03-21-00-53-22-164407-sentry2070-NUC11PHi7-6649
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rm_serial_driver_node-1]: process started with pid [6665]
+[rm_serial_driver_node-1] [0m[INFO] [1774025602.603981435] [IoContext::IoContext]: Thread(s) Created: 2[0m
+[rm_serial_driver_node-1] [0m[INFO] [1774025602.604081087] [rm_serial_driver]: Start RMSerialDriver![0m
+[rm_serial_driver_node-1] [0m[INFO] [1774025614.853378006] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[INFO] [rm_serial_driver_node-1]: process has finished cleanly [pid 6665]

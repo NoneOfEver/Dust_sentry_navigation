@@ -1,0 +1,441 @@
+[INFO] [launch]: All log files can be found below /home/sentry2070/.ros/log/2026-03-21-00-53-24-349411-sentry2070-NUC11PHi7-6693
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rm_serial_driver_node-4]: process started with pid [6728]
+[INFO] [auto_fsm-17]: process started with pid [6784]
+[INFO] [joint_state_publisher-1]: process started with pid [6722]
+[INFO] [robot_state_publisher-2]: process started with pid [6724]
+[INFO] [livox_ros_driver2_node-3]: process started with pid [6726]
+[INFO] [merge_cloud_node-5]: process started with pid [6730]
+[INFO] [component_container_isolated-6]: process started with pid [6732]
+[INFO] [map_saver_server-7]: process started with pid [6734]
+[INFO] [lifecycle_manager-8]: process started with pid [6738]
+[INFO] [pointcloud_to_laserscan_node-9]: process started with pid [6744]
+[INFO] [sync_slam_toolbox_node-10]: process started with pid [6750]
+[INFO] [pointlio_mapping-11]: process started with pid [6753]
+[INFO] [static_transform_publisher-12]: process started with pid [6755]
+[INFO] [terrainAnalysis-13]: process started with pid [6757]
+[INFO] [terrainAnalysisExt-14]: process started with pid [6759]
+[INFO] [joy_node-15]: process started with pid [6766]
+[INFO] [pb_teleop_twist_joy_node-16]: process started with pid [6774]
+[INFO] [rviz2-18]: process started with pid [6800]
+[livox_ros_driver2_node-3] LdsLidar *GetInstance
+[livox_ros_driver2_node-3] config lidar type: 8
+[livox_ros_driver2_node-3] successfully parse base config, counts: 2
+[livox_ros_driver2_node-3] [INFO] [1774025606.516391550] [livox_ros_driver2]: Livox Ros Driver2 Version: 1.2.4
+[livox_ros_driver2_node-3] [INFO] [1774025606.519333028] [livox_ros_driver2]: Data Source is raw lidar.
+[livox_ros_driver2_node-3] [INFO] [1774025606.519372652] [livox_ros_driver2]: Config file : /home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/pb2025_nav_bringup/config/reality/mid360_user_config.json
+[livox_ros_driver2_node-3] [INFO] [1774025606.531503085] [livox_ros_driver2]: Init lds lidar success!
+[lifecycle_manager-8] [0m[INFO] [1774025606.548697395] [lifecycle_manager_slam]: Creating[0m
+[rm_serial_driver_node-4] [0m[INFO] [1774025606.467684209] [IoContext::IoContext]: Thread(s) Created: 2[0m
+[rm_serial_driver_node-4] [0m[INFO] [1774025606.467955814] [rm_serial_driver]: Start RMSerialDriver![0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563581067] [robot_state_publisher]: got segment armor_0[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563813333] [robot_state_publisher]: got segment armor_1[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563827412] [robot_state_publisher]: got segment armor_2[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563832857] [robot_state_publisher]: got segment armor_3[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563838143] [robot_state_publisher]: got segment armor_support_frame_0[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563843239] [robot_state_publisher]: got segment armor_support_frame_1[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563848001] [robot_state_publisher]: got segment armor_support_frame_2[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563852467] [robot_state_publisher]: got segment armor_support_frame_3[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563857039] [robot_state_publisher]: got segment base_footprint[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563862225] [robot_state_publisher]: got segment chassis[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563866646] [robot_state_publisher]: got segment front_industrial_camera[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563871614] [robot_state_publisher]: got segment front_industrial_camera_optical_frame[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563876856] [robot_state_publisher]: got segment front_left_wheel[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563882056] [robot_state_publisher]: got segment front_mid360[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563887520] [robot_state_publisher]: got segment front_right_wheel[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563893413] [robot_state_publisher]: got segment gimbal_pitch[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563899357] [robot_state_publisher]: got segment gimbal_pitch_odom[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563904243] [robot_state_publisher]: got segment gimbal_yaw[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563909147] [robot_state_publisher]: got segment gimbal_yaw_fake[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563913841] [robot_state_publisher]: got segment gimbal_yaw_odom[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563919204] [robot_state_publisher]: got segment light_indicator[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563924368] [robot_state_publisher]: got segment rear_industrial_camera[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563929170] [robot_state_publisher]: got segment rear_industrial_camera_optical_frame[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563935727] [robot_state_publisher]: got segment rear_left_wheel[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563941069] [robot_state_publisher]: got segment rear_mid360[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563946416] [robot_state_publisher]: got segment rear_right_wheel[0m
+[robot_state_publisher-2] [0m[INFO] [1774025606.563951064] [robot_state_publisher]: got segment speed_monitor[0m
+[static_transform_publisher-12] [0m[INFO] [1774025606.566749612] [static_transform_publisher_map2odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-12] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-12] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-12] from 'map' to 'odom'[0m
+[lifecycle_manager-8] [0m[INFO] [1774025606.568385972] [lifecycle_manager_slam]: [34m[1mCreating and initializing lifecycle service clients[0m[0m[0m
+[sync_slam_toolbox_node-10] [0m[INFO] [1774025606.625545506] [slam_toolbox]: Node using stack size 40000000[0m
+[lifecycle_manager-8] [0m[INFO] [1774025606.639916677] [lifecycle_manager_slam]: [34m[1mStarting managed nodes bringup...[0m[0m[0m
+[lifecycle_manager-8] [0m[INFO] [1774025606.639979755] [lifecycle_manager_slam]: [34m[1mConfiguring map_saver[0m[0m[0m
+[map_saver_server-7] [0m[INFO] [1774025606.641771908] [map_saver]: 
+[map_saver_server-7] 	map_saver lifecycle node launched. 
+[map_saver_server-7] 	Waiting on external lifecycle transitions to activate
+[map_saver_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[map_saver_server-7] [0m[INFO] [1774025606.641962859] [map_saver]: Creating[0m
+[map_saver_server-7] [0m[INFO] [1774025606.642421822] [map_saver]: Configuring[0m
+[lifecycle_manager-8] [0m[INFO] [1774025606.657958678] [lifecycle_manager_slam]: [34m[1mActivating map_saver[0m[0m[0m
+[map_saver_server-7] [0m[INFO] [1774025606.660378025] [map_saver]: Activating[0m
+[map_saver_server-7] [0m[INFO] [1774025606.660409127] [map_saver]: Creating bond (map_saver) to lifecycle manager.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.690046519] [pb_teleop_twist_joy_node]: Starting Teleop Twist Joy[0m
+[component_container_isolated-6] [0m[INFO] [1774025606.706221179] [nav2_container]: Load Library: /home/sentry2070/DUST_Sentry_Navigation/install/loam_interface/lib/libloam_interface.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025606.734933186] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<loam_interface::LoamInterfaceNode>[0m
+[component_container_isolated-6] [0m[INFO] [1774025606.734979968] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<loam_interface::LoamInterfaceNode>[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.752404602] [pb_teleop_twist_joy_node]: Teleop enable button 4.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753575132] [pb_teleop_twist_joy_node]: Turbo on button 5.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753599844] [pb_teleop_twist_joy_node]: Teleop enable inverted reverse.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753611850] [pb_teleop_twist_joy_node]: Linear axis x on 1 at scale 2.500000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753624599] [pb_teleop_twist_joy_node]: Turbo for linear axis x is scale 4.000000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753630963] [pb_teleop_twist_joy_node]: Linear axis y on 0 at scale 2.500000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753641058] [pb_teleop_twist_joy_node]: Turbo for linear axis y is scale 4.000000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753648086] [pb_teleop_twist_joy_node]: Linear axis yaw on 6 at scale 3.000000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753654439] [pb_teleop_twist_joy_node]: Turbo for linear axis yaw is scale 6.000000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753660051] [pb_teleop_twist_joy_node]: Angular axis pitch on 4 at scale -1.000000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753666563] [pb_teleop_twist_joy_node]: Turbo for angular axis pitch is scale -1.500000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753673121] [pb_teleop_twist_joy_node]: Angular axis shoot on 5 at scale 1.000000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753679321] [pb_teleop_twist_joy_node]: Turbo for angular axis shoot is scale 1.000000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753685213] [pb_teleop_twist_joy_node]: Angular axis yaw on 3 at scale 2.500000.[0m
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025606.753691323] [pb_teleop_twist_joy_node]: Turbo for angular axis yaw is scale 3.500000.[0m
+[lifecycle_manager-8] [0m[INFO] [1774025606.784112361] [lifecycle_manager_slam]: Server map_saver connected with bond.[0m
+[lifecycle_manager-8] [0m[INFO] [1774025606.784169399] [lifecycle_manager_slam]: [34m[1mManaged nodes are active[0m[0m[0m
+[lifecycle_manager-8] [0m[INFO] [1774025606.784181594] [lifecycle_manager_slam]: [34m[1mCreating bond timer...[0m[0m[0m
+[merge_cloud_node-5] [INFO] [1774025606.789191416] [merge_cloud_node]: Transform parameters - Lidar1: roll=-3.133, pitch=3.142, yaw=0.020, tx=0.000, ty=0.000, tz=0.000
+[merge_cloud_node-5] [INFO] [1774025606.789328001] [merge_cloud_node]: Transform parameters - Lidar2: roll=-0.524, pitch=3.142, yaw=0.020, tx=0.000, ty=0.187, tz=0.000
+[merge_cloud_node-5] [INFO] [1774025606.789341626] [merge_cloud_node]: Downsample config - enable=true, voxel_leaf_size=0.100 m
+[pointcloud_to_laserscan_node-9] [0m[INFO] [1774025606.797101442] [pointcloud_to_laserscan]: Got a subscriber to laserscan, starting pointcloud subscriber[0m
+[merge_cloud_node-5] [INFO] [1774025606.801500773] [merge_cloud_node]: Subscribing to: /livox/lidar_192_168_25_100 and /livox/lidar_192_168_25_136
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/loam_interface' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025606.818217301] [nav2_container]: Load Library: /home/sentry2070/DUST_Sentry_Navigation/install/sensor_scan_generation/lib/libsensor_scan_generation.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025606.835759187] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<sensor_scan_generation::SensorScanGenerationNode>[0m
+[component_container_isolated-6] [0m[INFO] [1774025606.835839982] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<sensor_scan_generation::SensorScanGenerationNode>[0m
+[rviz2-18] qt.qpa.xcb: could not connect to display 
+[rviz2-18] qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+[rviz2-18] This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+[rviz2-18] 
+[rviz2-18] Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
+[rviz2-18] 
+[sync_slam_toolbox_node-10] [0m[INFO] [1774025606.891984002] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver[0m
+[sync_slam_toolbox_node-10] [0m[INFO] [1774025606.897437943] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/sensor_scan_generation' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025606.945870728] [nav2_container]: Load Library: /home/sentry2070/DUST_Sentry_Navigation/install/fake_vel_transform/lib/libfake_vel_transform.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025606.960600063] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<fake_vel_transform::FakeVelTransform>[0m
+[component_container_isolated-6] [0m[INFO] [1774025606.961407310] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fake_vel_transform::FakeVelTransform>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.020747005] [fake_vel_transform]: Start FakeVelTransform![0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/fake_vel_transform' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.048073001] [nav2_container]: Load Library: /opt/ros/humble/lib/libcontroller_server_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.058004600] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.058096809] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.109217771] [controller_server]: 
+[component_container_isolated-6] 	controller_server lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.146437812] [controller_server]: Creating controller server[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.218371253] [local_costmap.local_costmap]: 
+[component_container_isolated-6] 	local_costmap lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.220754435] [local_costmap.local_costmap]: Creating Costmap[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.242086980] [nav2_container]: Load Library: /opt/ros/humble/lib/libsmoother_server_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.247431931] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.247539204] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.295506546] [smoother_server]: 
+[component_container_isolated-6] 	smoother_server lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.298615023] [smoother_server]: Creating smoother server[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.306078693] [nav2_container]: Load Library: /opt/ros/humble/lib/libplanner_server_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.308216666] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.308353165] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.341310300] [planner_server]: 
+[component_container_isolated-6] 	planner_server lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.344305448] [planner_server]: Creating[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.388253816] [global_costmap.global_costmap]: 
+[component_container_isolated-6] 	global_costmap lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.389541796] [global_costmap.global_costmap]: Creating Costmap[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.407064716] [nav2_container]: Load Library: /opt/ros/humble/lib/libbehavior_server_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.411147919] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.411280032] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.440322877] [behavior_server]: 
+[component_container_isolated-6] 	behavior_server lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.451126320] [nav2_container]: Load Library: /opt/ros/humble/lib/libbt_navigator_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.454945772] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.455002168] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>[0m
+[joint_state_publisher-1] [0m[INFO] [1774025607.534600693] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.598501965] [bt_navigator]: 
+[component_container_isolated-6] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.598670999] [bt_navigator]: Creating[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.604900128] [nav2_container]: Load Library: /opt/ros/humble/lib/libwaypoint_follower_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.618356819] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.618515170] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.653604344] [waypoint_follower]: 
+[component_container_isolated-6] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.655694945] [waypoint_follower]: Creating[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.663369298] [nav2_container]: Load Library: /opt/ros/humble/lib/libvelocity_smoother_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.675821692] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.675904398] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.715579901] [velocity_smoother]: 
+[component_container_isolated-6] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-6] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.719807712] [nav2_container]: Load Library: /opt/ros/humble/lib/libnav2_lifecycle_manager_core.so[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.720464205] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.720490388] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.751214096] [lifecycle_manager_navigation]: Creating[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-6] [0m[INFO] [1774025607.762130533] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.807386361] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.808380559] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.809077684] [controller_server]: Configuring controller interface[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.809888340] [controller_server]: getting goal checker plugins..[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.810285681] [controller_server]: Controller frequency set to 30.0000Hz[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.810343426] [local_costmap.local_costmap]: Configuring[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.822962837] [local_costmap.local_costmap]: Using plugin "static_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.834716053] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.837868835] [local_costmap.local_costmap]: Initialized plugin "static_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.837921936] [local_costmap.local_costmap]: Using plugin "intensity_voxel_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.844933815] [local_costmap.local_costmap]: Subscribed to Topics: terrain_map[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.859727433] [local_costmap.local_costmap]: Initialized plugin "intensity_voxel_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.859803538] [local_costmap.local_costmap]: Using plugin "inflation_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.896450340] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.936412578] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.940783428] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.941496483] [controller_server]: Controller Server has goal_checker  goal checkers available.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.946114988] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController[0m
+[component_container_isolated-6] [33m[WARN] [1774025607.958055247] [controller_server]: Controller period is less then model dt, consider setting it equal[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.965403495] [controller_server]: ConstraintCritic instantiated with 1 power and 1.500000 weight.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.965486672] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.971936811] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.005906 weights. Critic will collision check based on circular cost.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.971989829] [controller_server]: Critic loaded : mppi::critics::CostCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.972364604] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.972393599] [controller_server]: Critic loaded : mppi::critics::GoalCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.978860831] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.978919169] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.982186861] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.982288076] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.982897547] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.990766797] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing allowed.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.990835691] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.991614207] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.[0m
+[component_container_isolated-6] [0m[INFO] [1774025607.991649546] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.003706161] [controller_server]: Optimizer reset[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.016982011] [MPPIController]: Configured MPPI Controller: FollowPath[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.017069271] [controller_server]: Controller Server has FollowPath  controllers available.[0m
+[auto_fsm-17] [0m[INFO] [1774025608.091172468] [auto_fsm_node]: FSM 节点启动，命名空间: /[0m
+[auto_fsm-17] [0m[INFO] [1774025608.106464643] [auto_fsm_node]: 等待 /receive_data 消息[0m
+[ERROR] [rviz2-18]: process has died [pid 6800, exit code -6, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /home/sentry2070/DUST_Sentry_Navigation/install/pb2025_nav_bringup/share/pb2025_nav_bringup/rviz/nav2_default_view.rviz --ros-args -r __ns:=/ -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [auto_fsm-17]: sending signal 'SIGINT' to process[auto_fsm-17]
+[INFO] [pb_teleop_twist_joy_node-16]: sending signal 'SIGINT' to process[pb_teleop_twist_joy_node-16]
+[INFO] [joy_node-15]: sending signal 'SIGINT' to process[joy_node-15]
+[INFO] [terrainAnalysisExt-14]: sending signal 'SIGINT' to process[terrainAnalysisExt-14]
+[INFO] [terrainAnalysis-13]: sending signal 'SIGINT' to process[terrainAnalysis-13]
+[INFO] [static_transform_publisher-12]: sending signal 'SIGINT' to process[static_transform_publisher-12]
+[INFO] [pointlio_mapping-11]: sending signal 'SIGINT' to process[pointlio_mapping-11]
+[INFO] [sync_slam_toolbox_node-10]: sending signal 'SIGINT' to process[sync_slam_toolbox_node-10]
+[INFO] [pointcloud_to_laserscan_node-9]: sending signal 'SIGINT' to process[pointcloud_to_laserscan_node-9]
+[INFO] [lifecycle_manager-8]: sending signal 'SIGINT' to process[lifecycle_manager-8]
+[INFO] [map_saver_server-7]: sending signal 'SIGINT' to process[map_saver_server-7]
+[INFO] [component_container_isolated-6]: sending signal 'SIGINT' to process[component_container_isolated-6]
+[INFO] [merge_cloud_node-5]: sending signal 'SIGINT' to process[merge_cloud_node-5]
+[INFO] [rm_serial_driver_node-4]: sending signal 'SIGINT' to process[rm_serial_driver_node-4]
+[INFO] [livox_ros_driver2_node-3]: sending signal 'SIGINT' to process[livox_ros_driver2_node-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [joint_state_publisher-1]: sending signal 'SIGINT' to process[joint_state_publisher-1]
+[component_container_isolated-6] [0m[INFO] [1774025608.211246884] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.211347139] [smoother_server]: Configuring smoother server[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.229906285] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.233120776] [smoother_server]: Smoother Server has simple_smoother  smoothers available.[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.246663509] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.247865411] [planner_server]: Configuring[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.247911857] [global_costmap.global_costmap]: Configuring[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.261288026] [global_costmap.global_costmap]: Using plugin "static_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.267173505] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.268507284] [global_costmap.global_costmap]: Initialized plugin "static_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.268562515] [global_costmap.global_costmap]: Using plugin "intensity_voxel_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.271351575] [global_costmap.global_costmap]: Subscribed to Topics: terrain_map_ext[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.288640649] [global_costmap.global_costmap]: Initialized plugin "intensity_voxel_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.288722355] [global_costmap.global_costmap]: Using plugin "inflation_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.323091964] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.357432483] [planner_server]: Created global planner plugin GridBased of type nav2_theta_star_planner/ThetaStarPlanner[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.362991714] [planner_server]: Planner Server has GridBased  planners available.[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.390900499] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.391033859] [behavior_server]: Configuring[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.410722578] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.413582920] [behavior_server]: Configuring spin[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.434258246] [behavior_server]: Creating behavior plugin backup of type pb_nav2_behaviors/BackUpFreeSpace[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.436882093] [behavior_server]: Configuring backup[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.458483538] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.460205291] [behavior_server]: Configuring drive_on_heading[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.478314913] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.481823555] [behavior_server]: Configuring assisted_teleop[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.508678339] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.511036038] [behavior_server]: Configuring wait[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.527274409] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.527420236] [bt_navigator]: Configuring[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.725047640] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.725369985] [waypoint_follower]: Configuring[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.758248565] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.759633568] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.759840701] [velocity_smoother]: Configuring velocity smoother[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.777668399] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.777887310] [controller_server]: Activating[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.777942447] [local_costmap.local_costmap]: Activating[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.777961007] [local_costmap.local_costmap]: Checking transform[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.778014367] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[livox_ros_driver2_node-3] GetFreeIndex key:livox_lidar_2283382976.
+[livox_ros_driver2_node-3] GetFreeIndex key:livox_lidar_1679403200.
+[livox_ros_driver2_node-3] extrinsic rpy 0 0 0
+[livox_ros_driver2_node-3] extrinsic rpy 0 0 0
+[livox_ros_driver2_node-3] Init queue, real query size:16.
+[livox_ros_driver2_node-3] Lidar[1] storage queue size: 10
+[livox_ros_driver2_node-3] Init queue, real query size:16.
+[livox_ros_driver2_node-3] Lidar[0] storage queue size: 10
+[livox_ros_driver2_node-3] set pcl data type, handle: 1679403200, data type: 1
+[livox_ros_driver2_node-3] set scan pattern, handle: 1679403200, scan pattern: 0
+[livox_ros_driver2_node-3] begin to change work mode to 'Normal', handle: 1679403200
+[livox_ros_driver2_node-3] set pcl data type, handle: 2283382976, data type: 1
+[livox_ros_driver2_node-3] set scan pattern, handle: 2283382976, scan pattern: 0
+[livox_ros_driver2_node-3] begin to change work mode to 'Normal', handle: 2283382976
+[livox_ros_driver2_node-3] successfully set data type, handle: 1679403200, set_bit: 2
+[livox_ros_driver2_node-3] successfully set pattern mode, handle: 1679403200, set_bit: 0
+[livox_ros_driver2_node-3] successfully set lidar attitude, ip: 192.168.25.100
+[livox_ros_driver2_node-3] successfully change work mode, handle: 1679403200
+[livox_ros_driver2_node-3] successfully enable Livox Lidar imu, ip: 192.168.25.100
+[livox_ros_driver2_node-3] successfully set data type, handle: 2283382976, set_bit: 2
+[livox_ros_driver2_node-3] successfully set pattern mode, handle: 2283382976, set_bit: 0
+[livox_ros_driver2_node-3] successfully set lidar attitude, ip: 192.168.25.136
+[livox_ros_driver2_node-3] successfully change work mode, handle: 2283382976
+[livox_ros_driver2_node-3] successfully enable Livox Lidar imu, ip: 192.168.25.136
+[pb_teleop_twist_joy_node-16] [0m[INFO] [1774025608.815858216] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[joy_node-15] [0m[INFO] [1774025608.818524611] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[terrainAnalysisExt-14] [0m[INFO] [1774025608.824011713] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[static_transform_publisher-12] [0m[INFO] [1774025608.828276249] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[terrainAnalysis-13] [0m[INFO] [1774025608.828486133] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[terrainAnalysis-13] terminate called after throwing an instance of 'rclcpp::exceptions::RCLError'
+[terrainAnalysis-13]   what():  failed to create guard condition: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/guard_condition.c:67
+[pointlio_mapping-11] [33m[WARN] [1774025608.831191519] [laserMapping]: catch sig 2[0m
+[sync_slam_toolbox_node-10] [0m[INFO] [1774025608.834326490] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[pointcloud_to_laserscan_node-9] [0m[INFO] [1774025608.841716272] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[lifecycle_manager-8] [0m[INFO] [1774025608.847587964] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[lifecycle_manager-8] [0m[INFO] [1774025608.847721461] [lifecycle_manager_slam]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_slam)[0m
+[lifecycle_manager-8] [0m[INFO] [1774025608.847765791] [lifecycle_manager_slam]: [34m[1mTerminating bond timer...[0m[0m[0m
+[map_saver_server-7] [0m[INFO] [1774025608.865661727] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[map_saver_server-7] [0m[INFO] [1774025608.865819894] [map_saver]: Running Nav2 LifecycleNode rcl preshutdown (map_saver)[0m
+[map_saver_server-7] [0m[INFO] [1774025608.865904253] [map_saver]: Deactivating[0m
+[map_saver_server-7] [0m[INFO] [1774025608.865920573] [map_saver]: Destroying bond (map_saver) to lifecycle manager.[0m
+[lifecycle_manager-8] [0m[INFO] [1774025608.877165519] [lifecycle_manager_slam]: Destroying lifecycle_manager_slam[0m
+[map_saver_server-7] [0m[INFO] [1774025608.877641707] [map_saver]: Cleaning up[0m
+[map_saver_server-7] [0m[INFO] [1774025608.877695900] [map_saver]: Destroying bond (map_saver) to lifecycle manager.[0m
+[map_saver_server-7] [0m[INFO] [1774025608.896993898] [map_saver]: Destroying[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.884747928] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.886412216] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.888517457] [velocity_smoother]: Cleaning up[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.888609597] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.888633137] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.888656203] [waypoint_follower]: Cleaning up[0m
+[merge_cloud_node-5] [INFO] [1774025608.908770294] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rm_serial_driver_node-4] [0m[INFO] [1774025608.927210653] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[livox_ros_driver2_node-3] [INFO] [1774025608.930518256] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [0m[INFO] [1774025608.947706448] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[auto_fsm-17] Traceback (most recent call last):
+[auto_fsm-17]   File "/home/sentry2070/DUST_Sentry_Navigation/install/rm_decision/lib/rm_decision/auto_fsm", line 33, in <module>
+[auto_fsm-17]     sys.exit(load_entry_point('rm-decision', 'console_scripts', 'auto_fsm')())
+[auto_fsm-17]   File "/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision/rm_decision/auto_fsm.py", line 718, in main
+[auto_fsm-17]     auto_fsm = AutoFSM()
+[auto_fsm-17]   File "/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision/rm_decision/auto_fsm.py", line 94, in __init__
+[auto_fsm-17]     self.init_wait_for_messages()
+[auto_fsm-17]   File "/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision/rm_decision/auto_fsm.py", line 221, in init_wait_for_messages
+[auto_fsm-17]     nav_to_pose.wait_for_message(self, message_type, topic)
+[auto_fsm-17]   File "/home/sentry2070/DUST_Sentry_Navigation/build/rm_decision/rm_decision/nav_to_pose.py", line 36, in wait_for_message
+[auto_fsm-17]     rclpy.spin_once(node)
+[auto_fsm-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[auto_fsm-17]     executor.spin_once(timeout_sec=timeout_sec)
+[auto_fsm-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 773, in spin_once
+[auto_fsm-17]     self._spin_once_impl(timeout_sec)
+[auto_fsm-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 762, in _spin_once_impl
+[auto_fsm-17]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[auto_fsm-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 745, in wait_for_ready_callbacks
+[auto_fsm-17]     return next(self._cb_iter)
+[auto_fsm-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 646, in _wait_for_ready_callbacks
+[auto_fsm-17]     raise ExternalShutdownException()
+[auto_fsm-17] rclpy.executors.ExternalShutdownException
+[ERROR] [terrainAnalysis-13]: process has died [pid 6757, exit code -6, cmd '/home/sentry2070/DUST_Sentry_Navigation/install/terrain_analysis/lib/terrain_analysis/terrainAnalysis --ros-args --log-level info --ros-args -r __node:=terrain_analysis -r __ns:=/ --params-file /tmp/launch_params_lj0c8grt -r /tf:=tf -r /tf_static:=tf_static'].
+[component_container_isolated-6] [0m[INFO] [1774025608.994188376] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.994258602] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)[0m
+[component_container_isolated-6] [0m[INFO] [1774025608.994294640] [behavior_server]: Cleaning up[0m
+[INFO] [static_transform_publisher-12]: process has finished cleanly [pid 6755]
+[component_container_isolated-6] [0m[INFO] [1774025609.004923799] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.[0m
+[component_container_isolated-6] [0m[INFO] [1774025609.004971547] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)[0m
+[INFO] [pointcloud_to_laserscan_node-9]: process has finished cleanly [pid 6744]
+[joint_state_publisher-1] Traceback (most recent call last):
+[joint_state_publisher-1]   File "/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher", line 33, in <module>
+[joint_state_publisher-1]     sys.exit(load_entry_point('joint-state-publisher==2.4.0', 'console_scripts', 'joint_state_publisher')())
+[joint_state_publisher-1]   File "/opt/ros/humble/lib/python3.10/site-packages/joint_state_publisher/joint_state_publisher.py", line 466, in main
+[joint_state_publisher-1]     rclpy.spin(jsp)
+[joint_state_publisher-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[joint_state_publisher-1]     executor.spin_once()
+[joint_state_publisher-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 773, in spin_once
+[joint_state_publisher-1]     self._spin_once_impl(timeout_sec)
+[joint_state_publisher-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 762, in _spin_once_impl
+[joint_state_publisher-1]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[joint_state_publisher-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 745, in wait_for_ready_callbacks
+[joint_state_publisher-1]     return next(self._cb_iter)
+[joint_state_publisher-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 618, in _wait_for_ready_callbacks
+[joint_state_publisher-1]     wait_set = _rclpy.WaitSet(
+[joint_state_publisher-1] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [terrainAnalysisExt-14]: process has finished cleanly [pid 6759]
+[pointlio_mapping-11] lidar_type: 1
+[pointlio_mapping-11] ~~~~/home/sentry2070/DUST_Sentry_Navigation/src/pb2025_sentry_nav/point_lio/ file opened
+[INFO] [joy_node-15]: process has finished cleanly [pid 6766]
+[INFO] [pointlio_mapping-11]: process has finished cleanly [pid 6753]
+[INFO] [pb_teleop_twist_joy_node-16]: process has finished cleanly [pid 6774]
+[INFO] [map_saver_server-7]: process has finished cleanly [pid 6734]
+[INFO] [sync_slam_toolbox_node-10]: process has finished cleanly [pid 6750]
+[INFO] [lifecycle_manager-8]: process has finished cleanly [pid 6738]
+[INFO] [merge_cloud_node-5]: process has finished cleanly [pid 6730]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 6724]
+[INFO] [rm_serial_driver_node-4]: process has finished cleanly [pid 6728]
+[ERROR] [auto_fsm-17]: process has died [pid 6784, exit code 1, cmd '/home/sentry2070/DUST_Sentry_Navigation/install/rm_decision/lib/rm_decision/auto_fsm --ros-args -r __ns:=/'].
+[ERROR] [joint_state_publisher-1]: process has died [pid 6722, exit code 1, cmd '/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher --ros-args --log-level info --ros-args -r __node:=joint_state_publisher -r __ns:=/ --params-file /tmp/launch_params_gp927zh9 -r /tf:=tf -r /tf_static:=tf_static'].
+[component_container_isolated-6] [0m[INFO] [1774025609.278061966] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[livox_ros_driver2_node-3] DistributeImuData is RequestExit
+[livox_ros_driver2_node-3] DistributePointCloudData is RequestExit
+[component_container_isolated-6] [0m[INFO] [1774025609.778055295] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025610.278076417] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[livox_ros_driver2_node-3] Livox Lidar SDK Deinit completely!
+[livox_ros_driver2_node-3] lddc destory!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[component_container_isolated-6] [0m[INFO] [1774025610.778100640] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[livox_ros_driver2_node-3] lds destory!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[INFO] [livox_ros_driver2_node-3]: process has finished cleanly [pid 6726]
+[component_container_isolated-6] [0m[INFO] [1774025611.279079419] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025611.778057706] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025612.278088977] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025612.778059671] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025613.278121378] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025613.778077515] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[ERROR] [component_container_isolated-6]: process[component_container_isolated-6] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [component_container_isolated-6]: sending signal 'SIGTERM' to process[component_container_isolated-6]
+[component_container_isolated-6] [0m[INFO] [1774025614.278083960] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025614.778480417] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025615.278437423] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025615.778271715] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025616.278526845] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025616.778280319] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025617.278710258] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025617.778760732] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025618.278193141] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[component_container_isolated-6] [0m[INFO] [1774025618.778074481] [local_costmap.local_costmap]: Timed out waiting for transform from gimbal_yaw_fake to odom to become available, tf error: Could not find a connection between 'odom' and 'gimbal_yaw_fake' because they are not part of the same tree.Tf has two or more unconnected trees.[0m
+[ERROR] [component_container_isolated-6]: process[component_container_isolated-6] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [component_container_isolated-6]: sending signal 'SIGKILL' to process[component_container_isolated-6]
+[ERROR] [component_container_isolated-6]: process has died [pid 6732, exit code -9, cmd '/opt/ros/humble/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container -r __ns:=/ --params-file /tmp/launch_params_wifhrb7a --params-file /tmp/launch_params_1djxr5m1 -r /tf:=tf -r /tf_static:=tf_static'].

@@ -55,6 +55,9 @@ class AutoFSM(Node):
         self.enemy_last_time = None
         self.last_chase_time = None  # 追击冷却时间戳
         self.chase_cooldown = 30.0  # 30秒冷却
+        self.center_spin_distance = 0.8  # 到达中心增益点后开启小陀螺的距离阈值
+        self.center_goal_key = None
+        self.spin_mode_on = False
 
         # 敌方可视化参数
         self.declare_parameter('marker_frame', 'map')
@@ -152,7 +155,22 @@ class AutoFSM(Node):
             self.nav_goal_name = list(self.goal_dict.keys())
             self.goal_path = data.get('path', [])  # 默认路径
             self.goal_path_2 = data.get('path2', [])  # 第二条路径
+            if len(self.goal_path) >= 3:
+                self.center_goal_key = self.goal_path[2]
 
+    def set_spin_mode(self, enable: bool):
+        """统一控制小陀螺，避免重复发布相同状态"""
+        if self.spin_mode_on == enable:
+            return
+        spin_msg = Float32()
+        spin_msg.data = 1.0 if enable else 0.0
+        self.cmd_spin_pub.publish(spin_msg)
+        self.spin_mode_on = enable
+        if enable:
+            self.get_logger().info("小陀螺模式已开启 (spin_mode = 1)")
+        else:
+            self.get_logger().info("小陀螺模式已关闭 (spin_mode = 0)")
+    
     def switch_path(self, path_name='path'):
         """动态切换使用的路径"""
         if path_name == 'path':
@@ -231,13 +249,8 @@ class AutoFSM(Node):
         buff = int(self.msg_callback.middle_buff_status or 0)
 
         # 比赛未开始 / 准备 / 自检 -> 待命
-        if stage in [0, 1, 2]:
+        if stage in [0, 1, 2, 3]:
             self.FSM_state = 0
-            return
-
-        # 5s 倒计时 -> 回防就位
-        if stage == 3:
-            self.FSM_state = 3
             return
 
         # 比赛结束(结算) -> 待命
@@ -319,11 +332,7 @@ class AutoFSM(Node):
     def mission_standby(self):
         """待命状态: 比赛未开始或已结束, 原地等待"""
         self.get_logger().info('待命中, 等待比赛开始...')
-        # 发送小陀螺关闭信号
-        spin_msg = Float32()
-        spin_msg.data = 0.0
-        self.cmd_spin_pub.publish(spin_msg)
-        self.get_logger().info("小陀螺模式已关闭 (spin_mode = 0)")
+        self.set_spin_mode(False)
         while self.FSM_state == 0 and rclpy.ok():
             self.rate.sleep()
         self.get_logger().info('退出待命')
@@ -331,13 +340,10 @@ class AutoFSM(Node):
     def mission_attack(self):
         self.get_logger().info("开始进攻")
         self.switch_path('path')  # 血量高时使用路径1（进攻路线）
-        # 发送小陀螺激活信号（值为1表示激活小陀螺）
-        spin_msg = Float32()
-        spin_msg.data = 1.0
-        self.cmd_spin_pub.publish(spin_msg)
-        self.get_logger().info("小陀螺模式已激活 (spin_mode = 1)")
+        self.set_spin_mode(False)
         while self.FSM_state == 1 and rclpy.ok():
             self.get_logger().info("正在进攻状态中...")
+            self.update_spin_for_center_buff()
             goal_pose = PoseStamped()
             goal_pose.header.frame_id = 'map'
             goal_pose.header.stamp = self.get_clock().now().to_msg()
@@ -347,6 +353,7 @@ class AutoFSM(Node):
 
             self.send_nav_goal(goal_pose)
             self.rate.sleep()
+        self.set_spin_mode(False)
         self.get_logger().info("退出进攻")
 
     
@@ -354,11 +361,7 @@ class AutoFSM(Node):
         self.get_logger().info("开始回血")
         self.switch_path('path2')  # 血量低时使用路径2（回血路线）
         self.flag = False
-        # 发送小陀螺关闭信号（值为0表示关闭小陀螺）
-        spin_msg = Float32()
-        spin_msg.data = 0.0
-        self.cmd_spin_pub.publish(spin_msg)
-        self.get_logger().info("小陀螺模式已关闭 (spin_mode = 0)")
+        self.set_spin_mode(False)
         while self.FSM_state == 2 and rclpy.ok():
             self.get_logger().info("正在回血状态中...")
             goal_pose = PoseStamped()
@@ -372,16 +375,13 @@ class AutoFSM(Node):
             if(self.msg_callback.current_robot_hp>=self.set_unhealth_robot_hp+100):
                 self.flag = True
             self.rate.sleep()
+        self.set_spin_mode(False)
         self.get_logger().info("退出回血")
             
 
     def mission_resist(self):
         self.get_logger().info("开始回防")
-        # 发送小陀螺关闭信号
-        spin_msg = Float32()
-        spin_msg.data = 0.0
-        self.cmd_spin_pub.publish(spin_msg)
-        self.get_logger().info("小陀螺模式已关闭 (spin_mode = 0)")
+        self.set_spin_mode(False)
         while self.FSM_state == 3 and rclpy.ok():
             self.get_logger().info("正在回防状态中...")
             goal_pose = PoseStamped()
@@ -623,48 +623,38 @@ class AutoFSM(Node):
         """检查是否应该追击敌方，返回详细的诊断信息"""
         # 检查各个条件
         condition_1 = self.chase_enabled
-        condition_2 = self.enemy_x is not None and self.enemy_y is not None
-        condition_3 = self.enemy_last_time is not None
+        condition_2 = self.enemy_last_time is not None
+        condition_3 = True
         condition_4 = True
         condition_5 = True
-        condition_6 = True
         distance = None
         
-        if condition_3:
-            condition_4 = time.time() - self.enemy_last_time <= 1.0
+        if condition_2:
+            condition_3 = time.time() - self.enemy_last_time <= 1.0
         
         if self.msg_callback.current_robot_hp is not None:
-            condition_5 = self.msg_callback.current_robot_hp > self.set_unhealth_robot_hp
+            condition_4 = self.msg_callback.current_robot_hp > self.set_unhealth_robot_hp
         else:
-            condition_5 = False
+            condition_4 = False
         
-        if condition_2:
-            self.get_robot_position()
-            dx = self.enemy_x - self.robot_x
-            dy = self.enemy_y - self.robot_y
-            distance = (dx * dx + dy * dy) ** 0.5
-            condition_6 = distance <= self.chase_distance
+        condition_5 = distance <= self.chase_distance
         
-        result = condition_1 and condition_2 and condition_3 and condition_4 and condition_5 and condition_6
+        result = condition_1  and condition_2 and condition_3 and condition_4 and condition_5
         
         # 当有部分条件不满足时输出诊断信息
         if condition_2 and (not result):  # 只有检测到敌方时才输出诊断
             self.get_logger().debug(
                 f'[敌方检测诊断] 追击启用: {condition_1} | '
-                f'敌方位置: {condition_2} | 时间戳: {condition_3} | '
-                f'数据实时性: {condition_4} | 血量({self.msg_callback.current_robot_hp}HP): {condition_5} | '
-                f'距离({distance:.2f}m<=6.0m): {condition_6} | 综合: {result}'
+                f' 时间戳: {condition_2} | '
+                f'数据实时性: {condition_3} | 血量({self.msg_callback.current_robot_hp}HP): {condition_4} | '
+                f'距离({distance:.2f}m<=5.0m): {condition_5} | 综合: {result}'
             )
         
         return result
 
     def mission_chase(self):
         self.get_logger().info("开始追击敌方")
-        # 发送小陀螺激活信号（值为1表示激活小陀螺）
-        spin_msg = Float32()
-        spin_msg.data = 1.0
-        self.cmd_spin_pub.publish(spin_msg)
-        self.get_logger().info("小陀螺模式已激活 (spin_mode = 1)")
+        self.set_spin_mode(False)
         while self.FSM_state == 4 and rclpy.ok():
             if self.enemy_x is None or self.enemy_y is None:
                 self.rate.sleep()
@@ -678,6 +668,7 @@ class AutoFSM(Node):
             goal_pose.pose.orientation.w = 0.0
             self.send_nav_goal(goal_pose)
             self.rate.sleep()
+        self.set_spin_mode(False)
         self.get_logger().info("退出追击")
 
     def send_nav_goal(self, goal_pose: PoseStamped):

@@ -31,12 +31,12 @@ public:
 
     // 声明下采样参数
     this->declare_parameter<bool>("enable_downsample", true);
-    this->declare_parameter<double>("voxel_leaf_size", 0.10);
+    this->declare_parameter<double>("voxel_leaf_size", 0.20);
     enable_downsample_ = this->get_parameter("enable_downsample").as_bool();
     voxel_leaf_size_ = static_cast<float>(this->get_parameter("voxel_leaf_size").as_double());
     if (voxel_leaf_size_ <= 0.0f) {
-      RCLCPP_WARN(this->get_logger(), "voxel_leaf_size <= 0, fallback to 0.10m");
-      voxel_leaf_size_ = 0.10f;
+      RCLCPP_WARN(this->get_logger(), "voxel_leaf_size <= 0, fallback to 0.20m");
+      voxel_leaf_size_ = 0.20f;
     }
 
     // 声明雷达1的变换参数
@@ -230,7 +230,7 @@ private:
   
   std::string output_frame_id_;
   bool enable_downsample_ = true;
-  float voxel_leaf_size_ = 0.10f;
+  float voxel_leaf_size_ = 0.05f;
 
   // 变换参数（欧拉角 + 平移
   // 注意两个topic对应的变换矩阵的不同

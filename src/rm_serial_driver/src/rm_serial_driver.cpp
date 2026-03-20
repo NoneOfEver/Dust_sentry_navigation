@@ -140,8 +140,8 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
     [this](const geometry_msgs::msg::Twist::SharedPtr msg) {
       try{
         CmdVelPacket packet;
-        packet.linear_x = -msg->linear.x;
-        packet.linear_y = -msg->linear.y;
+        packet.linear_x = 2*msg->linear.x;
+        packet.linear_y = -2*msg->linear.y;
         packet.all = 0;  // 先清零所有位，确保 reserved 为 0
         packet.classis_mode = spin_mode_active_.load() ? 1 : 0;
         packet.scan_status = nav_active_.load() ? 1 : 0;
@@ -212,13 +212,13 @@ void RMSerialDriver::receiveDataCallback(const sp_msgs::msg::Refree::SharedPtr m
     }
 
     // 打印导航数据接收时间间隔
-    static auto last_receive_nav = std::chrono::steady_clock::now();
-    auto now_nav = std::chrono::steady_clock::now();
-    double interval_nav = std::chrono::duration<double>(now_nav - last_receive_nav).count() * 1000.0;
-    last_receive_nav = now_nav;
-    RCLCPP_INFO(get_logger(), "[receive_data Nav] Interval: %.2f ms (%.1f Hz), HP: %u, Stage: %u, Time: %u, Buff: %u",
-                interval_nav, (interval_nav > 0) ? (1000.0 / interval_nav) : 0,
-                current_HP, stage_enum, stage_remain_time, middle_buff_status);
+    // static auto last_receive_nav = std::chrono::steady_clock::now();
+    // auto now_nav = std::chrono::steady_clock::now();
+    // double interval_nav = std::chrono::duration<double>(now_nav - last_receive_nav).count() * 1000.0;
+    // last_receive_nav = now_nav;
+    // RCLCPP_INFO(get_logger(), "[receive_data Nav] Interval: %.2f ms (%.1f Hz), HP: %u, Stage: %u, Time: %u, Buff: %u",
+    //             interval_nav, (interval_nav > 0) ? (1000.0 / interval_nav) : 0,
+    //             current_HP, stage_enum, stage_remain_time, middle_buff_status);
   } catch (const std::exception & ex) {
     RCLCPP_ERROR_THROTTLE(
       get_logger(), *get_clock(), 20, "Error while processing receive_data: %s", ex.what());

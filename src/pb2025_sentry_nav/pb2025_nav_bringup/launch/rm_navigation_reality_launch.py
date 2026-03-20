@@ -61,7 +61,7 @@ def generate_launch_description():
 
     declare_world_cmd = DeclareLaunchArgument(
         "world",
-        default_value="1.7",
+        default_value="rmul_2026",
         description="Select world: 'rmul_2024' or 'rmuc_2024' (map file share the same name as the this parameter)",
     )
 
@@ -166,6 +166,17 @@ def generate_launch_description():
         parameters=[configured_params],
     )
 
+    # Start serial driver
+    serial_driver_cmd = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(
+                get_package_share_directory("rm_serial_driver"),
+                "launch",
+                "serial_driver.launch.py",
+            )
+        ),
+    )
+
     # Start point cloud fusion (merge_cloud)
     merge_cloud_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -215,24 +226,33 @@ def generate_launch_description():
     )
 
     # Start enemy marker publisher
-    enemy_marker_publisher_cmd = Node(
-        package="pb2025_nav_bringup",
-        executable="enemy_marker_publisher.py",
-        name="enemy_marker_publisher",
+    # enemy_marker_publisher_cmd = Node(
+    #     package="pb2025_nav_bringup",
+    #     executable="enemy_marker_publisher.py",
+    #     name="enemy_marker_publisher",
+    #     output="screen",
+    #     namespace=namespace,
+    #     parameters=[
+    #         {
+    #             "marker_frame": "map",
+    #             "gimbal_height": 0.2,
+    #             "marker_scale": 0.3,
+    #             "marker_lifetime": 0.5,
+    #             "timeout": 0.5,
+    #             "encircle_radius": 2.0,
+    #             "encircle_points": 16,
+    #             "base_frame": "map",
+    #         }
+    #     ],
+    # )
+
+    # Start auto FSM decision node
+    auto_fsm_cmd = Node(
+        package="rm_decision",
+        executable="auto_fsm",
+        emulate_tty=True,
         output="screen",
         namespace=namespace,
-        parameters=[
-            {
-                "marker_frame": "map",
-                "gimbal_height": 0.2,
-                "marker_scale": 0.3,
-                "marker_lifetime": 0.5,
-                "timeout": 0.5,
-                "encircle_radius": 2.0,
-                "encircle_points": 16,
-                "base_frame": "map",
-            }
-        ],
     )
 
     ld = LaunchDescription()
@@ -255,10 +275,12 @@ def generate_launch_description():
     # Add the actions to launch all of the navigation nodes
     ld.add_action(start_robot_state_publisher_cmd)
     ld.add_action(start_livox_ros_driver2_node)
+    ld.add_action(serial_driver_cmd)
     ld.add_action(merge_cloud_cmd)
     ld.add_action(bringup_cmd)
     ld.add_action(joy_teleop_cmd)
-    ld.add_action(enemy_marker_publisher_cmd)
+    # ld.add_action(enemy_marker_publisher_cmd)
+    ld.add_action(auto_fsm_cmd)
     ld.add_action(rviz_cmd)
 
     return ld
