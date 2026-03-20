@@ -263,21 +263,18 @@ class AutoFSM(Node):
         #         self.FSM_state = 1  # 激进进攻
         #         return
 
-        # 优先级最高，确保追击状态中区域变化能立即响应
-        if self.FSM_state == 4 and buff != 1:
-            self.FSM_state = 1  # 立即切换到进攻争夺
-            self.get_logger().info('追击中增益区被对方占领，切换到进攻争夺')
-            return
-
-        # 中央增益区被对方占领 -> 优先争夺（进攻）
+         # 中央增益区被对方占领 -> 优先争夺（进攻）
         if buff != 1:
             if hp > self.set_unhealth_robot_hp:
                 self.FSM_state = 1  # 血量充足：正常进攻争夺
                 return
-            elif hp > 100:
-                self.FSM_state = 1
-                self.get_logger().info(f'敌方占领增益区，血量低({hp}HP)但仍执行争夺')
-                return
+
+        # 血量管理（在增益区被占领检查之后）
+        hp_threshold = 150
+        if hp <= hp_threshold and 0 < hp <= 400:
+            self.FSM_state = 2  # 回血
+            self.flag = False
+            return  # ✅ 回血优先，不再检查追击
             
         # 敌方追击：当检测到敌方位置,占领区域已经被我方占领且自身血量充裕时，优先追击敌方
         # 加入30秒冷却，防止频繁触发追击决策
@@ -285,33 +282,33 @@ class AutoFSM(Node):
         cooldown_ok = self._check_chase_cooldown()
         can_chase = should_chase and buff == 1 and hp > self.set_unhealth_robot_hp
         
-        # 诊断信息：显示追击条件检查结果
-        if self.enemy_x is not None or self.enemy_y is not None:
-            distance = None
-            if self.enemy_x is not None and self.enemy_y is not None:
-                distance = ((self.enemy_x - self.robot_x) ** 2 + (self.enemy_y - self.robot_y) ** 2) ** 0.5
-            distance_str = f'{distance:.2f}m' if distance is not None else '未知'
-            chase_status = (f'[追击诊断] 敌方检测: {should_chase or "未知"} | 区域占领(buff={buff or "未知"}): {buff==1} | '
-                          f'血量({hp}HP>100): {hp>100} | 冷却: {cooldown_ok} | '
-                          f'距离: {distance_str} | 最终决策: {can_chase}')
-            if can_chase:
-                self.get_logger().info(chase_status)
-            elif should_chase or buff == 2 or hp > 100:  # 只要有任何条件部分满足就输出警告
-                self.get_logger().warn(chase_status)
+        if can_chase and cooldown_ok:
+            self.FSM_state = 4
+            self.last_chase_time = time.time()
+            self.get_logger().info(f'[追击触发] 敌方位置: ({self.enemy_x:.2f}, {self.enemy_y:.2f}) | 血量: {hp}HP | 冷却就绪')
+            return
+        # # 诊断信息：显示追击条件检查结果
+        # if self.enemy_x is not None or self.enemy_y is not None:
+        #     distance = None
+        #     if self.enemy_x is not None and self.enemy_y is not None:
+        #         distance = ((self.enemy_x - self.robot_x) ** 2 + (self.enemy_y - self.robot_y) ** 2) ** 0.5
+        #     distance_str = f'{distance:.2f}m' if distance is not None else '未知'
+        #     chase_status = (f'[追击诊断] 敌方检测: {should_chase or "未知"} | 区域占领(buff={buff or "未知"}): {buff==1} | '
+        #                   f'血量({hp}HP>100): {hp>100} | 冷却: {cooldown_ok} | '
+        #                   f'距离: {distance_str} | 最终决策: {can_chase}')
+        #     if can_chase:
+        #         self.get_logger().info(chase_status)
+        #     elif should_chase or buff == 2 or hp > 100:  # 只要有任何条件部分满足就输出警告
+        #         self.get_logger().warn(chase_status)
         
         if can_chase and self._check_chase_cooldown():
             self.FSM_state = 4
             self.last_chase_time = time.time()  # 记录追击时间
             return
-
-        # 血量管理
-        # 时间充裕(>120s)时采用保守阈值，否则用默认阈值（目前未采用）
-        hp_threshold = 150 # if remain_time > 120 else self.set_unhealth_robot_hp
-
-        if hp > hp_threshold and self.flag and 0 < hp <= 400:
-            self.FSM_state = 1  # 进攻
-        elif hp <= hp_threshold and 0 < hp <= 400:
-            self.FSM_state = 2  # 回血
+        
+        # 默认进攻
+        if self.flag and 0 < hp <= 400:
+            self.FSM_state = 1
         else:
             self.FSM_state = 1  # 默认进攻
 
@@ -343,7 +340,6 @@ class AutoFSM(Node):
         self.set_spin_mode(False)
         while self.FSM_state == 1 and rclpy.ok():
             self.get_logger().info("正在进攻状态中...")
-            self.update_spin_for_center_buff()
             goal_pose = PoseStamped()
             goal_pose.header.frame_id = 'map'
             goal_pose.header.stamp = self.get_clock().now().to_msg()
