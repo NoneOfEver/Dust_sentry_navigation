@@ -97,6 +97,10 @@ class AutoFSM(Node):
         self.rate = self.create_rate(0.5)
         self.rate_nav = self.create_rate(100)
 
+        # receive path
+        self.goal_path_attack = self.goal_path.copy()  # 保存进攻路径
+        self.goal_path_heal = self.goal_path_2.copy()  # 保存回血路径
+
         #接收话题
         self.refree_sub = self.create_subscription(Refree, "/receive_data", self.msg_callback.callback_refree, QoSProfile(depth=1))
         self.armor_distance_sub = self.create_subscription(
@@ -174,13 +178,15 @@ class AutoFSM(Node):
     def switch_path(self, path_name='path'):
         """动态切换使用的路径"""
         if path_name == 'path':
-            self.goal_path = self.goal_path
+            self.goal_path = self.goal_path_attack.copy()
             self.current_path = 'path'
             self.get_logger().info('已切换到路径1')
+            self.get_logger().info(f'✅ 已切换到路径1 | 路径点数: {len(self.goal_path)}')
         elif path_name == 'path2':
-            self.goal_path = self.goal_path_2
+            self.goal_path = self.goal_path_heal.copy()
             self.current_path = 'path2'
             self.get_logger().info('已切换到路径2')
+            self.get_logger().info(f'✅ 已切换到路径2 | 路径点数: {len(self.goal_path)}')
         else:
             self.get_logger().warn(f'未知路径: {path_name}')
 
@@ -346,7 +352,7 @@ class AutoFSM(Node):
             goal_pose.pose.position.x = self.goal_dict[self.goal_path[2]][0]
             goal_pose.pose.position.y = self.goal_dict[self.goal_path[2]][1]
             goal_pose.pose.orientation.w = 0.0
-
+            self.get_logger().info(f'📍 当前路径: {self.current_path} | 路径点数: {len(self.goal_path)} | 路径列表: {self.goal_path}')
             self.send_nav_goal(goal_pose)
             self.rate.sleep()
         self.set_spin_mode(False)
@@ -363,10 +369,10 @@ class AutoFSM(Node):
             goal_pose = PoseStamped()
             goal_pose.header.frame_id = 'map'
             goal_pose.header.stamp = self.get_clock().now().to_msg()
-            goal_pose.pose.position.x = self.goal_dict[self.goal_path[1]][0]
-            goal_pose.pose.position.y = self.goal_dict[self.goal_path[1]][1]
+            goal_pose.pose.position.x = self.goal_dict[self.goal_path[2]][0]
+            goal_pose.pose.position.y = self.goal_dict[self.goal_path[2]][1]
             goal_pose.pose.orientation.w = 0.0
-
+            self.get_logger().info(f'📍 当前路径: {self.current_path} | 路径点数: {len(self.goal_path)} | 路径列表: {self.goal_path}')
             self.send_nav_goal(goal_pose)
             if(self.msg_callback.current_robot_hp>=self.set_unhealth_robot_hp+100):
                 self.flag = True
