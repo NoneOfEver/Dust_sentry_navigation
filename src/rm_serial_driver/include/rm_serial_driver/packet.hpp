@@ -120,15 +120,16 @@ struct CmdVelPacket
   union
   {
     uint8_t all = 0;
-    struct 
+    struct
     {
       uint8_t classis_mode : 1;  // 导航决策: 1/2/4 -> 1, 其余 -> 0
       uint8_t scan_status : 1;
-      uint8_t reserved : 6;
+      uint8_t tunnel_mode : 1;   // 过洞决策: 穿越隧道时置1
+      uint8_t reserved : 5;
     };
-    
+
   };
-  
+
   uint16_t checksum = 0;
 } __attribute__((packed));
 

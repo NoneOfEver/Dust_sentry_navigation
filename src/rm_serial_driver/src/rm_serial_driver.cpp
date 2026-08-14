@@ -101,6 +101,16 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
                   msg->data, spin_mode_active_.load() ? "ACTIVE(1)" : "INACTIVE(0)");
     });
 
+  // Subscribe to /cmd_tunnel topic to track tunnel mode control (过洞模式控制)
+  // 决策层穿越隧道时发布 1.0 -> tunnel_mode_active = true
+  cmd_tunnel_sub_ = this->create_subscription<example_interfaces::msg::Float32>(
+    "/cmd_tunnel", 10,
+    [this](const example_interfaces::msg::Float32::SharedPtr msg) {
+      tunnel_mode_active_ = (msg->data > 0.5f);  // 大于0.5认为激活
+      RCLCPP_INFO(get_logger(), "Tunnel mode decision: %.2f -> tunnel_mode: %s",
+                  msg->data, tunnel_mode_active_.load() ? "ACTIVE(1)" : "INACTIVE(0)");
+    });
+
   // Subscribe to /receive_data topic for receiving raw serial data
   receive_data_sub_ = this->create_subscription<sp_msgs::msg::Refree>(
     "/receive_data", 10,
@@ -145,6 +155,7 @@ RMSerialDriver::RMSerialDriver(const rclcpp::NodeOptions & options)
         packet.all = 0;  // 先清零所有位，确保 reserved 为 0
         packet.classis_mode = spin_mode_active_.load() ? 1 : 0;
         packet.scan_status = nav_active_.load() ? 1 : 0;
+        packet.tunnel_mode = tunnel_mode_active_.load() ? 1 : 0;
         crc16::Append_CRC16_Check_Sum(reinterpret_cast<uint8_t *>(&packet), sizeof(packet));
 
         std::vector<uint8_t> data = cmd_toVector(packet);

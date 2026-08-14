@@ -14,6 +14,9 @@
 
 #include "fake_vel_transform/fake_vel_transform.hpp"
 
+#include <algorithm>
+#include <cmath>
+
 #include "tf2/utils.hpp"
 #include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
 
@@ -33,6 +36,7 @@ FakeVelTransform::FakeVelTransform(const rclcpp::NodeOptions & options)
   this->declare_parameter<std::string>("odom_topic", "odom");
   this->declare_parameter<std::string>("local_plan_topic", "local_plan");
   this->declare_parameter<std::string>("cmd_spin_topic", "cmd_spin");
+  this->declare_parameter<std::string>("cmd_speed_limit_topic", "/cmd_speed_limit");
   this->declare_parameter<std::string>("input_cmd_vel_topic", "");
   this->declare_parameter<std::string>("output_cmd_vel_topic", "");
   this->declare_parameter<float>("init_spin_speed", 0.0);
@@ -42,9 +46,13 @@ FakeVelTransform::FakeVelTransform(const rclcpp::NodeOptions & options)
   this->get_parameter("odom_topic", odom_topic_);
   this->get_parameter("local_plan_topic", local_plan_topic_);
   this->get_parameter("cmd_spin_topic", cmd_spin_topic_);
+  this->get_parameter("cmd_speed_limit_topic", cmd_speed_limit_topic_);
   this->get_parameter("input_cmd_vel_topic", input_cmd_vel_topic_);
   this->get_parameter("output_cmd_vel_topic", output_cmd_vel_topic_);
   this->get_parameter("init_spin_speed", spin_speed_);
+
+  // 默认不限速: 大值保证不发布 /cmd_speed_limit 时行为与原来一致
+  speed_limit_ = 100.0f;
 
   tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
 
@@ -53,6 +61,9 @@ FakeVelTransform::FakeVelTransform(const rclcpp::NodeOptions & options)
 
   cmd_spin_sub_ = this->create_subscription<example_interfaces::msg::Float32>(
     cmd_spin_topic_, 1, std::bind(&FakeVelTransform::cmdSpinCallback, this, std::placeholders::_1));
+  speed_limit_sub_ = this->create_subscription<example_interfaces::msg::Float32>(
+    cmd_speed_limit_topic_, 1,
+    std::bind(&FakeVelTransform::cmdSpeedLimitCallback, this, std::placeholders::_1));
   cmd_vel_sub_ = this->create_subscription<geometry_msgs::msg::Twist>(
     input_cmd_vel_topic_, 10,
     std::bind(&FakeVelTransform::cmdVelCallback, this, std::placeholders::_1));
@@ -82,6 +93,12 @@ void FakeVelTransform::cmdSpinCallback(const example_interfaces::msg::Float32::S
   spin_speed_ = msg->data;
 }
 
+void FakeVelTransform::cmdSpeedLimitCallback(const example_interfaces::msg::Float32::SharedPtr msg)
+{
+  speed_limit_ = msg->data;
+  RCLCPP_INFO(get_logger(), "speed limit updated: %.2f", speed_limit_);
+}
+
 void FakeVelTransform::odometryCallback(const nav_msgs::msg::Odometry::ConstSharedPtr & msg)
 {
   // NOTE: Haven't synced with local_plan
@@ -100,7 +117,7 @@ void FakeVelTransform::cmdVelCallback(const geometry_msgs::msg::Twist::SharedPtr
     (rclcpp::Clock().now() - last_controller_activate_time_).seconds() > CONTROLLER_TIMEOUT) {
     // If received velocity cannot be synchronized, publish it directly
     auto aft_tf_vel = transformVelocity(msg, current_robot_base_angle_);
-    cmd_vel_chassis_pub_->publish(aft_tf_vel);
+    cmd_vel_chassis_pub_->publish(applySpeedLimit(aft_tf_vel));
   } else {
     latest_cmd_vel_ = msg;
   }
@@ -129,7 +146,7 @@ void FakeVelTransform::syncCallback(
   float yaw_diff = current_robot_base_angle_;
   geometry_msgs::msg::Twist aft_tf_vel = transformVelocity(current_cmd_vel, yaw_diff);
 
-  cmd_vel_chassis_pub_->publish(aft_tf_vel);
+  cmd_vel_chassis_pub_->publish(applySpeedLimit(aft_tf_vel));
 }
 
 void FakeVelTransform::publishTransform()
@@ -152,6 +169,16 @@ geometry_msgs::msg::Twist FakeVelTransform::transformVelocity(
   aft_tf_vel.linear.x = twist->linear.x * cos(yaw_diff) + twist->linear.y * sin(yaw_diff);
   aft_tf_vel.linear.y = -twist->linear.x * sin(yaw_diff) + twist->linear.y * cos(yaw_diff);
   return aft_tf_vel;
+}
+
+geometry_msgs::msg::Twist FakeVelTransform::applySpeedLimit(const geometry_msgs::msg::Twist & twist)
+{
+  geometry_msgs::msg::Twist limited = twist;
+  const double limit = std::fabs(static_cast<double>(speed_limit_));
+  limited.linear.x = std::max(-limit, std::min(limit, limited.linear.x));
+  limited.linear.y = std::max(-limit, std::min(limit, limited.linear.y));
+  limited.angular.z = std::max(-limit, std::min(limit, limited.angular.z));
+  return limited;
 }
 
 }  // namespace fake_vel_transform

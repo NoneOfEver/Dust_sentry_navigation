@@ -10,6 +10,7 @@ import random
 import time
 import math
 from sp_msgs.msg import Refree
+from auto_aim_interfaces.msg import GimbalCmd
 from geometry_msgs.msg import PoseStamped, Point, Quaternion
 from std_msgs.msg import Float64
 from sensor_msgs.msg import JointState
@@ -58,6 +59,16 @@ class AutoFSM(Node):
         self.center_spin_distance = 0.8  # 到达中心增益点后开启小陀螺的距离阈值
         self.center_goal_key = None
         self.spin_mode_on = False
+
+        # 隧道穿越配置 (坐标在 goal.yaml 中配置, 默认为占位)
+        self.tunnel_entrance = [0.0, 0.0]     # 隧道入口触发点
+        self.tunnel_trigger_range = 1.0       # 距入口多远触发 (米)
+        self.tunnel_goal_key = 5              # 出口点对应的键
+        self.tunnel_speed_limit = 0.5         # 穿越时降速 (m/s)
+        self.tunnel_gimbal_pitch_diff = -0.6  # 穿越时收云台 pitch_diff (可调)
+        self.tunnel_exit_tolerance = 0.3      # 到达出口判定距离 (米)
+        self.normal_speed_limit = 2.5         # 非穿越时的正常速度上限
+        self._tunnel_check_tick = 0           # TF 采样节流计数
 
         # 敌方可视化参数
         self.declare_parameter('marker_frame', 'map')
@@ -132,6 +143,11 @@ class AutoFSM(Node):
         # 发布 cmd_spin 话题（控制小陀螺模式）
         self.cmd_spin_pub = self.create_publisher(Float32, '/cmd_spin', 10)
 
+        # 发布隧道穿越相关话题：隧道标志 + 速度限制 + 云台命令
+        self.tunnel_cmd_pub = self.create_publisher(Float32, '/cmd_tunnel', 10)
+        self.speed_limit_pub = self.create_publisher(Float32, '/cmd_speed_limit', 10)
+        self.gimbal_cmd_pub = self.create_publisher(GimbalCmd, '/solver/cmd_gimbal', 10)
+
         self.get_logger().info('等待 3 秒，让所有消息都被正常接收...')
         time.sleep(3) # 停滞三秒，让所有 msg 都被正常接收
         self.get_logger().info('初始化完成，启动 FSM 线程...')
@@ -161,6 +177,14 @@ class AutoFSM(Node):
             self.goal_path_2 = data.get('path2', [])  # 第二条路径
             if len(self.goal_path) >= 3:
                 self.center_goal_key = self.goal_path[2]
+
+            # 隧道穿越配置
+            self.tunnel_entrance = data.get('tunnel_entrance', [0.0, 0.0])
+            self.tunnel_trigger_range = float(data.get('tunnel_trigger_range', 1.0))
+            self.tunnel_goal_key = int(data.get('tunnel_goal_key', 5))
+            self.get_logger().info(
+                f'隧道配置: 入口{self.tunnel_entrance} 触发范围{self.tunnel_trigger_range}m '
+                f'出口键{self.tunnel_goal_key}')
 
     def set_spin_mode(self, enable: bool):
         """统一控制小陀螺，避免重复发布相同状态"""
@@ -281,7 +305,12 @@ class AutoFSM(Node):
             self.FSM_state = 2  # 回血
             self.flag = False
             return  # ✅ 回血优先，不再检查追击
-            
+
+        # 隧道穿越：机器人到达隧道入口附近且血量充裕时，穿过隧道（回血优先，故放在回血之后）
+        if hp > self.set_unhealth_robot_hp and self._check_tunnel_trigger():
+            self.FSM_state = 5
+            return
+
         # 敌方追击：当检测到敌方位置,占领区域已经被我方占领且自身血量充裕时，优先追击敌方
         # 加入30秒冷却，防止频繁触发追击决策
         should_chase = self.should_chase_enemy()
@@ -331,6 +360,8 @@ class AutoFSM(Node):
                 self.mission_resist()# 回防就位: 比赛开始前的 5s 倒计时, 前往回防位置准备
             elif self.FSM_state == 4:
                 self.mission_chase()# 追击敌方: 当检测到敌方位置且血量允许时, 前往敌方位置进行追击
+            elif self.FSM_state == 5:
+                self.mission_tunnel()# 通过隧道: 机器人在隧道入口附近时, 穿过隧道到出口
 
     def mission_standby(self):
         """待命状态: 比赛未开始或已结束, 原地等待"""
@@ -672,6 +703,82 @@ class AutoFSM(Node):
             self.rate.sleep()
         self.set_spin_mode(False)
         self.get_logger().info("退出追击")
+
+    def set_speed_limit(self, limit: float):
+        """发布速度限制到 /cmd_speed_limit, 供 fake_vel_transform 钳制速度"""
+        msg = Float32()
+        msg.data = float(limit)
+        self.speed_limit_pub.publish(msg)
+        self.get_logger().info(f'速度限制已设置: {limit} m/s')
+
+    def set_tunnel_mode(self, enable: bool):
+        """发布过洞模式标志到 /cmd_tunnel, 供串口驱动置 CmdVelPacket.tunnel_mode 位下发给下位机"""
+        msg = Float32()
+        msg.data = 1.0 if enable else 0.0
+        self.tunnel_cmd_pub.publish(msg)
+        self.get_logger().info(f'过洞模式: {"开启" if enable else "关闭"} (cmd_tunnel={msg.data})')
+
+    def set_gimbal_pitch_diff(self, pitch_diff: float):
+        """通过 /solver/cmd_gimbal 设置云台 pitch_diff (负值=收云台/炮管下压)"""
+        cmd = GimbalCmd()
+        cmd.pitch_diff = float(pitch_diff)
+        cmd.yaw_diff = 0.0
+        cmd.fire_advice = False
+        self.gimbal_cmd_pub.publish(cmd)
+        self.get_logger().info(f'云台 pitch_diff 已设置: {pitch_diff:.2f}')
+
+    def _check_tunnel_trigger(self) -> bool:
+        """机器人距隧道入口 <= trigger_range 即触发穿越; TF 每 ~1s 采样一次"""
+        self._tunnel_check_tick += 1
+        if self._tunnel_check_tick % 100 != 0:  # state_update 100Hz, 每 1s 检查一次
+            return False
+        if not self.get_robot_position():
+            return False
+        dist = math.hypot(self.robot_x - self.tunnel_entrance[0],
+                          self.robot_y - self.tunnel_entrance[1])
+        if dist <= self.tunnel_trigger_range:
+            self.get_logger().info(
+                f'[隧道触发] 距隧道入口 {dist:.2f}m <= {self.tunnel_trigger_range}m')
+            return True
+        return False
+
+    def _reached_tunnel_exit(self) -> bool:
+        """是否已到达隧道出口点"""
+        if not self.get_robot_position():
+            return False
+        exit_pt = self.goal_dict.get(self.tunnel_goal_key, [0.0, 0.0])
+        dist = math.hypot(self.robot_x - float(exit_pt[0]),
+                          self.robot_y - float(exit_pt[1]))
+        return dist <= self.tunnel_exit_tolerance
+
+    def mission_tunnel(self):
+        """通过隧道: 降速+收云台, 导航到隧道出口点, 到达后恢复"""
+        self.get_logger().info("开始穿越隧道")
+        self.set_spin_mode(False)
+        self.set_tunnel_mode(True)                                       # 下位机进入过洞模式
+        self.set_speed_limit(self.tunnel_speed_limit)                    # 降速
+        self.set_gimbal_pitch_diff(self.tunnel_gimbal_pitch_diff)        # 收云台
+        while self.FSM_state == 5 and rclpy.ok():
+            if self._reached_tunnel_exit():
+                self.get_logger().info("已到达隧道出口, 穿越完成")
+                break
+            goal_pose = PoseStamped()
+            goal_pose.header.frame_id = 'map'
+            goal_pose.header.stamp = self.get_clock().now().to_msg()
+            exit_pt = self.goal_dict.get(self.tunnel_goal_key, [0.0, 0.0])
+            goal_pose.pose.position.x = float(exit_pt[0])
+            goal_pose.pose.position.y = float(exit_pt[1])
+            goal_pose.pose.orientation.w = 0.0
+            self.get_logger().info(
+                f'📍 穿越隧道目标: ({goal_pose.pose.position.x:.2f}, {goal_pose.pose.position.y:.2f})')
+            self.send_nav_goal(goal_pose)
+            self.rate.sleep()
+        # 恢复速度与云台, 退出过洞模式
+        self.set_tunnel_mode(False)
+        self.set_speed_limit(self.normal_speed_limit)
+        self.set_gimbal_pitch_diff(0.0)
+        self.FSM_state = 1  # 回到进攻, 交由 state_update 重新裁决
+        self.get_logger().info("退出穿越隧道")
 
     def send_nav_goal(self, goal_pose: PoseStamped):
         """发送导航目标，带重试机制"""

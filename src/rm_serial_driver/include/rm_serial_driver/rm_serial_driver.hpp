@@ -116,6 +116,10 @@ private:
   std::atomic<bool> nav_active_{false};  // true when controller is following a path
   rclcpp::Time last_local_plan_time_;
   rclcpp::TimerBase::SharedPtr nav_timeout_timer_;
+
+  // Tunnel mode (过洞) tracking
+  rclcpp::Subscription<example_interfaces::msg::Float32>::SharedPtr cmd_tunnel_sub_;
+  std::atomic<bool> tunnel_mode_active_{false};  // true when passing through tunnel
 };
 }  // namespace rm_serial_driver
 
